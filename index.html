@@ -1560,7 +1560,7 @@
           <div>
             <strong style="font-size:0.9rem;color:#14532D;">🔐 Oficina de Recursos del Tutor (Para Docentes)</strong>
             <p style="margin:4px 0 0;font-size:0.82rem;color:#334155;line-height:1.48;">
-              Al final de la pestaña <strong>📂 Banco de Recursos</strong> se encuentra la <strong>Oficina del Tutor</strong>. Ingresando tu <strong>PIN docente</strong> (inicial <code>1234</code>), seleccionas el Módulo y puedes publicar con 1 clic: <strong>enlaces de Google Drive (PDF/Slides)</strong>, <strong>enlaces normales de YouTube</strong> o subir directamente un <strong>simulador interactivo .html de NotebookLM</strong> desde tu teléfono o PC para que quede publicado automáticamente en el módulo correspondiente.
+              Al final de la pestaña <strong>📂 Banco de Recursos</strong> se encuentra la <strong>Oficina del Tutor</strong>. Ingresando tu <strong>PIN docente</strong> (inicial <code>1234</code>), seleccionas el Módulo y puedes publicar con 1 clic: <strong>simuladores .html de GitHub Pages</strong> (<code>https://jeshuaprema166.github.io/QuimLab-Organica-IA/...</code>), <strong>enlaces de Google Drive (PDF/Slides)</strong> o <strong>enlaces normales de YouTube</strong>.
             </p>
           </div>
         </div>
@@ -1672,6 +1672,8 @@
       /* ======================================================================
          A. DETECCIÓN DE ENTORNO, MODALES Y ALMACENAMIENTO SEGURO
          ====================================================================== */
+      const GITHUB_PAGES_BASE = 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/';
+
       function isEmbeddedViewer() {
         try {
           return window.self !== window.top;
@@ -1808,9 +1810,9 @@
         {
           id: 7,
           short: '📂 Banco de Recursos',
-          unit: 'Material Visual y Simuladores • Google Drive & Aula',
+          unit: 'Material Visual y Simuladores • GitHub Pages & Google Drive',
           title: 'Banco de Recursos Complementarios y Oficina del Tutor',
-          desc: 'Conecta tus presentaciones PDF de Google Drive, videos de YouTube y simuladores HTML interactivos por módulo. Incluye la Oficina del Tutor para gestionar los enlaces.',
+          desc: 'Simuladores HTML publicados en https://jeshuaprema166.github.io/QuimLab-Organica-IA/, presentaciones PDF de Google Drive y videos de YouTube.',
           bg: '#F0FDF4',
           maxPts: 0,
           filters: [],
@@ -1819,32 +1821,63 @@
       ];
 
       /* ======================================================================
-         B2. RECURSOS INICIALES (ESPACIOS LISTOS PARA VINCULAR ARCHIVO REAL)
+         B2. RECURSOS INICIALES (SIMULADORES DE GITHUB PAGES YA ACTIVADOS)
          ====================================================================== */
       const INITIAL_RESOURCES = [
+        {
+          id: 'rec-nb-02',
+          modulo: 0,
+          titulo: 'Simulador: Dinámicas del Carbono e Hibridación sp³, sp² y sp',
+          subtitulo: 'Simulador interactivo HTML alojado en GitHub Pages (QuimLab-Organica-IA) con orbitales híbridos y práctica guiada.',
+          tipo: 'app_html',
+          url: 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Simulador_dinamicas_del_carbono.html',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Simulador HTML', 'GitHub Pages', 'sp³ / sp² / sp']
+        },
+        {
+          id: 'rec-nb-03',
+          modulo: 1,
+          titulo: 'Laboratorio de Nomenclatura IUPAC y Cadenas Carbonadas',
+          subtitulo: 'Simulador interactivo HTML alojado en GitHub Pages (QuimLab-Organica-IA) para clasificación de carbonos, cadenas e isomería.',
+          tipo: 'app_html',
+          url: 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Laboratorio%20de%20Nomenclatura%20IUPAC%20y%20Cadenas%20Carbonadas.html',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Simulador HTML', 'GitHub Pages', 'Cadenas e IUPAC']
+        },
         {
           id: 'rec-nb-01',
           modulo: 0,
           titulo: 'La Arquitectura del Carbono: Enlaces σ y π (13 Diapositivas)',
-          subtitulo: 'Presentación ilustrada creada con NotebookLM. Vincula tu enlace de Google Drive o selecciona el archivo PDF desde tu dispositivo para abrirlo completo.',
+          subtitulo: 'Presentación ilustrada en PDF. Vincula tu enlace de Google Drive (Compartir > Cualquier persona) para abrirla completa dentro de QuimLab.',
           tipo: 'pdf_slides',
           url: '',
           isTemplate: true,
           autor: 'Prof. Jesús Pulido V.',
-          etiquetas: ['NotebookLM', 'PDF 13 Diapositivas', 'Enlaces σ y π']
-        },
-        {
-          id: 'rec-nb-02',
-          modulo: 0,
-          titulo: 'Laboratorio Interactivo: Hibridación sp³, sp² y sp',
-          subtitulo: 'Simulador interactivo de orbitales híbridos creado con NotebookLM. Sube el archivo .html directamente en la Oficina del Tutor o vincula su enlace.',
-          tipo: 'app_html',
-          url: '',
-          isTemplate: true,
-          autor: 'Prof. Jesús Pulido V.',
-          etiquetas: ['NotebookLM', 'Simulador HTML', 'sp³ / sp² / sp']
+          etiquetas: ['PDF 13 Diapositivas', 'Google Drive', 'Enlaces σ y π']
         }
       ];
+
+      function loadInitialResources() {
+        const stored = safeStorage.get('quimlab_org_resources', null);
+        if (!Array.isArray(stored) || stored.length === 0) {
+          return INITIAL_RESOURCES.map((item) => ({ ...item }));
+        }
+        const merged = stored.map((item) => {
+          const preset = INITIAL_RESOURCES.find((p) => p.id === item.id);
+          if (preset && !item.url && preset.url) {
+            return { ...preset };
+          }
+          return item;
+        });
+        INITIAL_RESOURCES.forEach((preset) => {
+          if (!merged.some((m) => m.id === preset.id)) {
+            merged.push({ ...preset });
+          }
+        });
+        return merged;
+      }
 
       const GUIDE_CONTENT = {
         0: `
@@ -1915,10 +1948,10 @@
           </div>`,
         7: `
           <div class="info-callout" style="margin-top:0;border-left-color:#059669;">
-            <strong>📂 Cómo vincular tus recursos reales (PDF, YouTube y Simuladores HTML):</strong><br>
-            • <strong>PDF / Presentaciones de Google Drive:</strong> Compártelo como <em>"Cualquier persona con el enlace (Lector)"</em> y pega el enlace en la <strong>Oficina del Tutor</strong>. Se convierte automáticamente a <code>/preview</code>.<br>
-            • <strong>Videos de YouTube:</strong> Pega cualquier enlace normal (<code>youtube.com/watch?v=...</code>, <code>youtu.be/...</code> o <code>shorts/...</code>) y se reproducirá integrado dentro de QuimLab.<br>
-            • <strong>Simuladores Interactivos .html de NotebookLM:</strong> Selecciónalo directamente desde tu teléfono o PC en la <strong>Oficina del Tutor</strong> para publicarlo en segundo plano con todas sus animaciones activas.
+            <strong>📂 Dónde alojar cada tipo de recurso para que abra sin bloqueos:</strong><br>
+            • <strong>Simuladores Interactivos (.html):</strong> Súbelos a tu repositorio <strong>QuimLab-Organica-IA</strong> en GitHub y escribe solo el nombre del archivo (ej. <code>Simulador_dinamicas_del_carbono.html</code>) o su enlace completo de GitHub Pages.<br>
+            • <strong>PDF / Presentaciones:</strong> Súbelos a <strong>Google Drive</strong> (Compartir → Cualquier persona con el enlace) y pega el link.<br>
+            • <strong>Videos de YouTube:</strong> Pega el enlace normal (<code>youtu.be/...</code> o <code>youtube.com/watch?v=...</code>).
           </div>`
       };
 
@@ -2210,7 +2243,7 @@
         bridgeStatusWarn: false,
         bcInlineStatusMsg: '',
         bcInlineStatusWarn: false,
-        resourcesList: safeStorage.get('quimlab_org_resources', INITIAL_RESOURCES),
+        resourcesList: loadInitialResources(),
         resourceFilterMod: 'all',
         gasWebAppUrl: safeStorage.get('quimlab_org_gas_url', ''),
         tutorSession: null,
@@ -2676,15 +2709,55 @@
       }
 
       function normalizeDriveUrl(rawUrl) {
-        const url = String(rawUrl || '').trim();
+        const url = String(rawUrl || '').trim().replace(/^https?:\/\//i, (m) => m.toLowerCase());
         if (!url) return '';
         if (url.startsWith('blob:') || url.startsWith('data:')) return url;
 
+        // 0. Si el docente escribe solo el nombre del archivo .html (incluso con espacios),
+        //    resolverlo automáticamente contra https://jeshuaprema166.github.io/QuimLab-Organica-IA/
+        if (!/^https?:\/\//i.test(url) && /\.html?$/i.test(url)) {
+          return GITHUB_PAGES_BASE + encodeURI(url.replace(/^\/+/, ''));
+        }
+
+        // 1. Convertir enlaces normales de YouTube a reproductor embebido
         const ytId = extractYouTubeId(url);
         if (ytId) {
           return `https://www.youtube.com/embed/${ytId}?rel=0`;
         }
 
+        // 2. Convertir enlaces de vista de archivo de GitHub (blob o raw) a URL ejecutable de GitHub Pages
+        const ghBlobMatch = url.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/[^\/]+\/(.+)$/i);
+        if (ghBlobMatch) {
+          const owner = ghBlobMatch[1];
+          const repo = ghBlobMatch[2];
+          const filePath = encodeURI(decodeURI(ghBlobMatch[3]));
+          if (repo.toLowerCase() === `${owner.toLowerCase()}.github.io`) {
+            return `https://${owner}.github.io/${filePath}`;
+          }
+          return `https://${owner}.github.io/${repo}/${filePath}`;
+        }
+
+        const ghRawMatch = url.match(/^https?:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/(?:refs\/heads\/)?[^\/]+\/(.+)$/i);
+        if (ghRawMatch) {
+          const owner = ghRawMatch[1];
+          const repo = ghRawMatch[2];
+          const filePath = encodeURI(decodeURI(ghRawMatch[3]));
+          if (repo.toLowerCase() === `${owner.toLowerCase()}.github.io`) {
+            return `https://${owner}.github.io/${filePath}`;
+          }
+          return `https://${owner}.github.io/${repo}/${filePath}`;
+        }
+
+        // 2B. Si es una URL directa de GitHub Pages con espacios, codificarlos limpiamente
+        if (/^https?:\/\/[^\/]+\.github\.io\//i.test(url)) {
+          try {
+            return encodeURI(decodeURI(url));
+          } catch (_) {
+            return encodeURI(url);
+          }
+        }
+
+        // 3. Convertir enlaces de Google Drive / Workspace a /preview
         const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
         if (fileMatch && fileMatch[1]) {
           return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
@@ -2778,9 +2851,6 @@
           extLink.href = externalUrl;
         }
 
-        // Si es un video de YouTube y se abre desde un iframe sandbox con origen 'null' (como la vista previa de Gemini Canvas) o file://,
-        // YouTube bloquea la reproducción incrustada con Error 153 por falta de cabecera Referer.
-        // En cualquier sitio web publicado (GitHub Pages, Netlify, etc.), hasOpaqueOrigin() es false y se incrusta directamente.
         if (ytId && hasOpaqueOrigin() && !forceEmbed) {
           stage.innerHTML = `
             <div class="yt-preview-box">
@@ -2793,8 +2863,7 @@
               <div style="max-width:540px;font-size:0.84rem;line-height:1.5;color:#CBD5E1;">
                 <strong style="color:#FFFFFF;font-size:0.95rem;">${escapeHtml(res.titulo)}</strong><br>
                 <span style="display:inline-block;margin-top:6px;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;padding:8px 11px;border-radius:11px;font-size:0.78rem;text-align:left;">
-                  ℹ️ <strong>¿Por qué YouTube muestra Error 153 en vistas previas locales/Canvas?</strong><br>
-                  Por seguridad, YouTube exige que la página web envíe su dirección de origen (<code>Referer</code>). Esta vista previa aislada oculta esa dirección; cuando publiques <strong>QuimLab</strong> en GitHub Pages o Netlify, el video se reproducirá directamente aquí dentro.
+                  ℹ️ <strong>Vista previa local / Canvas:</strong> al abrir <strong>QuimLab</strong> en <code>https://jeshuaprema166.github.io/QuimLab-Organica-IA/</code>, este video se reproducirá directamente aquí dentro.
                 </span>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
@@ -2813,16 +2882,19 @@
           return;
         }
 
-        const viewerHint = res.tipo === 'video'
+        const isDriveHtmlWarning = embedUrl.includes('drive.google.com') && (res.tipo === 'app_html' || /simulador|\.html/i.test(res.titulo));
+        const viewerHint = isDriveHtmlWarning
+          ? '⚠️ <strong>Este enlace apunta a Google Drive:</strong> Google Drive muestra los archivos <code>.html</code> como código fuente. Súbelo a tu repositorio <strong>QuimLab-Organica-IA</strong> en GitHub y vincula su enlace de GitHub Pages.'
+          : res.tipo === 'video'
           ? '🎬 Reproduciendo video educativo en ventana ampliable. Si el autor restringió la inserción, usa <strong>↗ Abrir fuera</strong>.'
           : res.tipo === 'app_html'
           ? '🧪 Simulador interactivo activo. Pulsa <strong>← Volver a la lección</strong> arriba para retomar tu progreso.'
           : '👁️ Visualizando documento original. Pulsa <strong>← Volver a la lección</strong> arriba para retomar tu progreso.';
 
         stage.innerHTML = `
-          <div style="background:#EFF6FF;border-bottom:1px solid #BFDBFE;padding:8px 14px;font-size:0.77rem;color:#1E3A8A;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div style="background:${isDriveHtmlWarning ? '#FEF3C7' : '#EFF6FF'};border-bottom:1px solid ${isDriveHtmlWarning ? '#FCD34D' : '#BFDBFE'};padding:8px 14px;font-size:0.77rem;color:${isDriveHtmlWarning ? '#92400E' : '#1E3A8A'};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
             <span>${viewerHint}</span>
-            <button type="button" class="btn-mini" style="background:#DBEAFE;color:#1D4ED8;" data-copyresurl="${escapeHtml(externalUrl)}">📋 Copiar enlace</button>
+            <button type="button" class="btn-mini" style="background:#DBEAFE;color:#1D4ED8;" data-copyresurl="${escapeHtml(embedUrl)}">📋 Copiar enlace</button>
           </div>
           <iframe class="viewer-iframe" src="${escapeHtml(embedUrl)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen loading="lazy"></iframe>`;
 
@@ -2904,12 +2976,20 @@
                   ${isEditingThis ? `
                     <div style="margin-top:8px;padding:12px;background:#FFFFFF;border:1.5px solid #93C5FD;border-radius:12px;">
                       <strong style="font-size:0.82rem;color:#1E3A8A;">Conectar recurso real para: ${escapeHtml(r.titulo)}</strong>
-                      <label class="tutor-field-label">Opción A • Pegar enlace de Google Drive (PDF), YouTube o Simulador Web:</label>
-                      <input type="url" id="quickLinkInput_${escapeHtml(r.id)}" value="${escapeHtml(r.url && !r.url.startsWith('blob:') ? getExternalWatchUrl(r.url) : '')}" placeholder="https://drive.google.com/... o https://youtu.be/..." class="tutor-input" />
+                      <p style="margin:4px 0 6px;font-size:0.76rem;color:#475569;line-height:1.4;">
+                        • Para <strong>Simuladores .html</strong>: súbelo a <code>QuimLab-Organica-IA</code> en GitHub y escribe solo su nombre (ej. <code>Simulador_dinamicas_del_carbono.html</code>) o pulsa el botón de prefijo.<br>
+                        • Para <strong>PDF / Diapositivas</strong>: pega el enlace compartido de <strong>Google Drive</strong>.
+                      </p>
+                      <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn-mini" style="background:#EFF6FF;color:#1D4ED8;border:1px solid #93C5FD;" data-fillghbase="quickLinkInput_${escapeHtml(r.id)}">
+                          🔗 Insertar base QuimLab-Organica-IA
+                        </button>
+                      </div>
+                      <input type="text" id="quickLinkInput_${escapeHtml(r.id)}" value="${escapeHtml(r.url && !r.url.startsWith('blob:') ? decodeURI(getExternalWatchUrl(r.url)) : '')}" placeholder="Simulador_dinamicas_del_carbono.html o https://drive.google.com/..." class="tutor-input" />
                       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                         <button type="button" class="primary-action-btn" style="padding:8px 14px;min-height:38px;" data-savelink="${escapeHtml(r.id)}">💾 Guardar enlace</button>
                         <label class="secondary-action-btn" style="padding:8px 12px;min-height:38px;cursor:pointer;">
-                          📄 O seleccionar simulador .html / .pdf
+                          📄 Probar archivo local (.html / .pdf)
                           <input type="file" accept=".pdf,.html,.htm" data-localfilefor="${escapeHtml(r.id)}" style="display:none;" />
                         </label>
                         <button type="button" class="btn-mini" style="background:#E2E8F0;color:#0F172A;" data-cancellink="1">Cancelar</button>
@@ -2922,7 +3002,7 @@
         const officeBody = !state.tutorSession
           ? `
             <p style="margin:4px 0 10px;font-size:0.82rem;color:#475569;">
-              Acceso exclusivo para docentes. Ingresa tu <strong>PIN personal</strong> para publicar enlaces de Google Drive, videos de YouTube o simuladores interactivos <code>.html</code> en 1 clic.
+              Acceso exclusivo para docentes. Ingresa tu <strong>PIN personal</strong> para publicar enlaces de <code>QuimLab-Organica-IA</code> (<code>.html</code>), Google Drive (<code>.pdf</code>) o videos de YouTube.
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <input type="password" id="tutorPinInput" maxlength="6" placeholder="PIN Docente (ej. 1234)" class="tutor-input" style="max-width:210px;" />
@@ -2957,13 +3037,18 @@
               <option value="5">Módulo 5: Hidrocarburos Aromáticos — El Benceno</option>
             </select>
 
-            <label class="tutor-field-label">2A. Pega enlace de Google Drive (PDF/Slides), YouTube o Web:</label>
-            <input type="url" id="tutorDriveUrlInput" placeholder="https://drive.google.com/... o https://youtu.be/..." class="tutor-input" />
+            <label class="tutor-field-label">2A. Pega enlace de GitHub Pages (.html), Google Drive (.pdf) o YouTube:</label>
+            <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-mini" style="background:#EFF6FF;color:#1D4ED8;border:1px solid #93C5FD;" data-fillghbase="tutorDriveUrlInput">
+                🔗 Insertar base https://jeshuaprema166.github.io/QuimLab-Organica-IA/
+              </button>
+            </div>
+            <input type="text" id="tutorDriveUrlInput" placeholder="Simulador_dinamicas_del_carbono.html o https://drive.google.com/..." class="tutor-input" />
 
-            <label class="tutor-field-label">2B. O selecciona un Simulador Interactivo (.html) o PDF desde tu dispositivo:</label>
+            <label class="tutor-field-label">2B. O selecciona un Simulador (.html) / PDF local para prueba inmediata:</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <label class="secondary-action-btn" style="cursor:pointer;border-color:#2563EB;color:#1D4ED8;background:#EFF6FF;">
-                📄 Seleccionar simulador (.html) o PDF de NotebookLM
+                📄 Seleccionar archivo (.html o .pdf)
                 <input type="file" accept=".pdf,.html,.htm" id="tutorNewLocalFile" style="display:none;" />
               </label>
               ${state.tutorPendingFile ? `
@@ -2973,12 +3058,12 @@
                 </span>` : ''}
             </div>
 
-            <label class="tutor-field-label">3. Título del recurso (opcional: se detecta automáticamente si lo dejas vacío):</label>
-            <input type="text" id="tutorTitleInput" placeholder="Ej. Video: Hibridación sp³, sp² y sp o Simulador de Orbitales" class="tutor-input" />
+            <label class="tutor-field-label">3. Título del recurso (opcional):</label>
+            <input type="text" id="tutorTitleInput" placeholder="Ej. Simulador: Dinámicas del Carbono" class="tutor-input" />
 
             <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <button type="button" class="primary-action-btn" id="btnTutorSaveResource" ${state.tutorBusy ? 'disabled' : ''}>
-                ${state.tutorBusy ? '⏳ Publicando en segundo plano...' : '💾 Guardar y Publicar en el Banco'}
+                ${state.tutorBusy ? '⏳ Publicando...' : '💾 Guardar y Publicar en el Banco'}
               </button>
               <button type="button" class="secondary-action-btn" id="btnExportCatalog">
                 📤 Copiar lista para fijar en código
@@ -4048,6 +4133,21 @@
           return;
         }
 
+        // Botón auxiliar para insertar prefijo https://jeshuaprema166.github.io/QuimLab-Organica-IA/
+        const fillGhBtn = target.closest('[data-fillghbase]');
+        if (fillGhBtn) {
+          const targetId = fillGhBtn.getAttribute('data-fillghbase');
+          const inp = document.getElementById(targetId);
+          if (inp) {
+            const cur = inp.value.trim();
+            if (!cur.startsWith('http')) {
+              inp.value = GITHUB_PAGES_BASE + cur.replace(/^\/+/, '');
+            }
+            inp.focus();
+          }
+          return;
+        }
+
         // Banco de Recursos Complementarios, Vinculación y Visor Integrado
         const openResBtn = target.closest('[data-openres]');
         if (openResBtn) {
@@ -4085,7 +4185,7 @@
           const rawUrl = inp ? inp.value.trim() : '';
           if (!rawUrl) return;
           const embedUrl = normalizeDriveUrl(rawUrl);
-          const tipo = inferResourceType(rawUrl);
+          const tipo = inferResourceType(embedUrl);
           state.resourcesList = state.resourcesList.map((r) => {
             if (r.id === idToSave) {
               return {
@@ -4094,6 +4194,8 @@
                 tipo,
                 subtitulo: tipo === 'video'
                   ? 'Video educativo de YouTube vinculado y listo para reproducirse.'
+                  : tipo === 'app_html'
+                  ? 'Simulador interactivo HTML vinculado en QuimLab-Organica-IA.'
                   : 'Recurso vinculado y listo para abrir en el visor integrado.'
               };
             }
@@ -4130,7 +4232,7 @@
         if (target.closest('#btnExportCatalog')) {
           const cleanExport = state.resourcesList.filter((r) => r.url && !String(r.url).startsWith('blob:'));
           copyTextSync(JSON.stringify(cleanExport, null, 2), document.body);
-          state.tutorStatusMsg = `✅ Catálogo copiado (${cleanExport.length} recursos con URL web). Puedes pegarlo en INITIAL_RESOURCES cuando subas la app a GitHub Pages.`;
+          state.tutorStatusMsg = `✅ Catálogo copiado (${cleanExport.length} recursos con URL web). Puedes pegarlo en INITIAL_RESOURCES dentro de index.html en GitHub.`;
           renderApp();
           return;
         }
@@ -4171,7 +4273,7 @@
             }
           } else if (pin === '1234') {
             state.tutorSession = { nombre: 'Prof. Jesús Pulido V. (Modo Local)', pin };
-            state.tutorStatusMsg = 'ℹ️ Sesión docente iniciada (PIN 1234). Pega tus enlaces de Google Drive/YouTube/Web o carga archivos PDF/HTML locales.';
+            state.tutorStatusMsg = 'ℹ️ Sesión docente iniciada (PIN 1234). Escribe el nombre de tu archivo .html en QuimLab-Organica-IA o pega un enlace de Google Drive / YouTube.';
           } else {
             state.tutorStatusMsg = '❌ PIN incorrecto (en modo local sin Google Sheet usa 1234).';
           }
@@ -4248,25 +4350,25 @@
               etiquetas: [`Módulo ${modVal}`, pending.isHtml ? 'Simulador HTML' : 'PDF Local']
             });
             state.tutorPendingFile = null;
-            state.tutorStatusMsg = `✅ "${escapeHtml(cleanTitle)}" publicado en el Módulo ${modVal}. Abriendo en el visor integrado...`;
+            state.tutorStatusMsg = `✅ "${escapeHtml(cleanTitle)}" cargado para prueba local. Para que quede fijo en GitHub, súbelo a QuimLab-Organica-IA y pega su nombre.`;
             renderApp();
             openResourceInViewer(newId, false);
             return;
           }
 
           if (!rawUrl) {
-            state.tutorStatusMsg = '⚠️ Pega un enlace de Google Drive, YouTube o Web, o selecciona un archivo .html / .pdf desde tu dispositivo.';
+            state.tutorStatusMsg = '⚠️ Escribe el nombre del archivo .html en QuimLab-Organica-IA o pega un enlace de Google Drive / YouTube.';
             renderApp();
             return;
           }
 
           const embedUrl = normalizeDriveUrl(rawUrl);
-          const tipo = inferResourceType(rawUrl);
-          const fallbackTitle = customTitle || (tipo === 'video' ? `Video Explicativo • Módulo ${modVal}` : `Material Complementario • Módulo ${modVal}`);
+          const tipo = inferResourceType(embedUrl);
+          const fallbackTitle = customTitle || (tipo === 'video' ? `Video Explicativo • Módulo ${modVal}` : tipo === 'app_html' ? `Simulador Interactivo • Módulo ${modVal}` : `Material Complementario • Módulo ${modVal}`);
 
           if (state.gasWebAppUrl && state.tutorSession) {
             state.tutorBusy = true;
-            state.tutorStatusMsg = '⏳ Conectando con Google Drive / YouTube y guardando en Google Sheets...';
+            state.tutorStatusMsg = '⏳ Conectando y guardando en Google Sheets...';
             renderApp();
             try {
               const res = await fetch(state.gasWebAppUrl, {
@@ -4275,7 +4377,7 @@
                   action: 'add',
                   pin: state.tutorSession.pin,
                   modulo: modVal,
-                  url: rawUrl,
+                  url: embedUrl,
                   titulo: customTitle
                 })
               });
@@ -4304,7 +4406,7 @@
             tipo,
             url: embedUrl,
             autor: state.tutorSession ? state.tutorSession.nombre : 'Docente',
-            etiquetas: [`Módulo ${modVal}`, tipo === 'video' ? 'YouTube' : tipo === 'pdf_slides' ? 'Google Drive' : 'Simulador Web']
+            etiquetas: [`Módulo ${modVal}`, tipo === 'video' ? 'YouTube' : tipo === 'pdf_slides' ? 'Google Drive' : 'GitHub Pages']
           };
           state.resourcesList.push(newItem);
           safeStorage.set('quimlab_org_resources', state.resourcesList.filter((r) => !String(r.url).startsWith('blob:')));
