@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>Química del Carbono — Estructura Electrónica, Hibridación y Enlaces</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-stage: #ffffff;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --primary-hover: #0058b0;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fff0e6;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --error-container: #fdebec;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #248a3d;
+      --positive-container: #eaf6ed;
+      --warning: #b25000;
+      --focus: #006bd6;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Luminous orbital palette tokens (for bright light-background schematics) */
+      --orb-nucleus-core: #fff6e5;
+      --orb-nucleus-mid: #f59e0b;
+      --orb-nucleus-edge: #b45309;
+      --orb-1s-core: #f0f9ff;
+      --orb-1s-edge: #64748b;
+      --orb-2s-core: #ecfeff;
+      --orb-2s-mid: #06b6d4;
+      --orb-2s-glow: #0284c7;
+      --orb-hybrid-core: #f0f7ff;
+      --orb-hybrid-mid: #38bdf8;
+      --orb-hybrid-glow: #006bd6;
+      --orb-p1-core: #fff7ed;
+      --orb-p1-mid: #fb923c;
+      --orb-p1-glow: #bf4800;
+      --orb-p2-core: #faf5ff;
+      --orb-p2-mid: #c084fc;
+      --orb-p2-glow: #8944ab;
+      --orb-sigma-core: #ecfdf5;
+      --orb-sigma-mid: #2dd4bf;
+      --orb-sigma-glow: #006bd6;
+      --orb-h-core: #f8fafc;
+      --orb-h-mid: #94a3b8;
+      --orb-h-glow: #475569;
+      --orb-electron-core: #ffffff;
+      --orb-electron-blue: #006bd6;
+      --orb-electron-amber: #ea580c;
+      --orb-electron-violet: #8944ab;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Style effects */
+      --headline-tracking: -0.035em;
+      --section-tracking: -0.02em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
+      --stage-ring: 0 1px 0 var(--outline-variant) inset;
+      --chevron: " \203A";
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+    .container * { min-width: 0; }
+
+    /* Tonal bands (Showroom treatment #4) */
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+    }
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+    .band.alt .tile {
+      background: var(--surface-stage);
+    }
+    .band.hero-band {
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+    }
+
+    /* Centered headline stack (Showroom treatment #1) */
+    .headline-stack {
+      text-align: center;
+      padding-bottom: var(--space-xl);
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1,
+    .headline-stack h2 {
+      margin: 0 auto;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      max-width: 22ch;
+    }
+    .headline-stack h1 {
+      font-size: var(--display-size);
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.05;
+    }
+    .headline-stack h2 {
+      font-size: var(--headline-size);
+      letter-spacing: var(--section-tracking);
+      line-height: 1.08;
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-md) auto 0;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.5;
+    }
+
+    /* Quick section jump nav (centered pills, no tabs hiding content) */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Borderless rounded tiles (Showroom treatment #2) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 0;
+    }
+    .tile.compact {
+      padding: var(--space-lg);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tile.figure .label {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+    .tile.figure .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .caption {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    /* Prose column */
+    .prose-lead {
+      max-width: 65ch;
+      margin: 0 auto var(--space-xl);
+      color: var(--on-surface);
+    }
+    .prose-lead p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Buttons & Segmented Controls (Showroom treatment #3) */
+    .btn-primary,
+    .btn-secondary,
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-lg);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-secondary:disabled,
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .link-more:hover { text-decoration: underline; }
+    .link-more::after { content: var(--chevron); }
+
+    .segmented-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      max-width: 100%;
+    }
+    .seg-btn {
+      background: transparent;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .seg-btn:hover {
+      background: color-mix(in srgb, var(--background) 60%, transparent);
+    }
+    .seg-btn.is-active {
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+    }
+
+    /* Lab Layouts (Asymmetric Stage + Inspector) */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .stage-card {
+      background: var(--surface-stage);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .band:not(.alt) .stage-card {
+      background: var(--surface-stage);
+      box-shadow: 0 0 0 1px var(--outline-variant);
+    }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-inline: var(--space-xs);
+    }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .stage-badge.amber {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .stage-badge.green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 390px;
+      height: 410px;
+      border-radius: var(--rounded-md);
+      background: var(--surface-stage);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .canvas-wrap.interactive-drag {
+      cursor: grab;
+      touch-action: none;
+    }
+    .canvas-wrap.interactive-drag:active {
+      cursor: grabbing;
+    }
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .canvas-hint {
+      position: absolute;
+      bottom: var(--space-sm);
+      left: var(--space-sm);
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      pointer-events: none;
+    }
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-inline: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 500;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+    .swatch-2s { background: var(--orb-2s-mid); }
+    .swatch-hybrid { background: var(--orb-hybrid-glow); }
+    .swatch-p1 { background: var(--orb-p1-glow); }
+    .swatch-p2 { background: var(--orb-p2-glow); }
+    .swatch-sigma { background: var(--orb-sigma-glow); }
+    .swatch-h { background: var(--orb-h-mid); }
+
+    /* Inspector / Control Panel */
+    .inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .panel-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    /* Stepper row */
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-pill {
+      min-height: 44px;
+      border-radius: var(--rounded-md);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .band.alt .step-pill {
+      background: var(--surface-container-low);
+    }
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Quantum Orbital Box Diagram */
+    .orbital-boxes-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+    .band:not(.alt) .orbital-boxes-panel {
+      background: var(--surface-stage);
+    }
+    .orbital-boxes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .config-formula {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .orbital-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .orb-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .orb-group-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .orb-slots {
+      display: flex;
+      gap: 4px;
+    }
+    .orb-slot {
+      width: 42px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .orb-slot.is-highlighted {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      transform: translateY(-2px);
+    }
+    .orb-slot.is-excited {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .orb-slot.is-hybrid {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .spin-up { color: var(--primary); }
+    .spin-down { color: var(--secondary); }
+    .spin-empty { color: var(--data-context); font-weight: 400; font-size: 0.875rem; }
+
+    /* Interactive Switch / Toggle controls */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-md);
+      background: var(--background);
+      cursor: pointer;
+    }
+    .band:not(.alt) .toggle-item {
+      background: var(--background);
+    }
+    .band.alt .toggle-item {
+      background: var(--surface-container-low);
+    }
+    .toggle-item.is-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .toggle-label-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .toggle-title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .toggle-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .switch-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 46px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      position: relative;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .switch-input:checked {
+      background: var(--primary);
+    }
+    .switch-input:checked::after {
+      transform: translateX(18px);
+    }
+    .switch-input:disabled {
+      cursor: not-allowed;
+    }
+
+    /* Slider control with visible label above */
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--background);
+    }
+    .band.alt .slider-field {
+      background: var(--surface-container-low);
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .slider-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .slider-val {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Orbital Mixing Meter */
+    .mix-meter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mix-bar {
+      display: flex;
+      height: 12px;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+    .mix-seg-s {
+      background: var(--orb-2s-mid);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .mix-seg-p {
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .mix-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Spec grid inside inspector */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .spec-cell {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .band.alt .spec-cell {
+      background: var(--surface-container-low);
+    }
+    .spec-k {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .spec-v {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Adaptive card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .summary-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .summary-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .chip.orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Clean Showroom Table */
+    .table-tile {
+      margin-top: var(--space-xl);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: 0.8125rem;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Rotation alert pill */
+    .status-note {
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-note.is-locked {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Practice quiz section */
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .quiz-feedback {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      min-height: 1.4em;
+    }
+    .quiz-feedback.is-positive { color: var(--positive); }
+    .quiz-feedback.is-error { color: var(--error); }
+
+    /* Footer */
+    .site-footer {
+      padding-block: var(--space-xl);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 68ch;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 399px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .band { padding-block: var(--space-xl); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .step-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .canvas-wrap { min-height: 320px; height: 340px; }
+      .tile { padding: var(--space-lg) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="band hero-band">
+    <div class="container">
+      <div class="headline-stack">
+        <span class="eyebrow">Química orgánica · Estructura y enlace covalente</span>
+        <h1>La arquitectura cuántica del carbono</h1>
+        <p class="lede">Explora de forma interactiva cómo el carbono reorganiza sus electrones de valencia, mezcla sus orbitales atómicos y construye enlaces sigma y pi sobre geometrías moleculares exactas.</p>
+        <nav class="quick-nav" aria-label="Secciones interactivas">
+          <a class="nav-pill" href="#promocion">1. Promoción y tetravalencia</a>
+          <a class="nav-pill" href="#hibridacion">2. Hibridación sp³ · sp² · sp</a>
+          <a class="nav-pill" href="#enlaces">3. Enlaces σ y π</a>
+          <a class="nav-pill" href="#practica">4. Práctica guiada</a>
+        </nav>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="tile figure">
+          <div class="label">Número atómico</div>
+          <div class="value">Z = 6</div>
+          <div class="caption">4 electrones de valencia (n = 2)</div>
+        </div>
+        <div class="tile figure">
+          <div class="label">Tetravalencia</div>
+          <div class="value">4 enlaces</div>
+          <div class="caption">Covalentes para completar el octeto</div>
+        </div>
+        <div class="tile figure">
+          <div class="label">Ángulos híbridos</div>
+          <div class="value">109.5° · 120° · 180°</div>
+          <div class="caption">Geometrías sp³, sp² y sp</div>
+        </div>
+        <div class="tile figure">
+          <div class="label">Autosaturación C–C</div>
+          <div class="value">154 → 120 pm</div>
+          <div class="caption">Menor distancia, mayor fuerza</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: ESTRUCTURA FUNDAMENTAL Y PROMOCIÓN ELECTRÓNICA -->
+    <section id="promocion" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Simulación paso a paso</span>
+          <h2>De la configuración basal a la tetravalencia</h2>
+          <p class="lede">En estado fundamental, el carbono posee solo dos electrones desapareados. Al absorber energía, promueve un electrón del orbital 2s al orbital 2p<sub>z</sub> vacío y habilita cuatro enlaces covalentes.</p>
+        </div>
+
+        <div class="lab-grid reveal">
+          <div class="stage-card">
+            <div class="stage-topbar">
+              <span class="stage-title" id="promo-stage-title">Paso 1 · Estado fundamental (basal)</span>
+              <span class="stage-badge" id="promo-stage-badge">2 e⁻ desapareados</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-promo" aria-label="Esquema animado de los orbitales 1s, 2s y 2p del carbono"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-2s"></span>Orbital 2s esférico</span>
+              <span class="legend-item"><span class="legend-swatch swatch-hybrid"></span>Orbitales 2p<sub>x</sub> / 2p<sub>y</sub></span>
+              <span class="legend-item"><span class="legend-swatch swatch-p1"></span>Orbital 2p<sub>z</sub> receptor</span>
+            </div>
+          </div>
+
+          <div class="tile inspector">
+            <div class="step-pills" role="group" aria-label="Pasos de promoción electrónica">
+              <button type="button" class="step-pill is-active" id="promo-step-0" onclick="setPromoStep(0)">1. Basal</button>
+              <button type="button" class="step-pill" id="promo-step-1" onclick="setPromoStep(1)">2. Salto 2s→2p</button>
+              <button type="button" class="step-pill" id="promo-step-2" onclick="setPromoStep(2)">3. Excitado</button>
+              <button type="button" class="step-pill" id="promo-step-3" onclick="setPromoStep(3)">4. Hibridación</button>
+            </div>
+
+            <div class="transport-row">
+              <button type="button" class="btn-secondary" id="promo-prev-btn" onclick="prevPromoStep()">Anterior</button>
+              <button type="button" class="btn-primary" id="promo-play-btn" onclick="togglePromoPlay()">Reproducir secuencia</button>
+              <button type="button" class="btn-secondary" id="promo-next-btn" onclick="nextPromoStep()">Siguiente</button>
+            </div>
+
+            <div class="orbital-boxes-panel">
+              <div class="orbital-boxes-header">
+                <span class="spec-k">Configuración electrónica</span>
+                <span class="config-formula" id="promo-config-text">1s² 2s² 2p<sub>x</sub>¹ 2p<sub>y</sub>¹ 2p<sub>z</sub>⁰</span>
+              </div>
+              <div class="orbital-row" id="promo-boxes-row">
+                <div class="orb-group">
+                  <div class="orb-slots">
+                    <div class="orb-slot" id="box-1s"><span class="spin-up">↑</span><span class="spin-down">↓</span></div>
+                  </div>
+                  <span class="orb-group-label">1s</span>
+                </div>
+                <div class="orb-group">
+                  <div class="orb-slots">
+                    <div class="orb-slot" id="box-2s"><span class="spin-up">↑</span><span class="spin-down">↓</span></div>
+                  </div>
+                  <span class="orb-group-label" id="label-2s">2s</span>
+                </div>
+                <div class="orb-group">
+                  <div class="orb-slots">
+                    <div class="orb-slot" id="box-2px"><span class="spin-up">↑</span></div>
+                    <div class="orb-slot" id="box-2py"><span class="spin-up">↑</span></div>
+                    <div class="orb-slot" id="box-2pz"><span class="spin-empty">vacío</span></div>
+                  </div>
+                  <span class="orb-group-label" id="label-2p">2p<sub>x</sub> · 2p<sub>y</sub> · 2p<sub>z</sub></span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="panel-title" id="promo-panel-heading">¿Por qué no basta el estado basal?</h3>
+              <p class="panel-desc" id="promo-panel-desc">Con Z = 6 y electronegatividad 2.5, el carbono tiene dos orbitales 2p semiocupados y el orbital 2p<sub>z</sub> vacío. Si solo usara esos dos electrones se comportaría como divalente y no completaría el octeto.</p>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-cell">
+                <div class="spec-k">Valencia aparente / real</div>
+                <div class="spec-v" id="promo-valencia">2 enlaces (divalente)</div>
+              </div>
+              <div class="spec-cell">
+                <div class="spec-k">Balance energético</div>
+                <div class="spec-v" id="promo-energy">Estado basal estable</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: LABORATORIO INTERACTIVO DE HIBRIDACIÓN -->
+    <section id="hibridacion" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Control interactivo de orbitales</span>
+          <h2>Hibridación sp³, sp² y sp en el espacio</h2>
+          <p class="lede">Al mezclarse linealmente el orbital 2s con uno, dos o tres orbitales 2p, surgen orbitales híbridos equivalentes que minimizan la repulsión electrónica y definen la geometría molecular.</p>
+        </div>
+
+        <div class="segmented-wrap reveal" role="group" aria-label="Tipo de hibridación">
+          <div class="segmented">
+            <button type="button" class="seg-btn is-active" id="hyb-btn-sp3" onclick="setHybridMode('sp3')">sp³ · Tetraédrica (109.5°)</button>
+            <button type="button" class="seg-btn" id="hyb-btn-sp2" onclick="setHybridMode('sp2')">sp² · Trigonal plana (120°)</button>
+            <button type="button" class="seg-btn" id="hyb-btn-sp" onclick="setHybridMode('sp')">sp · Lineal (180°)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid reveal">
+          <div class="stage-card">
+            <div class="stage-topbar">
+              <span class="stage-title" id="hyb-stage-title">Hibridación sp³ — 4 orbitales híbridos equivalentes</span>
+              <span class="stage-badge" id="hyb-stage-badge">109.5° · Tetraédrica</span>
+            </div>
+            <div class="canvas-wrap interactive-drag" id="hybrid-canvas-wrap">
+              <canvas id="canvas-hybrid" aria-label="Visualización 3D interactiva de orbitales híbridos"></canvas>
+              <span class="canvas-hint">Arrastra sobre el esquema para rotar los orbitales en 3D</span>
+            </div>
+            <div class="canvas-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-hybrid"></span>Orbitales híbridos (spⁿ)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-p1"></span>Orbital 2p<sub>z</sub> puro</span>
+              <span class="legend-item"><span class="legend-swatch swatch-p2"></span>Orbital 2p<sub>y</sub> puro</span>
+            </div>
+          </div>
+
+          <div class="tile inspector">
+            <h3 class="panel-title" id="hyb-panel-title">Mezcla de 1 orbital 2s + 3 orbitales 2p</h3>
+            <p class="panel-desc" id="hyb-panel-desc">Los cuatro lóbulos sp³ apuntan hacia los vértices de un tetraedro regular. Forman únicamente enlaces covalentes simples σ, propios de los alcanos.</p>
+
+            <div class="mix-meter">
+              <div class="mix-labels">
+                <span id="mix-s-label">Carácter s: 25%</span>
+                <span id="mix-p-label">Carácter p: 75%</span>
+              </div>
+              <div class="mix-bar" aria-hidden="true">
+                <div class="mix-seg-s" id="mix-bar-s" style="width: 25%;"></div>
+                <div class="mix-seg-p" id="mix-bar-p" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-item" for="tog-hyb-lobes">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Orbitales híbridos (spⁿ)</span>
+                  <span class="toggle-sub">Lóbulos equivalentes de enlace frontal</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-hyb-lobes" checked onchange="toggleHybridOption('showHybrid', this.checked)">
+              </label>
+
+              <label class="toggle-item" id="row-tog-pure-p" for="tog-hyb-purep">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Orbitales 2p puros sin hibridar</span>
+                  <span class="toggle-sub" id="sub-pure-p">Disponibles para formar enlaces π</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-hyb-purep" checked onchange="toggleHybridOption('showPureP', this.checked)">
+              </label>
+
+              <label class="toggle-item" for="tog-hyb-angles">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Ángulos y ejes de simetría</span>
+                  <span class="toggle-sub">Arcos geométricos entre lóbulos</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-hyb-angles" checked onchange="toggleHybridOption('showAngles', this.checked)">
+              </label>
+
+              <label class="toggle-item" for="tog-hyb-electrons">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Flujo luminoso de electrones</span>
+                  <span class="toggle-sub">Trayectorias orbitales animadas</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-hyb-electrons" checked onchange="toggleHybridOption('showElectrons', this.checked)">
+              </label>
+
+              <label class="toggle-item" for="tog-hyb-autorot">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Rotación espacial continua</span>
+                  <span class="toggle-sub">Giro suave para inspección 3D</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-hyb-autorot" checked onchange="toggleHybridOption('autoRotate', this.checked)">
+              </label>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label class="slider-label" for="slider-hyb-yaw">Ángulo de observación horizontal</label>
+                <span class="slider-val" id="val-hyb-yaw">28°</span>
+              </div>
+              <input type="range" id="slider-hyb-yaw" min="0" max="360" value="28" oninput="setHybridYawFromSlider(this.value)">
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-cell">
+                <div class="spec-k">Híbridos / p puros</div>
+                <div class="spec-v" id="hyb-count-val">4 sp³ · 0 p</div>
+              </div>
+              <div class="spec-cell">
+                <div class="spec-k">Ejemplos representativos</div>
+                <div class="spec-v" id="hyb-examples-val">Metano, Etano</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid reveal">
+          <div class="card-wrapper">
+            <article class="tile summary-card">
+              <span class="chip">sp³ · Alcanos</span>
+              <h3>Geometría tetraédrica (109.5°)</h3>
+              <p class="panel-desc">Un orbital 2s y tres 2p generan cuatro orbitales sp³ idénticos. Todo enlace sencillo C–C o C–H en el metano (CH₄) y el etano (C₂H₆) utiliza esta hibridación.</p>
+            </article>
+          </div>
+          <div class="card-wrapper">
+            <article class="tile summary-card">
+              <span class="chip orange">sp² · Alquenos</span>
+              <h3>Geometría trigonal plana (120°)</h3>
+              <p class="panel-desc">Tres orbitales híbridos sp² coplanares dejan un orbital 2p puro perpendicular al plano. Ese orbital p forma el enlace π en el eteno (CH₂=CH₂) y en el ácido α-linolénico.</p>
+            </article>
+          </div>
+          <div class="card-wrapper">
+            <article class="tile summary-card">
+              <span class="chip">sp · Alquinos</span>
+              <h3>Geometría lineal (180°)</h3>
+              <p class="panel-desc">Dos orbitales sp colineales dejan dos orbitales 2p puros perpendiculares entre sí (p<sub>y</sub> y p<sub>z</sub>), originando un enlace σ y dos enlaces π en el etino (HC≡CH).</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: FORMACIÓN DE ENLACES SIGMA Y PI -->
+    <section id="enlaces" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Toggle de enlaces y solapamiento</span>
+          <h2>Formación de enlaces sigma (σ) y pi (π)</h2>
+          <p class="lede">Un enlace simple contiene un solapamiento frontal σ. Un enlace doble suma 1σ + 1π y bloquea la rotación; un enlace triple combina 1σ + 2π y acorta la distancia internuclear a 120 pm.</p>
+        </div>
+
+        <div class="segmented-wrap reveal" role="group" aria-label="Tipo de enlace carbono-carbono">
+          <div class="segmented">
+            <button type="button" class="seg-btn is-active" id="bond-btn-single" onclick="setBondMode('single')">Simple (C–C) · Etano</button>
+            <button type="button" class="seg-btn" id="bond-btn-double" onclick="setBondMode('double')">Doble (C=C) · Eteno</button>
+            <button type="button" class="seg-btn" id="bond-btn-triple" onclick="setBondMode('triple')">Triple (C≡C) · Etino</button>
+          </div>
+        </div>
+
+        <div class="lab-grid reveal">
+          <div class="stage-card">
+            <div class="stage-topbar">
+              <span class="stage-title" id="bond-stage-title">Etano (CH₃–CH₃) · Enlace covalente simple</span>
+              <span class="stage-badge green" id="bond-stage-badge">1σ + 0π C–C · 154 pm</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-bond" aria-label="Simulador de solapamiento frontal sigma y lateral pi entre dos carbonos"></canvas>
+            </div>
+            <div class="canvas-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-sigma"></span>Enlace σ (solapamiento axial)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-p1"></span>Primer enlace π (lateral)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-p2"></span>Segundo enlace π (perpendicular)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-h"></span>Átomos de H (1s)</span>
+            </div>
+          </div>
+
+          <div class="tile inspector">
+            <h3 class="panel-title">Controles de enlaces y acercamiento</h3>
+            <p class="panel-desc" id="bond-panel-desc">El solapamiento frontal sp³–sp³ concentra la densidad electrónica sobre el eje internuclear, creando un enlace σ fuerte que permite rotación libre.</p>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label class="slider-label" for="slider-bond-approach">Acercamiento internuclear (solapamiento)</label>
+                <span class="slider-val" id="val-bond-approach">100% · 154 pm</span>
+              </div>
+              <input type="range" id="slider-bond-approach" min="0" max="100" value="100" oninput="setBondApproach(this.value)">
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-item" for="tog-bond-sigma">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Mostrar enlace frontal σ</span>
+                  <span class="toggle-sub">Solapamiento axial de orbitales híbridos</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-bond-sigma" checked onchange="toggleBondOption('showSigma', this.checked)">
+              </label>
+
+              <label class="toggle-item" id="row-tog-bond-pi" for="tog-bond-pi">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Mostrar enlaces laterales π</span>
+                  <span class="toggle-sub" id="sub-bond-pi">No hay orbitales p sin hibridar en el etano</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-bond-pi" checked onchange="toggleBondOption('showPi', this.checked)">
+              </label>
+
+              <label class="toggle-item" for="tog-bond-h">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Mostrar hidrógenos y enlaces C–H</span>
+                  <span class="toggle-sub">Solapamientos σ entre carbono e hidrógeno (1s)</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-bond-h" checked onchange="toggleBondOption('showHydrogens', this.checked)">
+              </label>
+
+              <label class="toggle-item" for="tog-bond-rot">
+                <span class="toggle-label-group">
+                  <span class="toggle-title">Probar rotación alrededor del eje C–C</span>
+                  <span class="toggle-sub">Comprueba la libertad en σ frente a la rigidez en π</span>
+                </span>
+                <input class="switch-input" type="checkbox" id="tog-bond-rot" checked onchange="toggleBondOption('testRotation', this.checked)">
+              </label>
+            </div>
+
+            <div class="status-note" id="bond-rotation-note">
+              Rotación libre activa: el enlace simple σ es simétrico respecto al eje internuclear y no se rompe al girar.
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-cell">
+                <div class="spec-k">Enlaces en toda la molécula</div>
+                <div class="spec-v" id="bond-total-counts">7 σ · 0 π</div>
+              </div>
+              <div class="spec-cell">
+                <div class="spec-k">Distancia de enlace C–C</div>
+                <div class="spec-v" id="bond-distance-val">154 pm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile table-tile reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Compuesto modelo</th>
+                <th>Hibridación del C</th>
+                <th>Enlace C–C</th>
+                <th>Totales σ / π</th>
+                <th>Distancia C–C</th>
+                <th>Rotación e isomería</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Metano</strong> (CH₄)</td>
+                <td>sp³ (tetraédrica, 109.5°)</td>
+                <td>Sin enlace C–C</td>
+                <td>4 σ · 0 π</td>
+                <td>—</td>
+                <td>Simetría tetraédrica completa</td>
+              </tr>
+              <tr>
+                <td><strong>Etano</strong> (CH₃–CH₃)</td>
+                <td>sp³ (tetraédrica, 109.5°)</td>
+                <td>Simple (1 σ)</td>
+                <td>7 σ · 0 π</td>
+                <td>154 pm</td>
+                <td>Rotación libre alrededor del eje σ</td>
+              </tr>
+              <tr>
+                <td><strong>Eteno</strong> (CH₂=CH₂)</td>
+                <td>sp² (trigonal plana, 120°)</td>
+                <td>Doble (1 σ + 1 π)</td>
+                <td>5 σ · 1 π</td>
+                <td>133 pm</td>
+                <td>Rigidez por el enlace π; permite isomería cis–trans</td>
+              </tr>
+              <tr>
+                <td><strong>Etino</strong> (HC≡CH)</td>
+                <td>sp (lineal, 180°)</td>
+                <td>Triple (1 σ + 2 π)</td>
+                <td>3 σ · 2 π</td>
+                <td>120 pm</td>
+                <td>Rigidez lineal; máxima densidad electrónica entre C</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: PRÁCTICA GUIADA -->
+    <section id="practica" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Verificación conceptual</span>
+          <h2>Pon a prueba tu lectura orbital</h2>
+          <p class="lede">Cuatro preguntas breves basadas en ejercicios clásicos de química orgánica para confirmar el conteo de enlaces σ y π, la hibridación y la tetravalencia.</p>
+        </div>
+
+        <div class="quiz-header-bar reveal">
+          <span class="stage-badge" id="quiz-score-badge">Progreso: 0 de 4 respondidas</span>
+          <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Reiniciar respuestas</button>
+        </div>
+
+        <div class="quiz-grid reveal" id="quiz-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Fuentes de referencia científica:</strong> Química del carbono (IES El Clot · FisQuiWeb); Química 2, Ciclo Diversificado (Salesiana, Unidades I y II); Guía Teórico Práctica de Química Orgánica (FCF UNSE); Ejercicios para el curso de Química Orgánica I (UAM / Coordinación de Extensión Universitaria); Hidrocarburos Alifáticos (M. C. Solano Chumpitaz, UNE); Unidad I: Introducción a Química Orgánica (Webcolegios).</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       DESIGN TOKEN READER & UTILITY HELPERS
+       ============================================================ */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      if (clean.length === 3) {
+        const r = parseInt(clean[0] + clean[0], 16);
+        const g = parseInt(clean[1] + clean[1], 16);
+        const b = parseInt(clean[2] + clean[2], 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const PAL = {
+      bg: getToken('--surface-stage') || '#ffffff',
+      grid: getToken('--outline-variant') || '#e5e5ea',
+      ink: getToken('--on-surface') || '#1d1d1f',
+      muted: getToken('--on-surface-variant') || '#6e6e73',
+      primary: getToken('--primary') || '#006bd6',
+      secondary: getToken('--secondary') || '#bf4800',
+      positive: getToken('--positive') || '#248a3d',
+      nucCore: getToken('--orb-nucleus-core') || '#fff6e5',
+      nucMid: getToken('--orb-nucleus-mid') || '#f59e0b',
+      nucEdge: getToken('--orb-nucleus-edge') || '#b45309',
+      s1Core: getToken('--orb-1s-core') || '#f0f9ff',
+      s1Edge: getToken('--orb-1s-edge') || '#64748b',
+      s2Core: getToken('--orb-2s-core') || '#ecfeff',
+      s2Mid: getToken('--orb-2s-mid') || '#06b6d4',
+      s2Glow: getToken('--orb-2s-glow') || '#0284c7',
+      hybCore: getToken('--orb-hybrid-core') || '#f0f7ff',
+      hybMid: getToken('--orb-hybrid-mid') || '#38bdf8',
+      hybGlow: getToken('--orb-hybrid-glow') || '#006bd6',
+      p1Core: getToken('--orb-p1-core') || '#fff7ed',
+      p1Mid: getToken('--orb-p1-mid') || '#fb923c',
+      p1Glow: getToken('--orb-p1-glow') || '#bf4800',
+      p2Core: getToken('--orb-p2-core') || '#faf5ff',
+      p2Mid: getToken('--orb-p2-mid') || '#c084fc',
+      p2Glow: getToken('--orb-p2-glow') || '#8944ab',
+      sigCore: getToken('--orb-sigma-core') || '#ecfdf5',
+      sigMid: getToken('--orb-sigma-mid') || '#2dd4bf',
+      sigGlow: getToken('--orb-sigma-glow') || '#006bd6',
+      hCore: getToken('--orb-h-core') || '#f8fafc',
+      hMid: getToken('--orb-h-mid') || '#94a3b8',
+      hGlow: getToken('--orb-h-glow') || '#475569',
+      eCore: getToken('--orb-electron-core') || '#ffffff',
+      eBlue: getToken('--orb-electron-blue') || '#006bd6',
+      eAmber: getToken('--orb-electron-amber') || '#ea580c',
+      eViolet: getToken('--orb-electron-violet') || '#8944ab'
+    };
+
+    function sizeCanvasToParent(canvas) {
+      if (!canvas || !canvas.parentElement) return { w: 600, h: 400 };
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(260, Math.round(rect.width));
+      const h = Math.max(260, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w, h, ctx };
+    }
+
+    /* ============================================================
+       LUMINOUS DRAWING PRIMITIVES (LIGHT BACKGROUND GLOW SHADERS)
+       ============================================================ */
+    function drawBackdropRings(ctx, cx, cy, maxR) {
+      ctx.save();
+      ctx.strokeStyle = PAL.grid;
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, (maxR * i) / 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(cx - maxR - 18, cy);
+      ctx.lineTo(cx + maxR + 18, cy);
+      ctx.moveTo(cx, cy - maxR - 18);
+      ctx.lineTo(cx, cy + maxR + 18);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLuminousSphere(ctx, x, y, r, coreHex, midHex, glowHex, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      /* Soft luminous outer aura */
+      const aura = ctx.createRadialGradient(x, y, r * 0.15, x, y, r * 1.38);
+      aura.addColorStop(0, hexToRgba(midHex, 0.28));
+      aura.addColorStop(0.58, hexToRgba(glowHex, 0.14));
+      aura.addColorStop(1, hexToRgba(glowHex, 0));
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* Volumetric bright body */
+      const body = ctx.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.08, x, y, r);
+      body.addColorStop(0, coreHex);
+      body.addColorStop(0.55, hexToRgba(midHex, 0.42));
+      body.addColorStop(1, hexToRgba(glowHex, 0.65));
+      ctx.fillStyle = body;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* Crisp luminous rim */
+      ctx.strokeStyle = hexToRgba(glowHex, 0.55);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawNucleus(ctx, x, y, r, label) {
+      ctx.save();
+      const aura = ctx.createRadialGradient(x, y, 2, x, y, r * 2.4);
+      aura.addColorStop(0, hexToRgba(PAL.nucMid, 0.55));
+      aura.addColorStop(0.6, hexToRgba(PAL.nucEdge, 0.16));
+      aura.addColorStop(1, hexToRgba(PAL.nucEdge, 0));
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
+      grad.addColorStop(0, PAL.nucCore);
+      grad.addColorStop(0.55, PAL.nucMid);
+      grad.addColorStop(1, PAL.nucEdge);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (label) {
+        ctx.fillStyle = PAL.ink;
+        ctx.font = `700 11px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 0.5);
+      }
+      ctx.restore();
+    }
+
+    function drawLuminousLobe(ctx, cx, cy, angleRad, length, width, coreHex, midHex, glowHex, alpha) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angleRad);
+      ctx.globalAlpha = alpha;
+
+      /* Outer glow halo */
+      ctx.save();
+      ctx.filter = 'blur(8px)';
+      ctx.fillStyle = hexToRgba(midHex, 0.34);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(length * 0.34, -width * 0.9, length * 1.05, -width * 0.95, length, 0);
+      ctx.bezierCurveTo(length * 1.05, width * 0.95, length * 0.34, width * 0.9, 0, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      /* Crisp luminous lobe */
+      const grad = ctx.createRadialGradient(length * 0.62, -width * 0.16, width * 0.08, length * 0.56, 0, length * 0.72);
+      grad.addColorStop(0, coreHex);
+      grad.addColorStop(0.45, hexToRgba(midHex, 0.45));
+      grad.addColorStop(0.88, hexToRgba(glowHex, 0.62));
+      grad.addColorStop(1, hexToRgba(glowHex, 0.78));
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(length * 0.32, -width * 0.82, length * 1.04, -width * 0.88, length, 0);
+      ctx.bezierCurveTo(length * 1.04, width * 0.88, length * 0.32, width * 0.82, 0, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = hexToRgba(glowHex, 0.72);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      /* Bright specular inner streak */
+      ctx.fillStyle = hexToRgba(PAL.eCore, 0.65);
+      ctx.beginPath();
+      ctx.ellipse(length * 0.65, -width * 0.16, length * 0.16, width * 0.12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawElectronDot(ctx, x, y, colorHex, trailPoints) {
+      ctx.save();
+      if (trailPoints && trailPoints.length > 1) {
+        for (let i = 1; i < trailPoints.length; i++) {
+          const t = i / trailPoints.length;
+          ctx.strokeStyle = hexToRgba(colorHex, t * 0.48);
+          ctx.lineWidth = 1.5 + t * 2.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(trailPoints[i - 1].x, trailPoints[i - 1].y);
+          ctx.lineTo(trailPoints[i].x, trailPoints[i].y);
+          ctx.stroke();
+        }
+      }
+
+      /* Bright halo around electron */
+      const halo = ctx.createRadialGradient(x, y, 1, x, y, 14);
+      halo.addColorStop(0, hexToRgba(PAL.eCore, 0.95));
+      halo.addColorStop(0.35, hexToRgba(colorHex, 0.68));
+      halo.addColorStop(1, hexToRgba(colorHex, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(x, y, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = PAL.eCore;
+      ctx.strokeStyle = colorHex;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(x, y, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCanvasTag(ctx, text, x, y, colorHex) {
+      ctx.save();
+      ctx.font = `600 12px Inter, sans-serif`;
+      const metrics = ctx.measureText(text);
+      const padX = 8;
+      const w = metrics.width + padX * 2;
+      const h = 22;
+      ctx.fillStyle = hexToRgba(PAL.bg, 0.9);
+      ctx.strokeStyle = hexToRgba(colorHex, 0.35);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(x - w / 2, y - h / 2, w, h, 999);
+      } else {
+        const r = h / 2;
+        const left = x - w / 2;
+        const top = y - h / 2;
+        ctx.moveTo(left + r, top);
+        ctx.lineTo(left + w - r, top);
+        ctx.arc(left + w - r, top + r, r, -Math.PI / 2, Math.PI / 2);
+        ctx.lineTo(left + r, top + h);
+        ctx.arc(left + r, top + r, r, Math.PI / 2, (Math.PI * 3) / 2);
+        ctx.closePath();
+      }
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = colorHex;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y + 0.5);
+      ctx.restore();
+    }
+
+    /* ============================================================
+       SECTION 1: PROMOTION STEP-BY-STEP SIMULATOR
+       ============================================================ */
+    const PROMO_STEPS = [
+      {
+        title: `Paso 1 · Estado fundamental (basal)`,
+        badge: `2 e⁻ desapareados`,
+        badgeClass: `stage-badge`,
+        config: `1s² 2s² 2p<sub>x</sub>¹ 2p<sub>y</sub>¹ 2p<sub>z</sub>⁰`,
+        heading: `¿Por qué no basta el estado basal?`,
+        desc: `Con Z = 6 y electronegatividad 2.5, el carbono tiene dos orbitales 2p semiocupados y el orbital 2p_z vacío. Si solo usara esos dos electrones se comportaría como divalente y no completaría el octeto.`,
+        valencia: `2 enlaces (divalente)`,
+        energy: `Estado basal estable`
+      },
+      {
+        title: `Paso 2 · Absorción de energía y salto 2s → 2p_z`,
+        badge: `Promoción activa`,
+        badgeClass: `stage-badge amber`,
+        config: `1s² 2s² → 2s¹ 2p<sub>z</sub>¹`,
+        heading: `Promoción electrónica hacia el orbital vacío`,
+        desc: `El átomo absorbe una pequeña cantidad de energía del ambiente y promueve uno de los electrones apareados del orbital 2s hacia el orbital 2p_z vacío.`,
+        valencia: `En transición hacia 4`,
+        energy: `Absorbe energía inicial`
+      },
+      {
+        title: `Paso 3 · Estado excitado (tetravalencia)`,
+        badge: `4 e⁻ desapareados`,
+        badgeClass: `stage-badge green`,
+        config: `1s² 2s¹ 2p<sub>x</sub>¹ 2p<sub>y</sub>¹ 2p<sub>z</sub>¹`,
+        heading: `Cuatro electrones desapareados listos para enlazar`,
+        desc: `Ahora el carbono posee cuatro electrones desapareados en su nivel de valencia (n = 2). El gasto energético del salto se compensa con creces al formar cuatro enlaces covalentes estables.`,
+        valencia: `4 enlaces (tetravalente)`,
+        energy: `Compensada por 4 enlaces`
+      },
+      {
+        title: `Paso 4 · Mezcla hacia orbitales híbridos`,
+        badge: `4 orbitales equivalentes`,
+        badgeClass: `stage-badge`,
+        config: `1s² (sp³)⁴  [o sp² / sp]`,
+        heading: `Nivelación energética y equivalencia espacial`,
+        desc: `Para explicar por qué los cuatro enlaces del metano (CH₄) son idénticos, el carbono combina linealmente el orbital 2s con los orbitales 2p formando orbitales híbridos equivalentes.`,
+        valencia: `4 enlaces equivalentes`,
+        energy: `Menor repulsión espacial`
+      }
+    ];
+
+    const promoState = {
+      step: 0,
+      playing: false,
+      jumpProgress: 0,
+      morphProgress: 0,
+      stepTimer: 0
+    };
+
+    function setPromoStep(idx) {
+      promoState.step = Math.max(0, Math.min(3, idx));
+      promoState.stepTimer = 0;
+      if (promoState.step === 1) promoState.jumpProgress = 0;
+      if (promoState.step >= 2) promoState.jumpProgress = 1;
+      if (promoState.step < 1) promoState.jumpProgress = 0;
+      updatePromoUI();
+    }
+
+    function prevPromoStep() {
+      promoState.playing = false;
+      setPromoStep(promoState.step - 1);
+    }
+
+    function nextPromoStep() {
+      promoState.playing = false;
+      setPromoStep(promoState.step + 1);
+    }
+
+    function togglePromoPlay() {
+      promoState.playing = !promoState.playing;
+      if (promoState.playing && promoState.step === 3) {
+        promoState.step = 0;
+        promoState.jumpProgress = 0;
+      }
+      promoState.stepTimer = 0;
+      updatePromoUI();
+    }
+
+    function updatePromoUI() {
+      const s = PROMO_STEPS[promoState.step];
+      const titleEl = document.getElementById('promo-stage-title');
+      const badgeEl = document.getElementById('promo-stage-badge');
+      const cfgEl = document.getElementById('promo-config-text');
+      const headEl = document.getElementById('promo-panel-heading');
+      const descEl = document.getElementById('promo-panel-desc');
+      const valEl = document.getElementById('promo-valencia');
+      const engEl = document.getElementById('promo-energy');
+      const playBtn = document.getElementById('promo-play-btn');
+      const prevBtn = document.getElementById('promo-prev-btn');
+      const nextBtn = document.getElementById('promo-next-btn');
+
+      if (titleEl) titleEl.textContent = s.title;
+      if (badgeEl) {
+        badgeEl.textContent = s.badge;
+        badgeEl.className = s.badgeClass;
+      }
+      if (cfgEl) cfgEl.innerHTML = s.config;
+      if (headEl) headEl.textContent = s.heading;
+      if (descEl) descEl.innerHTML = s.desc.replace(/2p_z/g, '2p<sub>z</sub>');
+      if (valEl) valEl.textContent = s.valencia;
+      if (engEl) engEl.textContent = s.energy;
+      if (playBtn) playBtn.textContent = promoState.playing ? `Pausar secuencia` : `Reproducir secuencia`;
+      if (prevBtn) prevBtn.disabled = promoState.step === 0;
+      if (nextBtn) nextBtn.disabled = promoState.step === 3;
+
+      for (let i = 0; i < 4; i++) {
+        const pill = document.getElementById(`promo-step-${i}`);
+        if (pill) pill.classList.toggle('is-active', i === promoState.step);
+      }
+
+      /* Update Quantum Orbital Boxes */
+      const b2s = document.getElementById('box-2s');
+      const b2px = document.getElementById('box-2px');
+      const b2py = document.getElementById('box-2py');
+      const b2pz = document.getElementById('box-2pz');
+      const l2s = document.getElementById('label-2s');
+      const l2p = document.getElementById('label-2p');
+
+      if (!b2s || !b2px || !b2py || !b2pz) return;
+      b2s.className = 'orb-slot';
+      b2px.className = 'orb-slot';
+      b2py.className = 'orb-slot';
+      b2pz.className = 'orb-slot';
+
+      if (promoState.step === 0) {
+        b2s.innerHTML = `<span class="spin-up">↑</span><span class="spin-down">↓</span>`;
+        b2px.innerHTML = `<span class="spin-up">↑</span>`;
+        b2py.innerHTML = `<span class="spin-up">↑</span>`;
+        b2pz.innerHTML = `<span class="spin-empty">vacío</span>`;
+        if (l2s) l2s.textContent = `2s`;
+        if (l2p) innerHTMLSafe(l2p, `2p<sub>x</sub> · 2p<sub>y</sub> · 2p<sub>z</sub>`);
+      } else if (promoState.step === 1) {
+        b2s.innerHTML = `<span class="spin-up">↑</span>`;
+        b2s.classList.add('is-excited');
+        b2px.innerHTML = `<span class="spin-up">↑</span>`;
+        b2py.innerHTML = `<span class="spin-up">↑</span>`;
+        b2pz.innerHTML = `<span class="spin-up">↗</span>`;
+        b2pz.classList.add('is-excited');
+        if (l2s) l2s.textContent = `2s (cede 1 e⁻)`;
+        if (l2p) innerHTMLSafe(l2p, `2p<sub>x</sub> · 2p<sub>y</sub> · 2p<sub>z</sub> (recibe)`);
+      } else if (promoState.step === 2) {
+        b2s.innerHTML = `<span class="spin-up">↑</span>`;
+        b2s.classList.add('is-highlighted');
+        b2px.innerHTML = `<span class="spin-up">↑</span>`;
+        b2px.classList.add('is-highlighted');
+        b2py.innerHTML = `<span class="spin-up">↑</span>`;
+        b2py.classList.add('is-highlighted');
+        b2pz.innerHTML = `<span class="spin-up">↑</span>`;
+        b2pz.classList.add('is-highlighted');
+        if (l2s) l2s.textContent = `2s`;
+        if (l2p) innerHTMLSafe(l2p, `2p<sub>x</sub> · 2p<sub>y</sub> · 2p<sub>z</sub>`);
+      } else {
+        [b2s, b2px, b2py, b2pz].forEach(el => {
+          el.innerHTML = `<span class="spin-up">↑</span>`;
+          el.classList.add('is-hybrid');
+        });
+        if (l2s) l2s.textContent = `sp³`;
+        if (l2p) innerHTMLSafe(l2p, `sp³ · sp³ · sp³`);
+      }
+    }
+
+    function innerHTMLSafe(el, html) {
+      if (el) el.innerHTML = html;
+    }
+
+    function drawPromoScene(timeSec, dt) {
+      const canvas = document.getElementById('canvas-promo');
+      if (!canvas) return;
+      const { w, h, ctx } = sizeCanvasToParent(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      /* Advance state timers */
+      if (promoState.playing && !prefersReducedMotion) {
+        promoState.stepTimer += dt;
+        if (promoState.step === 1) {
+          promoState.jumpProgress = Math.min(1, promoState.jumpProgress + dt * 0.45);
+          if (promoState.stepTimer > 3.0) {
+            promoState.step = 2;
+            promoState.stepTimer = 0;
+            updatePromoUI();
+          }
+        } else if (promoState.stepTimer > 3.2) {
+          promoState.step = (promoState.step + 1) % 4;
+          promoState.stepTimer = 0;
+          if (promoState.step === 0) promoState.jumpProgress = 0;
+          updatePromoUI();
+        }
+      } else if (promoState.step === 1) {
+        promoState.jumpProgress = prefersReducedMotion ? 0.55 : Math.min(1, promoState.jumpProgress + dt * 0.48);
+        if (promoState.jumpProgress >= 1 && !prefersReducedMotion) {
+          /* Gently loop pulse on step 1 when paused on step 1 */
+          promoState.jumpProgress = (timeSec * 0.42) % 1;
+        }
+      }
+
+      const targetMorph = promoState.step === 3 ? 1 : 0;
+      promoState.morphProgress += (targetMorph - promoState.morphProgress) * (prefersReducedMotion ? 1 : Math.min(1, dt * 5));
+
+      const cx = w * 0.5;
+      const cy = h * 0.52;
+      const scale = Math.min(w, h) / 400;
+      const t = prefersReducedMotion ? 0.4 : timeSec;
+
+      drawBackdropRings(ctx, cx, cy, 155 * scale);
+
+      /* Energy absorption pulse on step 1 */
+      if (promoState.step === 1) {
+        const pulseR = (45 + ((t * 70) % 120)) * scale;
+        const pulseAlpha = Math.max(0, 1 - ((t * 70) % 120) / 120) * 0.45;
+        ctx.save();
+        ctx.strokeStyle = hexToRgba(PAL.secondary, pulseAlpha);
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const morph = promoState.morphProgress;
+
+      if (morph < 0.85) {
+        const atomicAlpha = 1 - morph;
+        /* 2s orbital sphere */
+        drawLuminousSphere(ctx, cx, cy, 74 * scale, PAL.s2Core, PAL.s2Mid, PAL.s2Glow, 0.85 * atomicAlpha);
+
+        /* 2px horizontal dumbbell */
+        const pLen = 132 * scale;
+        const pWid = 46 * scale;
+        drawLuminousLobe(ctx, cx, cy, 0, pLen, pWid, PAL.hybCore, PAL.hybMid, PAL.hybGlow, 0.78 * atomicAlpha);
+        drawLuminousLobe(ctx, cx, cy, Math.PI, pLen, pWid, PAL.hybCore, PAL.hybMid, PAL.hybGlow, 0.78 * atomicAlpha);
+
+        /* 2py tilted diagonal dumbbell */
+        drawLuminousLobe(ctx, cx, cy, -Math.PI * 0.28, pLen * 0.88, pWid * 0.88, PAL.hybCore, PAL.hybMid, PAL.hybGlow, 0.65 * atomicAlpha);
+        drawLuminousLobe(ctx, cx, cy, Math.PI * 0.72, pLen * 0.88, pWid * 0.88, PAL.hybCore, PAL.hybMid, PAL.hybGlow, 0.65 * atomicAlpha);
+
+        /* 2pz vertical dumbbell (dim when empty, glowing orange when receiving electron) */
+        const pzActive = promoState.step === 0 ? 0.25 : promoState.step === 1 ? 0.35 + promoState.jumpProgress * 0.6 : 0.92;
+        drawLuminousLobe(ctx, cx, cy, -Math.PI / 2, pLen, pWid, PAL.p1Core, PAL.p1Mid, PAL.p1Glow, pzActive * atomicAlpha);
+        drawLuminousLobe(ctx, cx, cy, Math.PI / 2, pLen, pWid, PAL.p1Core, PAL.p1Mid, PAL.p1Glow, pzActive * atomicAlpha);
+
+        /* 1s inner shell */
+        drawLuminousSphere(ctx, cx, cy, 32 * scale, PAL.s1Core, PAL.s1Edge, PAL.s1Edge, 0.55 * atomicAlpha);
+      }
+
+      if (morph > 0.05) {
+        /* 4 sp3 hybrid lobes in tetrahedral projection */
+        const hLen = 136 * scale;
+        const hWid = 50 * scale;
+        const angles = [-Math.PI / 2, Math.PI * 0.16, Math.PI * 0.84, Math.PI * 0.52];
+        const scales = [1, 0.96, 0.96, 0.82];
+        angles.forEach((ang, i) => {
+          drawLuminousLobe(ctx, cx, cy, ang, hLen * scales[i], hWid * scales[i], PAL.hybCore, PAL.hybMid, PAL.hybGlow, morph * (i === 3 ? 0.75 : 0.92));
+        });
+      }
+
+      /* Nucleus */
+      drawNucleus(ctx, cx, cy, 14 * scale, `C`);
+
+      /* Electrons animation */
+      /* 1s pair */
+      for (let i = 0; i < 2; i++) {
+        const a = t * 2.8 + i * Math.PI;
+        const ex = cx + Math.cos(a) * 23 * scale;
+        const ey = cy + Math.sin(a) * 16 * scale;
+        drawElectronDot(ctx, ex, ey, PAL.s1Edge, null);
+      }
+
+      if (morph < 0.5) {
+        /* 2s electron #1 (stays in 2s) */
+        const a2s1 = t * 1.9;
+        const trail2s1 = [];
+        for (let k = 6; k >= 0; k--) {
+          const tt = a2s1 - k * 0.12;
+          trail2s1.push({ x: cx + Math.cos(tt) * 62 * scale, y: cy + Math.sin(tt) * 56 * scale });
+        }
+        drawElectronDot(ctx, trail2s1[trail2s1.length - 1].x, trail2s1[trail2s1.length - 1].y, PAL.s2Glow, trail2s1);
+
+        /* 2px electron */
+        const apx = t * 2.2;
+        const trailPx = [];
+        for (let k = 6; k >= 0; k--) {
+          const tt = apx - k * 0.12;
+          trailPx.push({
+            x: cx + Math.sin(tt) * 98 * scale,
+            y: cy + Math.sin(2 * tt) * 22 * scale
+          });
+        }
+        drawElectronDot(ctx, trailPx[trailPx.length - 1].x, trailPx[trailPx.length - 1].y, PAL.eBlue, trailPx);
+
+        /* 2py electron */
+        const apy = t * 2.0 + 1.4;
+        const angY = -Math.PI * 0.28;
+        const trailPy = [];
+        for (let k = 6; k >= 0; k--) {
+          const tt = apy - k * 0.12;
+          const lx = Math.sin(tt) * 86 * scale;
+          const ly = Math.sin(2 * tt) * 18 * scale;
+          trailPy.push({
+            x: cx + lx * Math.cos(angY) - ly * Math.sin(angY),
+            y: cy + lx * Math.sin(angY) + ly * Math.cos(angY)
+          });
+        }
+        drawElectronDot(ctx, trailPy[trailPy.length - 1].x, trailPy[trailPy.length - 1].y, PAL.eBlue, trailPy);
+
+        /* Promoted electron (either in 2s, jumping, or orbiting in 2pz) */
+        if (promoState.step === 0) {
+          const a2s2 = t * 1.9 + Math.PI;
+          const trail2s2 = [];
+          for (let k = 6; k >= 0; k--) {
+            const tt = a2s2 - k * 0.12;
+            trail2s2.push({ x: cx + Math.cos(tt) * 62 * scale, y: cy + Math.sin(tt) * 56 * scale });
+          }
+          drawElectronDot(ctx, trail2s2[trail2s2.length - 1].x, trail2s2[trail2s2.length - 1].y, PAL.eAmber, trail2s2);
+        } else if (promoState.step === 1) {
+          const jp = promoState.jumpProgress;
+          /* Smooth cubic bezier jump from 2s sphere to upper 2pz lobe */
+          const p0 = { x: cx - 52 * scale, y: cy + 28 * scale };
+          const p1 = { x: cx - 88 * scale, y: cy - 35 * scale };
+          const p2 = { x: cx - 34 * scale, y: cy - 115 * scale };
+          const p3 = { x: cx, y: cy - 92 * scale };
+
+          ctx.save();
+          ctx.strokeStyle = hexToRgba(PAL.secondary, 0.48);
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+          ctx.stroke();
+          ctx.restore();
+
+          const trailJump = [];
+          for (let k = 6; k >= 0; k--) {
+            const u = Math.max(0, jp - k * 0.035);
+            const m = 1 - u;
+            trailJump.push({
+              x: m * m * m * p0.x + 3 * m * m * u * p1.x + 3 * m * u * u * p2.x + u * u * u * p3.x,
+              y: m * m * m * p0.y + 3 * m * m * u * p1.y + 3 * m * u * u * p2.y + u * u * u * p3.y
+            });
+          }
+          drawElectronDot(ctx, trailJump[trailJump.length - 1].x, trailJump[trailJump.length - 1].y, PAL.eAmber, trailJump);
+          drawCanvasTag(ctx, `+ Energía (2s → 2pz)`, cx - 94 * scale, cy - 86 * scale, PAL.secondary);
+        } else {
+          const apz = t * 2.1 + 0.5;
+          const trailPz = [];
+          for (let k = 6; k >= 0; k--) {
+            const tt = apz - k * 0.12;
+            trailPz.push({
+              x: cx + Math.sin(2 * tt) * 22 * scale,
+              y: cy + Math.sin(tt) * 98 * scale
+            });
+          }
+          drawElectronDot(ctx, trailPz[trailPz.length - 1].x, trailPz[trailPz.length - 1].y, PAL.eAmber, trailPz);
+        }
+      } else {
+        /* 4 electrons orbiting inside sp3 lobes */
+        const angles = [-Math.PI / 2, Math.PI * 0.16, Math.PI * 0.84, Math.PI * 0.52];
+        const scales = [1, 0.96, 0.96, 0.82];
+        angles.forEach((ang, i) => {
+          const phase = t * 2.1 + i * 1.5;
+          const dist = (45 + Math.abs(Math.sin(phase)) * 68) * scales[i] * scale;
+          const lat = Math.sin(phase * 2) * 15 * scale;
+          const ex = cx + Math.cos(ang) * dist - Math.sin(ang) * lat;
+          const ey = cy + Math.sin(ang) * dist + Math.cos(ang) * lat;
+          drawElectronDot(ctx, ex, ey, PAL.eBlue, null);
+        });
+      }
+
+      /* Canvas labels */
+      if (morph < 0.5) {
+        drawCanvasTag(ctx, `2pₓ`, cx + 124 * scale, cy + 28 * scale, PAL.primary);
+        drawCanvasTag(ctx, promoState.step === 0 ? `2p_z (vacío)` : `2p_z (1 e⁻)`, cx + 52 * scale, cy - 122 * scale, PAL.secondary);
+        drawCanvasTag(ctx, promoState.step === 0 ? `2s (2 e⁻)` : `2s (1 e⁻)`, cx - 78 * scale, cy + 72 * scale, PAL.s2Glow);
+      } else {
+        drawCanvasTag(ctx, `4 orbitales híbridos sp³ (109.5°)`, cx, cy - 152 * scale, PAL.primary);
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: 3D HYBRIDIZATION LAB (sp3, sp2, sp)
+       ============================================================ */
+    const HYBRID_DATA = {
+      sp3: {
+        stageTitle: `Hibridación sp³ — 4 orbitales híbridos equivalentes`,
+        badge: `109.5° · Tetraédrica`,
+        panelTitle: `Mezcla de 1 orbital 2s + 3 orbitales 2p`,
+        panelDesc: `Los cuatro lóbulos sp³ apuntan hacia los vértices de un tetraedro regular. Forman únicamente enlaces covalentes simples σ, propios de los alcanos.`,
+        sPct: 25,
+        pPct: 75,
+        counts: `4 sp³ · 0 p`,
+        examples: `Metano, Etano`,
+        hasPureP: false,
+        purePNote: `Todos los orbitales 2p participaron en la hibridación`,
+        angleLabel: `109.5°`,
+        hybridDirs: [
+          { x: 0, y: -1, z: 0 },
+          { x: 0.9428, y: 0.3333, z: 0 },
+          { x: -0.4714, y: 0.3333, z: 0.8165 },
+          { x: -0.4714, y: 0.3333, z: -0.8165 }
+        ],
+        purePDirs: []
+      },
+      sp2: {
+        stageTitle: `Hibridación sp² — 3 híbridos coplanares + 1 orbital p puro`,
+        badge: `120° · Trigonal plana`,
+        panelTitle: `Mezcla de 1 orbital 2s + 2 orbitales 2p`,
+        panelDesc: `Tres orbitales sp² se ubican en un plano a 120°, mientras el orbital 2p puro restante queda perpendicular al plano (90°) para formar enlaces π en alquenos.`,
+        sPct: 33.3,
+        pPct: 66.7,
+        counts: `3 sp² · 1 p`,
+        examples: `Eteno, Benceno`,
+        hasPureP: true,
+        purePNote: `1 orbital 2p perpendicular al plano (enlace π)`,
+        angleLabel: `120°`,
+        hybridDirs: [
+          { x: 1, y: 0, z: 0 },
+          { x: -0.5, y: 0, z: 0.866 },
+          { x: -0.5, y: 0, z: -0.866 }
+        ],
+        purePDirs: [
+          { x: 0, y: -1, z: 0, kind: 'p1' }
+        ]
+      },
+      sp: {
+        stageTitle: `Hibridación sp — 2 híbridos lineales + 2 orbitales p puros`,
+        badge: `180° · Lineal`,
+        panelTitle: `Mezcla de 1 orbital 2s + 1 orbital 2p`,
+        panelDesc: `Dos orbitales sp se orientan en línea recta (180°). Los dos orbitales 2p puros permanecen perpendiculares entre sí (90°), habilitando enlaces triples en alquinos.`,
+        sPct: 50,
+        pPct: 50,
+        counts: `2 sp · 2 p`,
+        examples: `Etino, Propino`,
+        hasPureP: true,
+        purePNote: `2 orbitales 2p perpendiculares (2 enlaces π)`,
+        angleLabel: `180°`,
+        hybridDirs: [
+          { x: 1, y: 0, z: 0 },
+          { x: -1, y: 0, z: 0 }
+        ],
+        purePDirs: [
+          { x: 0, y: -1, z: 0, kind: 'p1' },
+          { x: 0, y: 0, z: 1, kind: 'p2' }
+        ]
+      }
+    };
+
+    const hybState = {
+      mode: 'sp3',
+      yaw: 28 * (Math.PI / 180),
+      pitch: 20 * (Math.PI / 180),
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      showHybrid: true,
+      showPureP: true,
+      showAngles: true,
+      showElectrons: true,
+      autoRotate: !prefersReducedMotion
+    };
+
+    function setHybridMode(mode) {
+      if (!HYBRID_DATA[mode]) return;
+      hybState.mode = mode;
+      updateHybridUI();
+    }
+
+    function toggleHybridOption(key, checked) {
+      hybState[key] = Boolean(checked);
+    }
+
+    function setHybridYawFromSlider(degVal) {
+      const deg = Number(degVal) || 0;
+      hybState.yaw = deg * (Math.PI / 180);
+      hybState.autoRotate = false;
+      const autoCheck = document.getElementById('tog-hyb-autorot');
+      if (autoCheck) autoCheck.checked = false;
+      const valSpan = document.getElementById('val-hyb-yaw');
+      if (valSpan) valSpan.textContent = `${Math.round(deg)}°`;
+    }
+
+    function updateHybridUI() {
+      const d = HYBRID_DATA[hybState.mode];
+      ['sp3', 'sp2', 'sp'].forEach(m => {
+        const btn = document.getElementById(`hyb-btn-${m}`);
+        if (btn) btn.classList.toggle('is-active', m === hybState.mode);
+      });
+
+      const titleEl = document.getElementById('hyb-stage-title');
+      const badgeEl = document.getElementById('hyb-stage-badge');
+      const pTitle = document.getElementById('hyb-panel-title');
+      const pDesc = document.getElementById('hyb-panel-desc');
+      const sLbl = document.getElementById('mix-s-label');
+      const pLbl = document.getElementById('mix-p-label');
+      const barS = document.getElementById('mix-bar-s');
+      const barP = document.getElementById('mix-bar-p');
+      const cntEl = document.getElementById('hyb-count-val');
+      const exEl = document.getElementById('hyb-examples-val');
+      const rowPureP = document.getElementById('row-tog-pure-p');
+      const togPureP = document.getElementById('tog-hyb-purep');
+      const subPureP = document.getElementById('sub-pure-p');
+
+      if (titleEl) titleEl.textContent = d.stageTitle;
+      if (badgeEl) badgeEl.textContent = d.badge;
+      if (pTitle) pTitle.textContent = d.panelTitle;
+      if (pDesc) pDesc.textContent = d.panelDesc;
+      if (sLbl) sLbl.textContent = `Carácter s: ${d.sPct}%`;
+      if (pLbl) pLbl.textContent = `Carácter p: ${d.pPct}%`;
+      if (barS) barS.style.width = `${d.sPct}%`;
+      if (barP) barP.style.width = `${d.pPct}%`;
+      if (cntEl) cntEl.textContent = d.counts;
+      if (exEl) exEl.textContent = d.examples;
+
+      if (rowPureP && togPureP && subPureP) {
+        rowPureP.classList.toggle('is-disabled', !d.hasPureP);
+        togPureP.disabled = !d.hasPureP;
+        subPureP.textContent = d.purePNote;
+      }
+    }
+
+    function rotateVec3(v, yaw, pitch) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = v.x * cy - v.z * sy;
+      const z1 = v.x * sy + v.z * cy;
+      const y2 = v.y * cp - z1 * sp;
+      const z2 = v.y * sp + z1 * cp;
+      return { x: x1, y: y2, z: z2 };
+    }
+
+    function drawHybridScene(timeSec, dt) {
+      const canvas = document.getElementById('canvas-hybrid');
+      if (!canvas) return;
+      const { w, h, ctx } = sizeCanvasToParent(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      if (hybState.autoRotate && !hybState.dragging && !prefersReducedMotion) {
+        hybState.yaw = (hybState.yaw + dt * 0.42) % (Math.PI * 2);
+        const deg = Math.round((hybState.yaw * 180) / Math.PI) % 360;
+        const slider = document.getElementById('slider-hyb-yaw');
+        const valSpan = document.getElementById('val-hyb-yaw');
+        if (slider) slider.value = String(deg < 0 ? deg + 360 : deg);
+        if (valSpan) valSpan.textContent = `${deg < 0 ? deg + 360 : deg}°`;
+      }
+
+      const d = HYBRID_DATA[hybState.mode];
+      const cx = w * 0.5;
+      const cy = h * 0.51;
+      const scale = Math.min(w, h) / 410;
+      const t = prefersReducedMotion ? 0.5 : timeSec;
+
+      drawBackdropRings(ctx, cx, cy, 156 * scale);
+
+      /* Build sortable 3D render list */
+      const items = [];
+
+      if (hybState.showHybrid) {
+        d.hybridDirs.forEach((dir, idx) => {
+          const rv = rotateVec3(dir, hybState.yaw, hybState.pitch);
+          items.push({
+            type: 'hybrid',
+            z: rv.z,
+            rv,
+            idx
+          });
+          /* Minor back-lobe of hybrid orbital */
+          const back = { x: -rv.x, y: -rv.y, z: -rv.z };
+          items.push({
+            type: 'hybrid-minor',
+            z: back.z * 0.35 - 0.1,
+            rv: back
+          });
+        });
+      }
+
+      if (hybState.showPureP && d.hasPureP) {
+        d.purePDirs.forEach((dir) => {
+          const rvPos = rotateVec3(dir, hybState.yaw, hybState.pitch);
+          const rvNeg = { x: -rvPos.x, y: -rvPos.y, z: -rvPos.z };
+          items.push({ type: 'pureP', z: rvPos.z, rv: rvPos, kind: dir.kind, sign: 1 });
+          items.push({ type: 'pureP', z: rvNeg.z, rv: rvNeg, kind: dir.kind, sign: -1 });
+        });
+      }
+
+      items.push({ type: 'nucleus', z: 0 });
+      items.sort((a, b) => a.z - b.z);
+
+      /* Draw angle arc behind or on plane if enabled */
+      if (hybState.showAngles && d.hybridDirs.length >= 2) {
+        const vA = rotateVec3(d.hybridDirs[0], hybState.yaw, hybState.pitch);
+        const vB = rotateVec3(d.hybridDirs[1], hybState.yaw, hybState.pitch);
+        const rArc = 58 * scale;
+        const sumLen = Math.hypot(vA.x + vB.x, vA.y + vB.y);
+        let ctrlX = cx + (vA.x + vB.x) * rArc * 0.72;
+        let ctrlY = cy + (vA.y + vB.y) * rArc * 0.72;
+        let labelX = ctrlX;
+        let labelY = ctrlY;
+        if (sumLen < 0.25) {
+          /* Linear 180° case: arch cleanly above the nucleus */
+          ctrlX = cx;
+          ctrlY = cy - rArc * 1.15;
+          labelX = cx;
+          labelY = cy - rArc * 0.76;
+        }
+        ctx.save();
+        ctx.strokeStyle = hexToRgba(PAL.primary, 0.72);
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx + vA.x * rArc, cy + vA.y * rArc);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, cx + vB.x * rArc, cy + vB.y * rArc);
+        ctx.stroke();
+        ctx.restore();
+        drawCanvasTag(ctx, d.angleLabel, labelX, labelY, PAL.primary);
+      }
+
+      items.forEach(item => {
+        if (item.type === 'nucleus') {
+          drawNucleus(ctx, cx, cy, 13 * scale, `C`);
+          return;
+        }
+        const projLen = Math.hypot(item.rv.x, item.rv.y);
+        const depthFactor = 0.86 + item.rv.z * 0.18;
+        const angle = Math.atan2(item.rv.y, item.rv.x);
+
+        if (item.type === 'hybrid-minor') {
+          const len = Math.max(22, projLen * 44) * scale * depthFactor;
+          const wid = 22 * scale * depthFactor;
+          drawLuminousLobe(ctx, cx, cy, angle, len, wid, PAL.hybCore, PAL.hybMid, PAL.hybGlow, 0.22);
+        } else if (item.type === 'hybrid') {
+          const len = Math.max(42, projLen * 145) * scale * depthFactor;
+          const wid = (52 - projLen * 6) * scale * depthFactor;
+          const alpha = 0.68 + (item.rv.z + 1) * 0.16;
+          drawLuminousLobe(ctx, cx, cy, angle, len, wid, PAL.hybCore, PAL.hybMid, PAL.hybGlow, Math.min(0.95, alpha));
+
+          if (hybState.showElectrons) {
+            const phase = t * 2.2 + item.idx * 1.65;
+            const eDist = len * (0.28 + 0.56 * Math.abs(Math.sin(phase)));
+            const eLat = Math.sin(phase * 2) * wid * 0.25;
+            const ex = cx + Math.cos(angle) * eDist - Math.sin(angle) * eLat;
+            const ey = cy + Math.sin(angle) * eDist + Math.cos(angle) * eLat;
+            drawElectronDot(ctx, ex, ey, PAL.eBlue, null);
+          }
+        } else if (item.type === 'pureP') {
+          const len = Math.max(38, projLen * 136) * scale * depthFactor;
+          const wid = 42 * scale * depthFactor;
+          const isP1 = item.kind === 'p1';
+          const core = isP1 ? PAL.p1Core : PAL.p2Core;
+          const mid = isP1 ? PAL.p1Mid : PAL.p2Mid;
+          const glow = isP1 ? PAL.p1Glow : PAL.p2Glow;
+          const alpha = 0.62 + (item.rv.z + 1) * 0.17;
+          drawLuminousLobe(ctx, cx, cy, angle, len, wid, core, mid, glow, Math.min(0.92, alpha));
+
+          if (hybState.showElectrons && item.sign === 1) {
+            const phase = t * 2.4 + (isP1 ? 0 : 1.7);
+            const eDist = Math.sin(phase) * len * 0.78;
+            const eLat = Math.sin(phase * 2) * wid * 0.22;
+            const ex = cx + Math.cos(angle) * eDist - Math.sin(angle) * eLat;
+            const ey = cy + Math.sin(angle) * eDist + Math.cos(angle) * eLat;
+            drawElectronDot(ctx, ex, ey, isP1 ? PAL.eAmber : PAL.eViolet, null);
+          }
+        }
+      });
+    }
+
+    function initHybridPointerDrag() {
+      const wrap = document.getElementById('hybrid-canvas-wrap');
+      if (!wrap) return;
+      wrap.addEventListener('pointerdown', function (e) {
+        hybState.dragging = true;
+        hybState.autoRotate = false;
+        const autoCheck = document.getElementById('tog-hyb-autorot');
+        if (autoCheck) autoCheck.checked = false;
+        hybState.lastX = e.clientX;
+        hybState.lastY = e.clientY;
+        if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointermove', function (e) {
+        if (!hybState.dragging) return;
+        const dx = e.clientX - hybState.lastX;
+        const dy = e.clientY - hybState.lastY;
+        hybState.lastX = e.clientX;
+        hybState.lastY = e.clientY;
+        hybState.yaw = (hybState.yaw + dx * 0.012) % (Math.PI * 2);
+        hybState.pitch = Math.max(-1.1, Math.min(1.1, hybState.pitch + dy * 0.01));
+        const deg = Math.round(((hybState.yaw * 180) / Math.PI) % 360);
+        const normDeg = deg < 0 ? deg + 360 : deg;
+        const slider = document.getElementById('slider-hyb-yaw');
+        const valSpan = document.getElementById('val-hyb-yaw');
+        if (slider) slider.value = String(normDeg);
+        if (valSpan) valSpan.textContent = `${normDeg}°`;
+      });
+      function stopDrag() { hybState.dragging = false; }
+      wrap.addEventListener('pointerup', stopDrag);
+      wrap.addEventListener('pointercancel', stopDrag);
+    }
+
+    /* ============================================================
+       SECTION 3: SIGMA & PI BONDING SIMULATOR
+       ============================================================ */
+    const BOND_MODES = {
+      single: {
+        stageTitle: `Etano (CH₃–CH₃) · Enlace covalente simple`,
+        badge: `1σ + 0π C–C · 154 pm`,
+        badgeClass: `stage-badge green`,
+        desc: `El solapamiento frontal sp³–sp³ concentra la densidad electrónica sobre el eje internuclear, creando un enlace σ fuerte que permite rotación libre.`,
+        subPi: `No hay orbitales p sin hibridar en el etano`,
+        hasPi: false,
+        piCount: 0,
+        totalCounts: `7 σ · 0 π`,
+        distPm: 154,
+        rotNote: `Rotación libre activa: el enlace simple σ es simétrico respecto al eje internuclear y no se rompe al girar.`,
+        rotLocked: false
+      },
+      double: {
+        stageTitle: `Eteno (CH₂=CH₂) · Enlace covalente doble`,
+        badge: `1σ + 1π C=C · 133 pm`,
+        badgeClass: `stage-badge amber`,
+        desc: `Un enlace frontal σ (sp²–sp²) más un enlace lateral π entre dos orbitales 2p paralelos. La nube π concentra densidad por encima y debajo del plano molecular.`,
+        subPi: `1 solapamiento lateral p–p por encima y debajo del eje`,
+        hasPi: true,
+        piCount: 1,
+        totalCounts: `5 σ · 1 π`,
+        distPm: 133,
+        rotNote: `Rotación bloqueada por el enlace π: girar rompería el solapamiento lateral. Esta rigidez explica la isomería geométrica cis–trans.`,
+        rotLocked: true
+      },
+      triple: {
+        stageTitle: `Etino (HC≡CH) · Enlace covalente triple`,
+        badge: `1σ + 2π C≡C · 120 pm`,
+        badgeClass: `stage-badge`,
+        desc: `Un enlace frontal σ (sp–sp) junto a dos enlaces laterales π perpendiculares entre sí (p_z–p_z y p_y–p_y), generando un cilindro de alta densidad electrónica y geometría lineal.`,
+        subPi: `2 solapamientos laterales p–p perpendiculares entre sí`,
+        hasPi: true,
+        piCount: 2,
+        totalCounts: `3 σ · 2 π`,
+        distPm: 120,
+        rotNote: `Rotación bloqueada y geometría lineal (180°): los dos enlaces π perpendiculares fijan ambos carbonos a 120 pm.`,
+        rotLocked: true
+      }
+    };
+
+    const bondState = {
+      mode: 'single',
+      approach: 100,
+      showSigma: true,
+      showPi: true,
+      showHydrogens: true,
+      testRotation: true,
+      rotAngle: 0
+    };
+
+    function setBondMode(mode) {
+      if (!BOND_MODES[mode]) return;
+      bondState.mode = mode;
+      updateBondUI();
+    }
+
+    function setBondApproach(val) {
+      bondState.approach = Math.max(0, Math.min(100, Number(val) || 0));
+      updateBondApproachLabel();
+    }
+
+    function toggleBondOption(key, checked) {
+      bondState[key] = Boolean(checked);
+      updateBondUI();
+    }
+
+    function updateBondApproachLabel() {
+      const m = BOND_MODES[bondState.mode];
+      const valEl = document.getElementById('val-bond-approach');
+      if (!valEl) return;
+      const dist = Math.round(m.distPm + (100 - bondState.approach) * 1.4);
+      valEl.textContent = bondState.approach >= 95 ? `${bondState.approach}% · ${m.distPm} pm (equilibrio)` : `${bondState.approach}% · ${dist} pm`;
+    }
+
+    function updateBondUI() {
+      const m = BOND_MODES[bondState.mode];
+      ['single', 'double', 'triple'].forEach(k => {
+        const btn = document.getElementById(`bond-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === bondState.mode);
+      });
+
+      const titleEl = document.getElementById('bond-stage-title');
+      const badgeEl = document.getElementById('bond-stage-badge');
+      const descEl = document.getElementById('bond-panel-desc');
+      const rowPi = document.getElementById('row-tog-bond-pi');
+      const togPi = document.getElementById('tog-bond-pi');
+      const subPi = document.getElementById('sub-bond-pi');
+      const noteEl = document.getElementById('bond-rotation-note');
+      const totEl = document.getElementById('bond-total-counts');
+      const distEl = document.getElementById('bond-distance-val');
+
+      if (titleEl) titleEl.textContent = m.stageTitle;
+      if (badgeEl) {
+        badgeEl.textContent = m.badge;
+        badgeEl.className = m.badgeClass;
+      }
+      if (descEl) descEl.innerHTML = m.desc.replace('p_z', 'p<sub>z</sub>').replace('p_y', 'p<sub>y</sub>');
+      if (rowPi && togPi && subPi) {
+        rowPi.classList.toggle('is-disabled', !m.hasPi);
+        togPi.disabled = !m.hasPi;
+        subPi.textContent = m.subPi;
+      }
+      if (noteEl) {
+        noteEl.textContent = bondState.testRotation ? m.rotNote : `Prueba de rotación en pausa. Actívala para comprobar la libertad en σ o la rigidez en π.`;
+        noteEl.className = bondState.testRotation && m.rotLocked ? `status-note is-locked` : `status-note`;
+      }
+      if (totEl) totEl.textContent = m.totalCounts;
+      if (distEl) distEl.textContent = `${m.distPm} pm`;
+      updateBondApproachLabel();
+    }
+
+    function drawBondBridge(ctx, x1, y1, x2, y2, thickness, coreHex, midHex, glowHex, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const mx = (x1 + x2) * 0.5;
+      const my = (y1 + y2) * 0.5;
+      const rx = Math.max(18, Math.abs(x2 - x1) * 0.58);
+      const ry = thickness;
+
+      /* Outer soft halo */
+      ctx.save();
+      ctx.filter = 'blur(9px)';
+      ctx.fillStyle = hexToRgba(midHex, 0.42);
+      ctx.beginPath();
+      ctx.ellipse(mx, my, rx * 1.1, ry * 1.32, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const grad = ctx.createRadialGradient(mx, my - ry * 0.2, 4, mx, my, Math.max(rx, ry));
+      grad.addColorStop(0, coreHex);
+      grad.addColorStop(0.5, hexToRgba(midHex, 0.5));
+      grad.addColorStop(1, hexToRgba(glowHex, 0.72));
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(mx, my, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = hexToRgba(glowHex, 0.75);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBondScene(timeSec, dt) {
+      const canvas = document.getElementById('canvas-bond');
+      if (!canvas) return;
+      const { w, h, ctx } = sizeCanvasToParent(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const m = BOND_MODES[bondState.mode];
+      const t = prefersReducedMotion ? 0.5 : timeSec;
+
+      if (bondState.testRotation && !prefersReducedMotion) {
+        if (!m.rotLocked) {
+          bondState.rotAngle = (bondState.rotAngle + dt * 1.55) % (Math.PI * 2);
+        } else {
+          /* Tiny torsional oscillation illustrating locked rigidity */
+          bondState.rotAngle = Math.sin(t * 5.2) * 0.055;
+        }
+      }
+
+      const cx = w * 0.5;
+      const cy = h * 0.52;
+      const scale = Math.min(w, h) / 410;
+      const app = bondState.approach / 100;
+
+      /* Internuclear separation shrinks with approach and with bond order */
+      const eqHalfGap = (bondState.mode === 'single' ? 76 : bondState.mode === 'double' ? 66 : 58) * scale;
+      const farHalfGap = 136 * scale;
+      const halfGap = farHalfGap - (farHalfGap - eqHalfGap) * app;
+      const c1x = cx - halfGap;
+      const c2x = cx + halfGap;
+
+      /* Subtle axis guide */
+      ctx.save();
+      ctx.strokeStyle = PAL.grid;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx - 190 * scale, cy);
+      ctx.lineTo(cx + 190 * scale, cy);
+      ctx.stroke();
+      ctx.restore();
+
+      /* 1. Back / perpendicular Pi cloud (in triple bond) */
+      if (bondState.showPi && m.piCount === 2) {
+        const mergeFactor = Math.max(0, (app - 0.35) / 0.65);
+        if (mergeFactor > 0.05) {
+          drawBondBridge(ctx, c1x, cy - 32 * scale, c2x, cy - 32 * scale, 22 * scale, PAL.p2Core, PAL.p2Mid, PAL.p2Glow, 0.5 * mergeFactor);
+          drawBondBridge(ctx, c1x, cy + 32 * scale, c2x, cy + 32 * scale, 22 * scale, PAL.p2Core, PAL.p2Mid, PAL.p2Glow, 0.5 * mergeFactor);
+        }
+        /* Separate py oblique lobes when separated */
+        const sepAlpha = 1 - mergeFactor * 0.6;
+        [c1x, c2x].forEach(x => {
+          drawLuminousLobe(ctx, x, cy, -Math.PI * 0.36, 78 * scale, 24 * scale, PAL.p2Core, PAL.p2Mid, PAL.p2Glow, 0.48 * sepAlpha);
+          drawLuminousLobe(ctx, x, cy, Math.PI * 0.64, 78 * scale, 24 * scale, PAL.p2Core, PAL.p2Mid, PAL.p2Glow, 0.48 * sepAlpha);
+        });
+      }
+
+      /* 2. Terminal Hydrogens & C-H sigma bonds */
+      if (bondState.showHydrogens) {
+        const hSpecsLeft = bondState.mode === 'single'
+          ? [
+              { dx: -74, dy: -56 },
+              { dx: -82, dy: 24 },
+              { dx: -42, dy: 68 }
+            ]
+          : bondState.mode === 'double'
+          ? [
+              { dx: -68, dy: -54 },
+              { dx: -68, dy: 54 }
+            ]
+          : [{ dx: -92, dy: 0 }];
+
+        const rot = bondState.rotAngle;
+        const hSpecsRight = bondState.mode === 'single'
+          ? [
+              { dx: 74, dy: -56 * Math.cos(rot) + 18 * Math.sin(rot) },
+              { dx: 82, dy: 24 * Math.cos(rot) - 52 * Math.sin(rot) },
+              { dx: 42, dy: 68 * Math.cos(rot) + 36 * Math.sin(rot) }
+            ]
+          : bondState.mode === 'double'
+          ? [
+              { dx: 68, dy: -54 * Math.cos(rot) },
+              { dx: 68, dy: 54 * Math.cos(rot) }
+            ]
+          : [{ dx: 92, dy: 0 }];
+
+        function renderHSide(cxAtom, list) {
+          list.forEach(item => {
+            const hx = cxAtom + item.dx * scale;
+            const hy = cy + item.dy * scale;
+            const ang = Math.atan2(hy - cy, hx - cxAtom);
+            const dist = Math.hypot(hx - cxAtom, hy - cy);
+            drawLuminousLobe(ctx, cxAtom, cy, ang, dist * 0.78, 22 * scale, PAL.hybCore, PAL.hybMid, PAL.hybGlow, 0.65);
+            drawLuminousSphere(ctx, hx, hy, 22 * scale, PAL.hCore, PAL.hMid, PAL.hGlow, 0.85);
+            ctx.save();
+            ctx.fillStyle = PAL.ink;
+            ctx.font = `700 11px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`H`, hx, hy + 0.5);
+            ctx.restore();
+          });
+        }
+        renderHSide(c1x, hSpecsLeft);
+        renderHSide(c2x, hSpecsRight);
+      }
+
+      /* 3. Primary axial Sigma bond (frontal overlap) */
+      if (bondState.showSigma) {
+        const mergeFactor = Math.max(0, (app - 0.3) / 0.7);
+        if (mergeFactor < 0.95) {
+          const lobeLen = 84 * scale;
+          drawLuminousLobe(ctx, c1x, cy, 0, lobeLen, 34 * scale, PAL.sigCore, PAL.sigMid, PAL.sigGlow, 0.8 * (1 - mergeFactor * 0.45));
+          drawLuminousLobe(ctx, c2x, cy, Math.PI, lobeLen, 34 * scale, PAL.sigCore, PAL.sigMid, PAL.sigGlow, 0.8 * (1 - mergeFactor * 0.45));
+        }
+        if (mergeFactor > 0.05) {
+          drawBondBridge(ctx, c1x, cy, c2x, cy, 29 * scale, PAL.sigCore, PAL.sigMid, PAL.sigGlow, 0.92 * mergeFactor);
+        }
+        /* Animated electrons inside sigma axis */
+        const sigEx1 = cx + Math.sin(t * 2.5) * (halfGap * 0.72);
+        const sigEy1 = cy + Math.sin(t * 5.0) * 6 * scale;
+        const sigEx2 = cx - Math.sin(t * 2.5) * (halfGap * 0.72);
+        const sigEy2 = cy - Math.sin(t * 5.0) * 6 * scale;
+        drawElectronDot(ctx, sigEx1, sigEy1, PAL.eBlue, null);
+        drawElectronDot(ctx, sigEx2, sigEy2, PAL.eBlue, null);
+      }
+
+      /* 4. Primary vertical Pi bond (lateral overlap) */
+      if (bondState.showPi && m.piCount >= 1) {
+        const mergeFactor = Math.max(0, (app - 0.35) / 0.65);
+        if (mergeFactor < 0.95) {
+          [c1x, c2x].forEach(x => {
+            drawLuminousLobe(ctx, x, cy, -Math.PI / 2, 104 * scale, 32 * scale, PAL.p1Core, PAL.p1Mid, PAL.p1Glow, 0.72 * (1 - mergeFactor * 0.45));
+            drawLuminousLobe(ctx, x, cy, Math.PI / 2, 104 * scale, 32 * scale, PAL.p1Core, PAL.p1Mid, PAL.p1Glow, 0.72 * (1 - mergeFactor * 0.45));
+          });
+        }
+        if (mergeFactor > 0.05) {
+          drawBondBridge(ctx, c1x, cy - 66 * scale, c2x, cy - 66 * scale, 26 * scale, PAL.p1Core, PAL.p1Mid, PAL.p1Glow, 0.84 * mergeFactor);
+          drawBondBridge(ctx, c1x, cy + 66 * scale, c2x, cy + 66 * scale, 26 * scale, PAL.p1Core, PAL.p1Mid, PAL.p1Glow, 0.84 * mergeFactor);
+        }
+        /* Electrons circulating across upper & lower pi clouds */
+        const piEx = cx + Math.cos(t * 2.1) * (halfGap * 0.82);
+        const piEy = cy + (Math.sin(t * 2.1) >= 0 ? -66 : 66) * scale + Math.sin(t * 4.2) * 8 * scale;
+        drawElectronDot(ctx, piEx, piEy, PAL.eAmber, null);
+
+        if (m.piCount === 2) {
+          const pi2Ex = cx + Math.cos(t * 2.3 + 1.5) * (halfGap * 0.76);
+          const pi2Ey = cy + (Math.sin(t * 2.3 + 1.5) >= 0 ? -32 : 32) * scale;
+          drawElectronDot(ctx, pi2Ex, pi2Ey, PAL.eViolet, null);
+        }
+      }
+
+      /* 5. Carbon Nuclei */
+      drawNucleus(ctx, c1x, cy, 13 * scale, `C₁`);
+      drawNucleus(ctx, c2x, cy, 13 * scale, `C₂`);
+
+      /* Labels directly on canvas */
+      if (bondState.showSigma) {
+        drawCanvasTag(ctx, `σ (frontal)`, cx, cy + (m.hasPi ? 18 : 42) * scale, PAL.primary);
+      }
+      if (bondState.showPi && m.hasPi) {
+        drawCanvasTag(ctx, `π (solapamiento lateral)`, cx, cy - 108 * scale, PAL.secondary);
+      }
+    }
+
+    /* ============================================================
+       SECTION 4: GUIDED PRACTICE QUIZ
+       ============================================================ */
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. ¿Cuál es la configuración electrónica del carbono en estado excitado (tetravalente) tras la promoción 2s → 2p_z?`,
+        options: [
+          `1s² 2s² 2p_x¹ 2p_y¹ 2p_z⁰`,
+          `1s² 2s¹ 2p_x¹ 2p_y¹ 2p_z¹`,
+          `1s² 2s¹ 2p_x² 2p_y¹ 2p_z⁰`,
+          `1s¹ 2s² 2p_x¹ 2p_y¹ 2p_z¹`
+        ],
+        correct: 1,
+        explanation: `Un electrón del orbital 2s se promueve al orbital 2p_z vacío, dejando cuatro electrones desapareados listos para formar cuatro enlaces covalentes.`
+      },
+      {
+        q: `2. En la molécula de eteno (CH₂=CH₂), ¿cuántos enlaces σ y π existen en total?`,
+        options: [
+          `4 enlaces σ y 2 enlaces π`,
+          `5 enlaces σ y 1 enlace π`,
+          `6 enlaces σ y 0 enlaces π`,
+          `3 enlaces σ y 2 enlaces π`
+        ],
+        correct: 1,
+        explanation: `Cada carbono sp² forma dos enlaces σ C–H y comparten entre sí 1 enlace σ frontal más 1 enlace π lateral (5σ + 1π).`
+      },
+      {
+        q: `3. Para el propino (CH₃–C≡CH), ¿qué hibridación presentan el carbono metílico (–CH₃) y los carbonos del triple enlace (–C≡C–)?`,
+        options: [
+          `Todos sp²`,
+          `Metílico sp³ y triple enlace sp`,
+          `Metílico sp y triple enlace sp³`,
+          `Metílico sp³ y triple enlace sp²`
+        ],
+        correct: 1,
+        explanation: `El carbono –CH₃ forma cuatro enlaces simples (hibridación sp³, 109.5°), mientras los dos carbonos del triple enlace presentan hibridación lineal sp (180°) con 2 enlaces π.`
+      },
+      {
+        q: `4. ¿Por qué el enlace doble C=C impide la rotación libre y da origen a la isomería geométrica cis–trans?`,
+        options: [
+          `Porque la distancia de 154 pm bloquea los hidrógenos`,
+          `Porque el enlace π lateral requiere mantener paralelos los orbitales 2p`,
+          `Porque los orbitales sp² son esféricos`,
+          `Porque el carbono pierde su tetravalencia`
+        ],
+        correct: 1,
+        explanation: `Girar un carbono respecto al otro rompería el solapamiento lateral de los orbitales 2p que forman el enlace π, haciendo rígida la geometría alrededor del doble enlace.`
+      }
+    ];
+
+    const quizAnswers = [null, null, null, null];
+
+    function renderQuiz() {
+      const grid = document.getElementById('quiz-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      QUIZ_QUESTIONS.forEach((item, qIdx) => {
+        const card = document.createElement('article');
+        card.className = 'tile quiz-card';
+
+        const qEl = document.createElement('h3');
+        qEl.className = 'quiz-q';
+        qEl.innerHTML = item.q.replace(/2p_([xyz])/g, '2p<sub>$1</sub>');
+        card.appendChild(qEl);
+
+        const optBox = document.createElement('div');
+        optBox.className = 'quiz-options';
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.innerHTML = optText.replace(/2p_([xyz])/g, '2p<sub>$1</sub>');
+
+          const chosen = quizAnswers[qIdx];
+          if (chosen !== null) {
+            btn.disabled = true;
+            if (oIdx === item.correct) btn.classList.add('is-correct');
+            else if (oIdx === chosen) btn.classList.add('is-wrong');
+          }
+          btn.onclick = function () { selectQuizAnswer(qIdx, oIdx); };
+          optBox.appendChild(btn);
+        });
+
+        card.appendChild(optBox);
+
+        const fb = document.createElement('div');
+        fb.className = 'quiz-feedback';
+        if (quizAnswers[qIdx] !== null) {
+          const isOk = quizAnswers[qIdx] === item.correct;
+          fb.classList.add(isOk ? 'is-positive' : 'is-error');
+          fb.innerHTML = (isOk ? `Correcto: ` : `Revisa este punto: `) + item.explanation.replace(/2p_([xyz])/g, '2p<sub>$1</sub>');
+        }
+        card.appendChild(fb);
+
+        grid.appendChild(card);
+      });
+
+      updateQuizScore();
+    }
+
+    function selectQuizAnswer(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const answered = quizAnswers.filter(a => a !== null).length;
+      const correct = quizAnswers.filter((a, i) => a === QUIZ_QUESTIONS[i].correct).length;
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) {
+        badge.textContent = answered === 0
+          ? `Progreso: 0 de ${QUIZ_QUESTIONS.length} respondidas`
+          : `Resultado: ${correct} aciertos de ${answered} respondidas`;
+        badge.className = correct === QUIZ_QUESTIONS.length && answered === QUIZ_QUESTIONS.length
+          ? `stage-badge green`
+          : `stage-badge`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reiniciar respuestas`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reiniciar respuestas`;
+      }
+      for (let i = 0; i < quizAnswers.length; i++) quizAnswers[i] = null;
+      renderQuiz();
+    }
+
+    /* ============================================================
+       SCROLL REVEALS & SINGLE ANIMATION LOOP
+       ============================================================ */
+    function initReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    let mainAnimId = null;
+    let lastTs = 0;
+
+    function mainLoop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      const timeSec = ts / 1000;
+
+      drawPromoScene(timeSec, dt);
+      drawHybridScene(timeSec, dt);
+      drawBondScene(timeSec, dt);
+
+      if (!prefersReducedMotion) {
+        mainAnimId = requestAnimationFrame(mainLoop);
+      }
+    }
+
+    function initApp() {
+      updatePromoUI();
+      updateHybridUI();
+      updateBondUI();
+      renderQuiz();
+      initHybridPointerDrag();
+      initReveals();
+
+      if (mainAnimId) cancelAnimationFrame(mainAnimId);
+      if (prefersReducedMotion) {
+        drawPromoScene(0.4, 0);
+        drawHybridScene(0.4, 0);
+        drawBondScene(0.4, 0);
+      } else {
+        mainAnimId = requestAnimationFrame(mainLoop);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
