@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Clase Magistral: Alquenos y Alquinos — Estructura y Nomenclatura IUPAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and luminous pastel surfaces (Haven base + soft pastel washes) */
+      --background: #f5f7fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #e4f3ec;       /* soft pastel mint */
+      --surface-container-high: #e6ecfa;  /* soft pastel periwinkle */
+      --pastel-sky: #e4f0fd;
+      --pastel-mint: #e2f5ec;
+      --pastel-peach: #fdf0e4;
+      --pastel-lilac: #efeafb;
+      --pastel-lemon: #fcf7df;
+
+      /* Pure/Dark Black Ink (maximum contrast & legibility, no gray text) */
+      --on-surface: #0a0b0d;
+      --on-surface-variant: #16181d;
+
+      /* Rules */
+      --outline: #aeb9c9;
+      --outline-variant: #d4dce8;
+
+      /* Accents */
+      --primary: #1a4fd6;
+      --on-primary: #ffffff;
+      --primary-container: #e2ecff;
+      --on-primary-container: #0b2466;
+      --secondary: #0d5e45;
+      --tertiary: #8a3f09;
+      --error: #a61b1b;
+      --on-error: #ffffff;
+      --positive: #0d5e45;
+      --warning: #8a3f09;
+
+      /* Data & molecular coding series */
+      --data-1: #1a4fd6;      /* double bond / sp2 / alkene */
+      --data-2: #0d5e45;      /* triple bond / sp / alkyne */
+      --data-3: #8a3f09;      /* substituents / branches */
+      --data-4: #5b21b6;      /* enyne / pi orbital */
+      --data-context: #9aa7b8;
+
+      /* Focus ring */
+      --focus: #1a4fd6;
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Haven style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong, .headline b {
+      font-weight: 600;
+    }
+    h1.headline { font-size: var(--display-size); }
+    h2.headline { font-size: var(--headline-size); }
+    h3.headline { font-size: var(--subhead-size); font-weight: 600; }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-accent {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.58;
+      color: var(--on-surface);
+      max-width: 68ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero / Masthead */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--pastel-lilac);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--pastel-sky);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      border: var(--hairline);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+    }
+
+    /* Key figure summary strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .summary-card {
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .summary-card.tint-sky { background: var(--pastel-sky); }
+    .summary-card.tint-mint { background: var(--pastel-mint); }
+    .summary-card.tint-peach { background: var(--pastel-peach); }
+    .summary-card.tint-lilac { background: var(--pastel-lilac); }
+
+    .summary-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Sections */
+    .section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+
+    .panel-pastel-sky { background: var(--pastel-sky); border: var(--hairline); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+    .panel-pastel-mint { background: var(--pastel-mint); border: var(--hairline); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+    .panel-pastel-peach { background: var(--pastel-peach); border: var(--hairline); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+    .panel-pastel-lilac { background: var(--pastel-lilac); border: var(--hairline); border-radius: var(--rounded-lg); padding: var(--space-lg); }
+
+    /* Asymmetric 2-column grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    button {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    button:hover {
+      background: var(--surface-container-high);
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    button.btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    button.btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    button.btn-secondary:hover {
+      background: var(--on-surface);
+    }
+
+    button.is-active, button[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    button.chip-btn {
+      border-radius: var(--rounded-full);
+      background: var(--pastel-sky);
+      border: var(--hairline);
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+    }
+    button.chip-btn:hover {
+      background: var(--primary-container);
+    }
+    button.chip-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Form Controls with always-visible labels */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    input[type="text"], select {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+      font-family: var(--font-body);
+    }
+
+    /* Checkboxes */
+    .toggle-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--pastel-sky);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--pastel-sky);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+    tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    /* Tags & Status Banners */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--pastel-mint);
+    }
+    .tag.tag-alkene { background: var(--pastel-sky); color: var(--on-primary-container); }
+    .tag.tag-alkyne { background: var(--pastel-peach); color: var(--on-surface); }
+    .tag.tag-enyne { background: var(--pastel-lilac); color: var(--on-surface); }
+
+    .status-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--hairline);
+      margin-top: var(--space-md);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .status-banner.is-ok {
+      background: var(--pastel-mint);
+      border-left: 4px solid var(--secondary);
+    }
+    .status-banner.is-warn {
+      background: var(--pastel-lemon);
+      border-left: 4px solid var(--warning);
+    }
+    .status-banner.is-error {
+      background: var(--pastel-peach);
+      border-left: 4px solid var(--error);
+    }
+    .status-banner.is-info {
+      background: var(--pastel-sky);
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Interactive SVG Stage */
+    .svg-stage {
+      width: 100%;
+      min-height: 260px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+      overflow-x: auto;
+    }
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Chemistry Styles using CSS tokens only */
+    .bond-single { stroke: var(--on-surface); stroke-width: 2.5; stroke-linecap: round; }
+    .bond-double { stroke: var(--data-1); stroke-width: 2.5; stroke-linecap: round; }
+    .bond-triple { stroke: var(--data-2); stroke-width: 2.4; stroke-linecap: round; }
+    .bond-branch { stroke: var(--data-3); stroke-width: 2.3; stroke-linecap: round; }
+    .bond-highlight { stroke: var(--primary); stroke-width: 7; stroke-opacity: 0.24; stroke-linecap: round; }
+
+    .atom-node { cursor: pointer; }
+    .atom-hit { fill: transparent; }
+    .atom-circle {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.8;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .atom-node:hover .atom-circle, .atom-node:focus-visible .atom-circle {
+      fill: var(--pastel-sky);
+      stroke: var(--primary);
+      stroke-width: 2.4;
+    }
+    .atom-node.is-in-chain .atom-circle {
+      fill: var(--pastel-sky);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .atom-node.is-last-chain .atom-circle {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .atom-node.is-last-chain .atom-label {
+      fill: var(--on-primary);
+    }
+    .atom-node.is-branch .atom-circle {
+      fill: var(--pastel-peach);
+      stroke: var(--data-3);
+      stroke-width: 2;
+    }
+
+    .atom-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .locant-badge-bg {
+      fill: var(--primary);
+    }
+    .locant-badge-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-primary);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+
+    .skel-vertex-halo {
+      fill: var(--pastel-lilac);
+      stroke: var(--data-4);
+      stroke-width: 1.5;
+      stroke-dasharray: 3 2;
+    }
+    .skel-vertex-dot {
+      fill: var(--data-4);
+      cursor: pointer;
+    }
+    .skel-vertex-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .skel-angle-arc {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 1.6;
+      stroke-dasharray: 3 2;
+    }
+    .skel-angle-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--tertiary);
+      text-anchor: middle;
+    }
+
+    /* Condensed formula display */
+    .condensed-box {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+      font-weight: 600;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--pastel-mint);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      overflow-x: auto;
+      line-height: 1.7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cond-token {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .cond-token:hover, .cond-token.is-selected {
+      background: var(--pastel-sky);
+      border-color: var(--primary);
+    }
+    .cond-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .cond-bond {
+      font-weight: 700;
+      padding: 0 2px;
+      color: var(--on-surface);
+    }
+    .cond-bond.is-double { color: var(--data-1); font-size: 1.25em; }
+    .cond-bond.is-triple { color: var(--data-2); font-size: 1.25em; }
+
+    /* Diagnostic checklist */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .rule-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-size: 0.9rem;
+    }
+    .rule-item.pass { background: var(--pastel-mint); border-color: var(--secondary); }
+    .rule-item.fail { background: var(--pastel-peach); border-color: var(--error); }
+
+    /* Stepper */
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .step-card {
+      background: var(--pastel-sky);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 110px;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    @media (max-width: 820px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .hero-panel, .panel { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / MASTHEAD -->
+    <header class="hero-panel">
+      <div class="kicker-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+          <line x1="7" y1="9.5" x2="12" y2="6.5"></line>
+          <line x1="16" y1="14.5" x2="16" y2="9.5"></line>
+        </svg>
+        <span>Clase Magistral · Química Orgánica · Hidrocarburos Insaturados</span>
+      </div>
+      <h1 class="headline">Estructura y nomenclatura IUPAC de <strong>alquenos y alquinos</strong></h1>
+      <p class="lede">
+        Guía interactiva dedicada exclusivamente a los hidrocarburos con enlaces múltiples carbono-carbono. Explora la hibridación <span class="mono">sp²</span> y <span class="mono">sp</span>, traza cadenas principales en tiempo real, convierte fórmulas semidesarrolladas a esqueleto y genera estructuras desde su nombre sistemático IUPAC.
+      </p>
+
+      <div class="summary-grid">
+        <div class="summary-card tint-sky">
+          <div class="label">Alquenos (Enlace doble C=C)</div>
+          <div class="summary-value mono">C<sub>n</sub>H<sub>2n</sub></div>
+          <div class="caption-accent">Hibridación sp² · Trigonal plana (120°) · 1σ + 1π</div>
+        </div>
+        <div class="summary-card tint-mint">
+          <div class="label">Alquinos (Enlace triple C≡C)</div>
+          <div class="summary-value mono">C<sub>n</sub>H<sub>2n−2</sub></div>
+          <div class="caption-accent">Hibridación sp · Lineal digonal (180°) · 1σ + 2π</div>
+        </div>
+        <div class="summary-card tint-lilac">
+          <div class="label">Eninos (Doble + Triple enlace)</div>
+          <div class="summary-value mono">-en-ino</div>
+          <div class="caption-accent">Menor localizador global · Desempate simétrico al doble</div>
+        </div>
+      </div>
+
+      <nav class="nav-strip" aria-label="Navegación de la clase">
+        <a class="nav-pill" href="#sec-teoria">1. Bases teóricas e hibridación</a>
+        <a class="nav-pill" href="#sec-reglas">2. Reglas IUPAC 1993</a>
+        <a class="nav-pill" href="#sec-simulador">3. Simulador de numeración</a>
+        <a class="nav-pill" href="#sec-convertidor">4. Convertidor de fórmulas</a>
+        <a class="nav-pill" href="#sec-generador">5. Generador Nombre → Fórmula</a>
+        <a class="nav-pill" href="#sec-ejemplos">6. Ejemplos paso a paso</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: BASES TEÓRICAS -->
+    <section id="sec-teoria" class="section">
+      <div class="section-header">
+        <div class="label">Módulo 1 · Fundamentos estructurales</div>
+        <h2 class="headline">Hibridación <strong>sp² y sp</strong>, geometría y enlaces π</h2>
+        <p class="lede">
+          La geometría molecular y la reactividad de alquenos y alquinos nacen directamente de la forma en que los orbitales atómicos del carbono se hibridan y solapan para construir enlaces sigma (<span class="mono">σ</span>) y pi (<span class="mono">π</span>).
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <!-- Interactive Orbital & Geometry Explorer -->
+        <div class="panel">
+          <div class="btn-row" role="group" aria-label="Modo de visualización teórica">
+            <button type="button" id="theory-btn-orbitals" class="is-active" onclick="setTheoryMode('orbitals')">Orbitales σ y π</button>
+            <button type="button" id="theory-btn-geometry" onclick="setTheoryMode('geometry')">Geometría 120° vs 180°</button>
+            <button type="button" id="theory-btn-reactivity" onclick="setTheoryMode('reactivity')">Reactividad y Markovnikov</button>
+          </div>
+
+          <div id="theory-svg-stage" class="svg-stage" style="margin-top: var(--space-md); min-height: 300px;"></div>
+
+          <div id="theory-caption-box" class="status-banner is-info"></div>
+        </div>
+
+        <!-- Deep Theoretical Breakdown -->
+        <div class="panel-pastel-sky">
+          <h3 class="headline" style="margin-bottom: var(--space-sm);">Arquitectura del enlace múltiple</h3>
+          <p>
+            <strong>En los alquenos (<span class="mono">C=C</span>):</strong> cada carbono del doble enlace combina un orbital <span class="mono">2s</span> y dos orbitales <span class="mono">2p</span> para formar tres orbitales híbridos <span class="mono">sp²</span> coplanares a <strong>120°</strong>. El solapamiento frontal entre orbitales híbridos genera <strong>1 enlace σ</strong>, mientras que los orbitales <span class="mono">p</span> puros perpendiculares se solapan lateralmente formando <strong>1 enlace π</strong>.
+          </p>
+          <p>
+            <strong>Rigidez e isomería geométrica:</strong> el enlace <span class="mono">π</span> impide la libre rotación alrededor del doble enlace <span class="mono">C=C</span>. Cuando cada carbono <span class="mono">sp²</span> posee dos sustituyentes distintos, surgen estereoisómeros rígidos: <em>cis / trans</em> (si hay un grupo idéntico en ambos carbonos) o <em>(E) / (Z)</em> según prioridad por número atómico.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>En los alquinos (<span class="mono">C≡C</span>):</strong> cada carbono del triple enlace posee hibridación <span class="mono">sp</span> (geometría lineal de <strong>180°</strong>). Se compone de <strong>1 enlace σ</strong> frontal y <strong>2 enlaces π</strong> laterales dispuestos en planos perpendiculares entre sí.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparison Table & Dienes -->
+      <div class="equal-grid" style="margin-top: var(--space-lg);">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Alquenos (<span class="mono">C=C</span>)</th>
+                <th>Alquinos (<span class="mono">C≡C</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fórmula general (acíclicos)</strong></td>
+                <td class="mono">C<sub>n</sub>H<sub>2n</sub> (monoalquenos)</td>
+                <td class="mono">C<sub>n</sub>H<sub>2n−2</sub> (monoalquinos)</td>
+              </tr>
+              <tr>
+                <td><strong>Fórmula general (cíclicos)</strong></td>
+                <td class="mono">C<sub>n</sub>H<sub>2n−2</sub> (cicloalquenos)</td>
+                <td class="mono">C<sub>n</sub>H<sub>2n−4</sub> (cicloalquinos)</td>
+              </tr>
+              <tr>
+                <td><strong>Hibridación del C</strong></td>
+                <td class="mono">sp²</td>
+                <td class="mono">sp</td>
+              </tr>
+              <tr>
+                <td><strong>Geometría y ángulo</strong></td>
+                <td>Trigonal plana · <strong>120°</strong></td>
+                <td>Lineal (digonal) · <strong>180°</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Enlaces en la insaturación</strong></td>
+                <td>1 enlace <span class="mono">σ</span> + 1 enlace <span class="mono">π</span></td>
+                <td>1 enlace <span class="mono">σ</span> + 2 enlaces <span class="mono">π</span></td>
+              </tr>
+              <tr>
+                <td><strong>Reacción característica</strong></td>
+                <td>Adición electrofílica (Regla de Markovnikov)</td>
+                <td>Adición electrofílica (en una o dos etapas)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-pastel-mint">
+          <h3 class="headline" style="margin-bottom: var(--space-sm);">Clasificación de dienos y reactividad π</h3>
+          <p>
+            La densidad electrónica expuesta en la nube <span class="mono">π</span> actúa como un imán para <strong>reactivos electrófilos</strong> (<span class="mono">H₂, X₂, HX, H₂O</span>). En adiciones asimétricas rige la <strong>Regla de Markovnikov</strong>: el protón <span class="mono">H⁺</span> se une al carbono del doble enlace que ya posee más hidrógenos.
+          </p>
+          <ul style="margin: 0; padding-left: 1.25rem; color: var(--on-surface);">
+            <li><strong>Dienos acumulados (alenos):</strong> dos dobles enlaces contiguos en un mismo carbono (<span class="mono">CH₂=C=CH₂</span>).</li>
+            <li><strong>Dienos conjugados:</strong> dobles enlaces alternados separados por un enlace simple (<span class="mono">CH₂=CH-CH=CH₂</span>, buta-1,3-dieno).</li>
+            <li><strong>Dienos aislados:</strong> separados por uno o más carbonos <span class="mono">sp³</span> (<span class="mono">CH₂=CH-CH₂-CH=CH₂</span>, penta-1,4-dieno).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: REGLAS IUPAC 1993 -->
+    <section id="sec-reglas" class="section">
+      <div class="section-header">
+        <div class="label">Módulo 2 · Criterios sistemáticos</div>
+        <h2 class="headline">Reglas IUPAC <strong>1993</strong> para nombrar alquenos, alquinos y eninos</h2>
+        <p class="lede">
+          Las recomendaciones IUPAC de 1993 ubican el localizador de la insaturación inmediatamente delante del sufijo (<span class="mono">but-1-eno</span>, <span class="mono">pent-2-ino</span>), reemplazando la notación clásica de 1979 (<span class="mono">1-buteno</span>, <span class="mono">2-pentino</span>).
+        </p>
+      </div>
+
+      <div class="equal-grid">
+        <div class="panel">
+          <div class="tag tag-alkene">Regla 1 · Cadena principal</div>
+          <h3 class="headline" style="margin: var(--space-sm) 0;">Máximo de insaturaciones</h3>
+          <p style="margin-bottom: 0;">
+            Se elige la cadena continua más larga que contenga el <strong>mayor número posible de enlaces múltiples</strong> (<span class="mono">C=C</span> o <span class="mono">C≡C</span>), aunque no sea la cadena con mayor número total de carbonos. En cicloalquenos y cicloalquinos, el anillo es la cadena principal.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tag tag-alkyne">Regla 2 · Prioridad al numerar</div>
+          <h3 class="headline" style="margin: var(--space-sm) 0;">Localizador más bajo al enlace múltiple</h3>
+          <p style="margin-bottom: 0;">
+            Se numera por el extremo que otorgue los números más bajos a las insaturaciones. Los dobles y triples enlaces tienen <strong>prioridad absoluta</strong> sobre cualquier grupo alquilo (<span class="mono">-CH₃</span>, <span class="mono">-CH₂CH₃</span>) o halógeno (<span class="mono">-Cl</span>, <span class="mono">-Br</span>).
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tag tag-enyne">Regla 3 · Eninos y desempate</div>
+          <h3 class="headline" style="margin: var(--space-sm) 0;">Doble + triple enlace simultáneos</h3>
+          <p style="margin-bottom: 0;">
+            Se asignan los localizadores más bajos al conjunto de insaturaciones sin distinguir si son dobles o triples. <strong>Solo ante un empate simétrico exacto</strong> desde ambos extremos, el doble enlace tiene preferencia (<span class="mono">pent-1-en-4-ino</span>). Siempre se cita <span class="mono">-en-</span> antes de <span class="mono">-ino</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel-pastel-peach" style="margin-top: var(--space-lg);">
+        <div class="label" style="margin-bottom: var(--space-xs);">Referencia rápida de raíces y prefijos</div>
+        <p style="margin-bottom: var(--space-sm);">
+          <strong>Raíces según cantidad de carbonos:</strong>
+          <span class="mono">1 Met-</span> · <span class="mono">2 Et-</span> · <span class="mono">3 Prop-</span> · <span class="mono">4 But-</span> · <span class="mono">5 Pent-</span> · <span class="mono">6 Hex-</span> · <span class="mono">7 Hept-</span> · <span class="mono">8 Oct-</span> · <span class="mono">9 Non-</span> · <span class="mono">10 Dec-</span>.
+        </p>
+        <p style="margin-bottom: 0;">
+          <strong>Radicales insaturados y alquílicos frecuentes:</strong>
+          <span class="mono">metil (-CH₃)</span> · <span class="mono">etil (-CH₂CH₃)</span> · <span class="mono">etenil / vinil (CH₂=CH-)</span> · <span class="mono">prop-2-enil / alil (CH₂=CH-CH₂-)</span> · orden alfabético ignorando multiplicadores (<span class="mono">di-</span>, <span class="mono">tri-</span>).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SIMULADOR DE NUMERACIÓN INTERACTIVO -->
+    <section id="sec-simulador" class="section">
+      <div class="section-header">
+        <div class="label">Módulo 3 · Herramienta interactiva</div>
+        <h2 class="headline">Simulador de <strong>Numeración Interactivo</strong></h2>
+        <p class="lede">
+          Haz clic sobre los átomos de carbono en orden secuencial (desde un extremo hasta el otro) para trazar tu cadena principal y observar en tiempo real cómo cambia el nombre IUPAC y si tu elección cumple las reglas de prioridad.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="label" style="margin-bottom: var(--space-sm);">Selecciona una molécula del curso para practicar:</div>
+        <div id="sim-preset-row" class="btn-row" role="group" aria-label="Moléculas de práctica"></div>
+
+        <div class="btn-row" style="margin-top: var(--space-md); justify-content: space-between;">
+          <div class="btn-row">
+            <button type="button" onclick="simAutoTrace('ltr')">Numerar Izquierda → Derecha</button>
+            <button type="button" onclick="simAutoTrace('rtl')">Numerar Derecha → Izquierda</button>
+            <button type="button" class="btn-primary" onclick="simShowOptimal()">Ver numeración IUPAC óptima</button>
+          </div>
+          <button type="button" onclick="simReset()">Reiniciar trazado</button>
+        </div>
+
+        <div id="sim-instruction-banner" class="status-banner is-info" style="margin-top: var(--space-md);">
+          Haz clic en cualquier carbono extremo para asignarle la posición <strong>C1</strong> y continúa haciendo clic en carbonos contiguos para trazar la cadena.
+        </div>
+
+        <div id="sim-svg-stage" class="svg-stage" style="margin-top: var(--space-md); min-height: 290px;"></div>
+
+        <!-- Live Result & Rule Evaluator -->
+        <div class="split-grid" style="margin-top: var(--space-lg);">
+          <div class="panel-pastel-sky">
+            <div class="label">Nombre resultante de tu numeración</div>
+            <div id="sim-user-name" class="summary-value mono" style="margin-top: var(--space-xs);">Traza una cadena para calcular…</div>
+            <p id="sim-user-detail" style="margin-bottom: 0;">Haz clic en los carbonos en orden consecutivo.</p>
+          </div>
+
+          <div class="panel-pastel-mint">
+            <div class="label">Nombre IUPAC canónico (referencia)</div>
+            <div id="sim-canonical-name" class="summary-value mono" style="margin-top: var(--space-xs);">—</div>
+            <p id="sim-canonical-note" style="margin-bottom: 0;">—</p>
+          </div>
+        </div>
+
+        <div id="sim-rules-grid" class="rule-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONVERTIDOR DE FÓRMULAS -->
+    <section id="sec-convertidor" class="section">
+      <div class="section-header">
+        <div class="label">Módulo 4 · Representaciones moleculares</div>
+        <h2 class="headline">Convertidor visual: <strong>Semidesarrollada ↔ Esqueleto</strong></h2>
+        <p class="lede">
+          Transforma moléculas entre su fórmula semidesarrollada y su fórmula de esqueleto (línea-vértice). Observa cómo los vértices implícitos ocultan carbonos e hidrógenos y cómo los triples enlaces imponen geometría lineal de <strong>180°</strong>.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="label" style="margin-bottom: var(--space-sm);">Ejemplos rápidos de la clase:</div>
+        <div id="conv-preset-row" class="btn-row"></div>
+
+        <!-- Text Condensed Editor + Visual Chain Controls -->
+        <div class="split-grid" style="margin-top: var(--space-lg);">
+          <div>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="conv-condensed-input" class="field-label">Fórmula semidesarrollada (editable)</label>
+                <input type="text" id="conv-condensed-input" value="HC≡C-CH(CH2CH3)-CH(CH3)-CH2-CH3" oninput="convFromTextInput()">
+              </div>
+              <button type="button" class="btn-primary" onclick="convFromTextInput()">Actualizar vista</button>
+            </div>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <span class="label">Insertar:</span>
+              <button type="button" class="chip-btn" onclick="convInsertToken('CH3')">CH₃</button>
+              <button type="button" class="chip-btn" onclick="convInsertToken('CH2')">CH₂</button>
+              <button type="button" class="chip-btn" onclick="convInsertToken('CH')">CH</button>
+              <button type="button" class="chip-btn" onclick="convInsertToken('=')">=</button>
+              <button type="button" class="chip-btn" onclick="convInsertToken('≡')">≡</button>
+              <button type="button" class="chip-btn" onclick="convInsertToken('-')">-</button>
+              <button type="button" class="chip-btn" onclick="convInsertToken('(CH3)')">(CH₃)</button>
+            </div>
+          </div>
+
+          <div class="panel-pastel-peach">
+            <div class="field-label" style="margin-bottom: var(--space-sm);">Constructor visual de cadena (modifica el esqueleto):</div>
+            <div class="btn-row">
+              <button type="button" onclick="convAdjustLength(-1)">− 1 Carbono</button>
+              <button type="button" onclick="convAdjustLength(1)">+ 1 Carbono</button>
+              <span id="conv-chain-info" class="mono" style="font-weight: 700;">6 carbonos</span>
+            </div>
+            <p style="margin: var(--space-sm) 0 0; font-size: 0.9rem;">
+              Haz clic en cualquier <strong>enlace</strong> del esqueleto para alternar simple/doble/triple, o en un <strong>vértice</strong> para inspeccionar o añadir un sustituyente.
+            </p>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-label">
+            <input type="checkbox" id="conv-opt-implicit" checked onchange="renderConverter()">
+            Resaltar vértices implícitos (C e H)
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="conv-opt-bonds" checked onchange="renderConverter()">
+            Resaltar dobles (sp²) y triples (sp) enlaces
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="conv-opt-angles" checked onchange="renderConverter()">
+            Mostrar ángulos geométricos (120° / 180°)
+          </label>
+        </div>
+
+        <div id="conv-error-box" class="status-banner is-error" style="display: none;"></div>
+
+        <!-- Synchronized Side-by-Side Displays -->
+        <div class="equal-grid" style="margin-top: var(--space-lg);">
+          <div class="panel-pastel-sky">
+            <div class="label" style="margin-bottom: var(--space-sm);">Fórmula semidesarrollada (haz clic en un carbono)</div>
+            <div id="conv-condensed-display" class="condensed-box"></div>
+            <div id="conv-inspect-box" class="status-banner is-info" style="margin-top: var(--space-md);">
+              Selecciona cualquier carbono o vértice para ver su hibridación, hidrógenos implícitos y ángulo de enlace.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="label" style="margin-bottom: var(--space-sm);">Fórmula de esqueleto (línea-vértice)</div>
+            <div id="conv-skeletal-stage" class="svg-stage" style="min-height: 270px;"></div>
+            <div id="conv-vertex-controls" class="btn-row" style="margin-top: var(--space-md);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GENERADOR ESTRUCTURAL (NOMBRE -> FÓRMULA) -->
+    <section id="sec-generador" class="section">
+      <div class="section-header">
+        <div class="label">Módulo 5 · Motor de formulación IUPAC</div>
+        <h2 class="headline">Generador Estructural: <strong>Nombre IUPAC → Fórmula</strong></h2>
+        <p class="lede">
+          Escribe el nombre sistemático de un alqueno, alquino o enino (acepta normas IUPAC 1993 y 1979) para validar la tetravalencia del carbono y generar al instante su fórmula semidesarrollada, desarrollada 2D y esqueleto.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="input-row">
+          <div class="field-group">
+            <label for="gen-name-input" class="field-label">Nombre IUPAC del alqueno, alquino o enino</label>
+            <input type="text" id="gen-name-input" value="2,4-dimetilhexa-1,5-dieno" onkeydown="if(event.key==='Enter') runGenerator()">
+          </div>
+          <button type="button" class="btn-primary" onclick="runGenerator()">Generar fórmula</button>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <span class="label">Probar ejemplos:</span>
+          <button type="button" class="chip-btn" onclick="genLoadPreset('2-bromopenta-1,4-dieno')">2-bromopenta-1,4-dieno</button>
+          <button type="button" class="chip-btn" onclick="genLoadPreset('3-etil-4-metilhex-1-ino')">3-etil-4-metilhex-1-ino</button>
+          <button type="button" class="chip-btn" onclick="genLoadPreset('oct-3-en-1,7-diino')">oct-3-en-1,7-diino</button>
+          <button type="button" class="chip-btn" onclick="genLoadPreset('pent-1-en-4-ino')">pent-1-en-4-ino</button>
+          <button type="button" class="chip-btn" onclick="genLoadPreset('6-metil-6-pentilnona-2,4,7-trieno')">6-metil-6-pentilnona-2,4,7-trieno</button>
+          <button type="button" class="chip-btn" onclick="genLoadPreset('4-metil-1-penteno')">4-metil-1-penteno (1979)</button>
+        </div>
+
+        <div id="gen-status-banner" class="status-banner is-ok" style="margin-top: var(--space-md);"></div>
+
+        <div id="gen-output-area" style="margin-top: var(--space-lg);">
+          <div class="summary-grid" style="margin-top: 0; margin-bottom: var(--space-lg);">
+            <div class="summary-card tint-mint">
+              <div class="label">Fórmula molecular</div>
+              <div id="gen-mol-formula" class="summary-value mono">—</div>
+              <div id="gen-family-badge" class="caption-accent">—</div>
+            </div>
+            <div class="summary-card tint-sky">
+              <div class="label">Nombre IUPAC 1993 canónico</div>
+              <div id="gen-canonical-name" class="summary-value mono" style="font-size: 1.25rem;">—</div>
+              <div id="gen-morph-note" class="caption-accent">—</div>
+            </div>
+          </div>
+
+          <div class="panel-pastel-sky" style="margin-bottom: var(--space-lg);">
+            <div class="label" style="margin-bottom: var(--space-sm);">Fórmula semidesarrollada generada</div>
+            <div id="gen-condensed-out" class="condensed-box"></div>
+          </div>
+
+          <div class="equal-grid">
+            <div class="panel">
+              <div class="label" style="margin-bottom: var(--space-sm);">Estructura semidesarrollada 2D con ramificaciones</div>
+              <div id="gen-2d-svg" class="svg-stage" style="min-height: 250px;"></div>
+            </div>
+            <div class="panel">
+              <div class="label" style="margin-bottom: var(--space-sm);">Fórmula de esqueleto (línea-vértice)</div>
+              <div id="gen-skel-svg" class="svg-stage" style="min-height: 250px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: EJEMPLOS BIDIRECCIONALES PASO A PASO -->
+    <section id="sec-ejemplos" class="section">
+      <div class="section-header">
+        <div class="label">Módulo 6 · Razonamiento bidireccional</div>
+        <h2 class="headline">Ejemplos resueltos <strong>paso a paso</strong></h2>
+        <p class="lede">
+          Recorre cada etapa de resolución en ambos sentidos: cómo deducir el nombre IUPAC a partir de una fórmula molecular y cómo construir la fórmula paso a paso a partir del nombre.
+        </p>
+      </div>
+
+      <div class="equal-grid">
+        <!-- Direction A: Structure -> Name -->
+        <div class="panel">
+          <div class="tag tag-alkene">Dirección A · Estructura → Nombre IUPAC</div>
+          <h3 class="headline" style="margin: var(--space-sm) 0 var(--space-md);">De la fórmula al nombre sistemático</h3>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" id="exA-mol-0" class="chip-btn is-active" onclick="selectExA(0)">2,4-dimetilhexa-1,5-dieno</button>
+            <button type="button" id="exA-mol-1" class="chip-btn" onclick="selectExA(1)">3-etil-4-metilhex-1-ino</button>
+            <button type="button" id="exA-mol-2" class="chip-btn" onclick="selectExA(2)">oct-3-en-1,7-diino</button>
+          </div>
+
+          <div id="exA-svg" class="svg-stage" style="min-height: 210px; margin-bottom: var(--space-md);"></div>
+
+          <div class="step-nav" id="exA-steps"></div>
+          <div id="exA-step-content" class="step-card"></div>
+        </div>
+
+        <!-- Direction B: Name -> Structure -->
+        <div class="panel">
+          <div class="tag tag-alkyne">Dirección B · Nombre IUPAC → Estructura</div>
+          <h3 class="headline" style="margin: var(--space-sm) 0 var(--space-md);">Del nombre sistemático a la fórmula</h3>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" id="exB-mol-0" class="chip-btn is-active" onclick="selectExB(0)">2-bromopenta-1,4-dieno</button>
+            <button type="button" id="exB-mol-1" class="chip-btn" onclick="selectExB(1)">4,6-dimetilhept-1-ino</button>
+            <button type="button" id="exB-mol-2" class="chip-btn" onclick="selectExB(2)">pent-1-en-4-ino</button>
+          </div>
+
+          <div id="exB-svg" class="svg-stage" style="min-height: 210px; margin-bottom: var(--space-md);"></div>
+
+          <div class="step-nav" id="exB-steps"></div>
+          <div id="exB-step-content" class="step-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="source-footer">
+      <strong>Fuentes de contenido químico y ejercicios:</strong> Ejercicios de formulación y nomenclatura de química orgánica con solución (elortegui.org); Ejercicios para el curso de Química Orgánica I — Tema 1 y Tema 4 (Universidad Autónoma Metropolitana, Unidad Iztapalapa); Apuntes de Formulación y Nomenclatura Química Orgánica (Normas IUPAC 1993); Clase Magistral: Química de Alquenos y Alquinos.
+    </footer>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       SHARED CHEMISTRY HELPERS & CONSTANTS
+       ========================================================================= */
+    const STEMS = [
+      ``, `met`, `et`, `prop`, `but`, `pent`, `hex`, `hept`, `oct`, `non`, `dec`, `undec`, `dodec`
+    ];
+    const SUB_GROUPS = {
+      metil: { label: `CH₃`, c: 1, h: 3, x: {} },
+      etil: { label: `CH₂CH₃`, c: 2, h: 5, x: {} },
+      propil: { label: `CH₂CH₂CH₃`, c: 3, h: 7, x: {} },
+      isopropil: { label: `CH(CH₃)₂`, c: 3, h: 7, x: {} },
+      butil: { label: `(CH₂)₃CH₃`, c: 4, h: 9, x: {} },
+      pentil: { label: `(CH₂)₄CH₃`, c: 5, h: 11, x: {} },
+      fluoro: { label: `F`, c: 0, h: 0, x: { F: 1 } },
+      cloro: { label: `Cl`, c: 0, h: 0, x: { Cl: 1 } },
+      bromo: { label: `Br`, c: 0, h: 0, x: { Br: 1 } },
+      yodo: { label: `I`, c: 0, h: 0, x: { I: 1 } }
+    };
+    const MULT = [``, ``, `di`, `tri`, `tetra`, `penta`, `hexa`];
+
+    function subDigits(str) {
+      const map = { '0': `₀`, '1': `₁`, '2': `₂`, '3': `₃`, '4': `₄`, '5': `₅`, '6': `₆`, '7': `₇`, '8': `₈`, '9': `₉` };
+      return String(str).replace(/[0-9]/g, function (d) { return map[d] || d; });
+    }
+
+    function computeHydrogensForCarbon(chainLen, bonds, idx, subsAtIdx) {
+      const leftOrder = idx > 0 ? bonds[idx - 1] : 0;
+      const rightOrder = idx < chainLen - 1 ? bonds[idx] : 0;
+      const subBonds = subsAtIdx ? subsAtIdx.length : 0;
+      const h = 4 - leftOrder - rightOrder - subBonds;
+      return h;
+    }
+
+    function formatCH(hCount) {
+      if (hCount <= 0) return `C`;
+      if (hCount === 1) return `CH`;
+      return `CH` + subDigits(hCount);
+    }
+
+    function formatCondensedCarbon(idx, chainLen, bonds, subsAtIdx) {
+      const h = computeHydrogensForCarbon(chainLen, bonds, idx, subsAtIdx);
+      let base = formatCH(h);
+      if (subsAtIdx && subsAtIdx.length > 0) {
+        base += subsAtIdx.map(function (s) { return `(${SUB_GROUPS[s] ? SUB_GROUPS[s].label : s})`; }).join(``);
+      }
+      return base;
+    }
+
+    /* =========================================================================
+       MODULE 1: THEORY INTERACTIVE DIAGRAMS
+       ========================================================================= */
+    let currentTheoryMode = `orbitals`;
+
+    function setTheoryMode(mode) {
+      currentTheoryMode = mode;
+      [`orbitals`, `geometry`, `reactivity`].forEach(function (m) {
+        const btn = document.getElementById(`theory-btn-` + m);
+        if (btn) btn.classList.toggle(`is-active`, m === mode);
+      });
+      renderTheoryDiagram();
+    }
+
+    function renderTheoryDiagram() {
+      const stage = document.getElementById(`theory-svg-stage`);
+      const box = document.getElementById(`theory-caption-box`);
+      if (!stage || !box) return;
+
+      if (currentTheoryMode === `orbitals`) {
+        stage.innerHTML = `
+          <svg viewBox="0 0 700 280" width="700" height="280" role="img" aria-label="Diagrama de orbitales sigma y pi en eteno y etino">
+            <!-- Left Panel: Eteno sp2 -->
+            <rect x="10" y="10" width="330" height="260" rx="10" fill="var(--pastel-sky)" stroke="var(--outline-variant)" />
+            <text x="175" y="34" class="atom-label" style="font-size:14px;">Eteno (C₂H₄) · Hibridación sp²</text>
+            <!-- p orbitals -->
+            <ellipse cx="120" cy="115" rx="16" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <ellipse cx="120" cy="195" rx="16" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <ellipse cx="230" cy="115" rx="16" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <ellipse cx="230" cy="195" rx="16" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <!-- pi overlap -->
+            <path d="M 120 82 Q 175 68 230 82" fill="none" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="4 3" />
+            <path d="M 120 228 Q 175 242 230 228" fill="none" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="4 3" />
+            <text x="175" y="66" class="skel-angle-label" style="fill:var(--data-4);">1 enlace π (solapamiento lateral p-p)</text>
+            <!-- sigma axis + C atoms -->
+            <line x1="120" y1="155" x2="230" y2="155" stroke="var(--on-surface)" stroke-width="4" />
+            <line x1="120" y1="155" x2="65" y2="122" stroke="var(--on-surface)" stroke-width="2.2" />
+            <line x1="120" y1="155" x2="65" y2="188" stroke="var(--on-surface)" stroke-width="2.2" />
+            <line x1="230" y1="155" x2="285" y2="122" stroke="var(--on-surface)" stroke-width="2.2" />
+            <line x1="230" y1="155" x2="285" y2="188" stroke="var(--on-surface)" stroke-width="2.2" />
+            <circle cx="120" cy="155" r="14" fill="var(--primary)" />
+            <circle cx="230" cy="155" r="14" fill="var(--primary)" />
+            <text x="120" y="155" class="locant-badge-text">C</text>
+            <text x="230" y="155" class="locant-badge-text">C</text>
+            <text x="52" y="118" class="atom-label">H</text>
+            <text x="52" y="192" class="atom-label">H</text>
+            <text x="298" y="118" class="atom-label">H</text>
+            <text x="298" y="192" class="atom-label">H</text>
+            <text x="175" y="146" class="skel-vertex-text">enlace σ</text>
+
+            <!-- Right Panel: Etino sp -->
+            <rect x="360" y="10" width="330" height="260" rx="10" fill="var(--pastel-mint)" stroke="var(--outline-variant)" />
+            <text x="525" y="34" class="atom-label" style="font-size:14px;">Etino (C₂H₂) · Hibridación sp</text>
+            <!-- First pi plane (vertical) -->
+            <ellipse cx="475" cy="115" rx="15" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <ellipse cx="475" cy="195" rx="15" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <ellipse cx="575" cy="115" rx="15" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <ellipse cx="575" cy="195" rx="15" ry="38" fill="var(--pastel-lilac)" stroke="var(--data-4)" stroke-width="2" />
+            <!-- Second pi plane (tilted/perpendicular) -->
+            <ellipse cx="456" cy="133" rx="22" ry="12" transform="rotate(-35 456 133)" fill="var(--pastel-peach)" fill-opacity="0.85" stroke="var(--data-3)" stroke-width="1.8" />
+            <ellipse cx="494" cy="177" rx="22" ry="12" transform="rotate(-35 494 177)" fill="var(--pastel-peach)" fill-opacity="0.85" stroke="var(--data-3)" stroke-width="1.8" />
+            <ellipse cx="556" cy="133" rx="22" ry="12" transform="rotate(-35 556 133)" fill="var(--pastel-peach)" fill-opacity="0.85" stroke="var(--data-3)" stroke-width="1.8" />
+            <ellipse cx="594" cy="177" rx="22" ry="12" transform="rotate(-35 594 177)" fill="var(--pastel-peach)" fill-opacity="0.85" stroke="var(--data-3)" stroke-width="1.8" />
+            <path d="M 475 82 Q 525 68 575 82" fill="none" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="4 3" />
+            <path d="M 455 123 Q 505 108 555 123" fill="none" stroke="var(--data-3)" stroke-width="2.2" stroke-dasharray="4 3" />
+            <text x="525" y="66" class="skel-angle-label" style="fill:var(--secondary);">2 enlaces π perpendiculares (py + pz)</text>
+            <!-- sigma linear -->
+            <line x1="408" y1="155" x2="642" y2="155" stroke="var(--on-surface)" stroke-width="3.5" />
+            <circle cx="475" cy="155" r="14" fill="var(--secondary)" />
+            <circle cx="575" cy="155" r="14" fill="var(--secondary)" />
+            <text x="475" y="155" class="locant-badge-text">C</text>
+            <text x="575" y="155" class="locant-badge-text">C</text>
+            <text x="394" y="155" class="atom-label">H</text>
+            <text x="656" y="155" class="atom-label">H</text>
+            <text x="525" y="246" class="skel-vertex-text">1 enlace σ frontal + 2 enlaces π laterales</text>
+          </svg>
+        `;
+        box.className = `status-banner is-info`;
+        box.innerHTML = `<strong>Solapamiento de orbitales:</strong> El enlace <span class="mono">σ</span> es frontal y fuerte (eje internuclear). Cada enlace <span class="mono">π</span> surge del solapamiento lateral de orbitales <span class="mono">p</span> puros: 1 en alquenos y 2 perpendiculares en alquinos.`;
+      } else if (currentTheoryMode === `geometry`) {
+        stage.innerHTML = `
+          <svg viewBox="0 0 700 280" width="700" height="280" role="img" aria-label="Comparación geométrica entre alquenos a 120 grados y alquinos lineales a 180 grados">
+            <rect x="10" y="10" width="330" height="260" rx="10" fill="var(--pastel-sky)" stroke="var(--outline-variant)" />
+            <text x="175" y="34" class="atom-label" style="font-size:14px;">Geometría Trigonal Plana (120°)</text>
+            <!-- But-2-eno cis/trans schematic -->
+            <line x1="130" y1="150" x2="220" y2="150" class="bond-double" transform="translate(0,-3)" />
+            <line x1="130" y1="150" x2="220" y2="150" class="bond-double" transform="translate(0,3)" />
+            <line x1="130" y1="150" x2="80" y2="95" class="bond-single" />
+            <line x1="130" y1="150" x2="80" y2="205" class="bond-single" />
+            <line x1="220" y1="150" x2="270" y2="95" class="bond-single" />
+            <line x1="220" y1="150" x2="270" y2="205" class="bond-single" />
+            <path d="M 105 122 A 36 36 0 0 1 164 150" class="skel-angle-arc" />
+            <text x="132" y="108" class="skel-angle-label">120°</text>
+            <path d="M 105 178 A 36 36 0 0 1 105 122" class="skel-angle-arc" />
+            <text x="64" y="150" class="skel-angle-label">120°</text>
+            <circle cx="130" cy="150" r="14" fill="var(--primary)" />
+            <circle cx="220" cy="150" r="14" fill="var(--primary)" />
+            <text x="130" y="150" class="locant-badge-text">sp²</text>
+            <text x="220" y="150" class="locant-badge-text">sp²</text>
+            <text x="66" y="84" class="atom-label">R₁</text>
+            <text x="66" y="216" class="atom-label">H</text>
+            <text x="284" y="84" class="atom-label">R₂</text>
+            <text x="284" y="216" class="atom-label">H</text>
+            <text x="175" y="248" class="skel-vertex-text">Rotación bloqueada → Isomería cis-trans / E-Z</text>
+
+            <rect x="360" y="10" width="330" height="260" rx="10" fill="var(--pastel-mint)" stroke="var(--outline-variant)" />
+            <text x="525" y="34" class="atom-label" style="font-size:14px;">Geometría Lineal Digonal (180°)</text>
+            <line x1="475" y1="150" x2="575" y2="150" class="bond-triple" transform="translate(0,-5)" />
+            <line x1="475" y1="150" x2="575" y2="150" class="bond-triple" />
+            <line x1="475" y1="150" x2="575" y2="150" class="bond-triple" transform="translate(0,5)" />
+            <line x1="405" y1="150" x2="475" y2="150" class="bond-single" />
+            <line x1="575" y1="150" x2="645" y2="150" class="bond-single" />
+            <path d="M 440 150 A 35 35 0 0 1 510 150" class="skel-angle-arc" />
+            <text x="475" y="104" class="skel-angle-label">180° (colineal)</text>
+            <circle cx="475" cy="150" r="14" fill="var(--secondary)" />
+            <circle cx="575" cy="150" r="14" fill="var(--secondary)" />
+            <text x="475" y="150" class="locant-badge-text">sp</text>
+            <text x="575" y="150" class="locant-badge-text">sp</text>
+            <text x="388" y="150" class="atom-label">R₁</text>
+            <text x="662" y="150" class="atom-label">R₂</text>
+            <text x="525" y="248" class="skel-vertex-text">En esqueleto, C-C≡C-C se dibuja recto (sin quiebre)</text>
+          </svg>
+        `;
+        box.className = `status-banner is-ok`;
+        box.innerHTML = `<strong>Impacto geométrico:</strong> En las fórmulas de esqueleto, los carbonos <span class="mono">sp²</span> mantienen vértices en zig-zag de <strong>120°</strong>, mientras que los cuatro átomos unidos al triple enlace <span class="mono">C-C≡C-C</span> deben trazarse en línea recta a <strong>180°</strong>.`;
+      } else {
+        stage.innerHTML = `
+          <svg viewBox="0 0 700 280" width="700" height="280" role="img" aria-label="Adición electrofílica y Regla de Markovnikov sobre propeno">
+            <rect x="10" y="10" width="680" height="260" rx="10" fill="var(--pastel-peach)" stroke="var(--outline-variant)" />
+            <text x="350" y="36" class="atom-label" style="font-size:15px;">Adición Electrofílica: Regla de Markovnikov (Propeno + HBr)</text>
+            <!-- Reactants -->
+            <text x="115" y="120" class="atom-label" style="font-size:15px;">CH₃ — CH = CH₂</text>
+            <text x="148" y="150" class="skel-angle-label" style="fill:var(--primary);">2 H aquí (más H)</text>
+            <text x="86" y="150" class="skel-angle-label" style="fill:var(--tertiary);">1 H</text>
+            <text x="235" y="120" class="atom-label" style="font-size:16px;">+  H—Br</text>
+            <!-- Arrow -->
+            <line x1="305" y1="118" x2="385" y2="118" stroke="var(--on-surface)" stroke-width="2.5" />
+            <polygon points="385,112 397,118 385,124" fill="var(--on-surface)" />
+            <text x="350" y="102" class="skel-vertex-text">Nube π ataca a H⁺</text>
+            <!-- Major Product -->
+            <rect x="415" y="75" width="250" height="90" rx="8" fill="var(--pastel-mint)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="540" y="112" class="atom-label" style="font-size:15px;">CH₃ — CH(Br) — CH₃</text>
+            <text x="540" y="142" class="skel-vertex-text" style="fill:var(--secondary);">Producto mayoritario: 2-bromopropano</text>
+            <text x="350" y="216" class="skel-vertex-text" style="font-size:13px;">El protón H⁺ se adiciona al carbono del doble enlace con más hidrógenos (carbocatión secundario más estable).</text>
+            <text x="350" y="242" class="skel-vertex-text" style="font-size:12px;">Reacciones equivalentes con H₂, X₂ (Br₂/Cl₂) y H₂O en medio ácido.</text>
+          </svg>
+        `;
+        box.className = `status-banner is-warn`;
+        box.innerHTML = `<strong>Centro nucleofílico:</strong> Los electrones <span class="mono">π</span> están más alejados de los núcleos y son más reactivos que los <span class="mono">σ</span>, atrayendo electrófilos mediante reacciones de <strong>adición electrofílica</strong>.`;
+      }
+    }
+
+    /* =========================================================================
+       MODULE 3: SIMULADOR DE NUMERACIÓN INTERACTIVO
+       ========================================================================= */
+    const SIM_MOLECULES = [
+      {
+        id: `4m-pent1eno`,
+        btnLabel: `4-metilpent-1-eno`,
+        canonicalName: `4-metilpent-1-eno (1979: 4-metil-1-penteno)`,
+        canonicalNote: `El doble enlace en C1–C2 tiene prioridad absoluta sobre el metilo en C4 (1 < 4).`,
+        optimalChain: [0, 1, 2, 3, 4],
+        nodes: [
+          { id: 0, x: 95,  y: 140, label: `CH₂`, h: 2 },
+          { id: 1, x: 215, y: 140, label: `CH`,  h: 1 },
+          { id: 2, x: 335, y: 140, label: `CH₂`, h: 2 },
+          { id: 3, x: 455, y: 140, label: `CH`,  h: 1 },
+          { id: 4, x: 575, y: 140, label: `CH₃`, h: 3 },
+          { id: 5, x: 455, y: 230, label: `CH₃`, h: 3 }
+        ],
+        bonds: [
+          { a: 0, b: 1, order: 2 },
+          { a: 1, b: 2, order: 1 },
+          { a: 2, b: 3, order: 1 },
+          { a: 3, b: 4, order: 1 },
+          { a: 3, b: 5, order: 1 }
+        ]
+      },
+      {
+        id: `3e-4m-hex1ino`,
+        btnLabel: `3-etil-4-metilhex-1-ino`,
+        canonicalName: `3-etil-4-metilhex-1-ino (1979: 3-etil-4-metil-1-hexino)`,
+        canonicalNote: `Cadena más larga con el triple enlace = 6C. Se numera desde el triple enlace (C1); orden alfabético: etil antes que metil.`,
+        optimalChain: [0, 1, 2, 3, 4, 5],
+        nodes: [
+          { id: 0, x: 80,  y: 120, label: `CH`,  h: 1 },
+          { id: 1, x: 190, y: 120, label: `C`,   h: 0 },
+          { id: 2, x: 300, y: 120, label: `CH`,  h: 1 },
+          { id: 3, x: 415, y: 120, label: `CH`,  h: 1 },
+          { id: 4, x: 530, y: 120, label: `CH₂`, h: 2 },
+          { id: 5, x: 645, y: 120, label: `CH₃`, h: 3 },
+          { id: 6, x: 300, y: 205, label: `CH₂`, h: 2 },
+          { id: 7, x: 300, y: 265, label: `CH₃`, h: 3 },
+          { id: 8, x: 415, y: 205, label: `CH₃`, h: 3 }
+        ],
+        bonds: [
+          { a: 0, b: 1, order: 3 },
+          { a: 1, b: 2, order: 1 },
+          { a: 2, b: 3, order: 1 },
+          { a: 3, b: 4, order: 1 },
+          { a: 4, b: 5, order: 1 },
+          { a: 2, b: 6, order: 1 },
+          { a: 6, b: 7, order: 1 },
+          { a: 3, b: 8, order: 1 }
+        ]
+      },
+      {
+        id: `24dm-hexa15dieno`,
+        btnLabel: `2,4-dimetilhexa-1,5-dieno`,
+        canonicalName: `2,4-dimetilhexa-1,5-dieno`,
+        canonicalNote: `Los dobles enlaces quedan en (1,5) por ambos extremos; se elige izquierda → derecha para asignar (2,4) < (3,5) a los metilos.`,
+        optimalChain: [0, 1, 2, 3, 4, 5],
+        nodes: [
+          { id: 0, x: 80,  y: 125, label: `CH₂`, h: 2 },
+          { id: 1, x: 195, y: 125, label: `C`,   h: 0 },
+          { id: 2, x: 310, y: 125, label: `CH₂`, h: 2 },
+          { id: 3, x: 425, y: 125, label: `CH`,  h: 1 },
+          { id: 4, x: 540, y: 125, label: `CH`,  h: 1 },
+          { id: 5, x: 655, y: 125, label: `CH₂`, h: 2 },
+          { id: 6, x: 195, y: 215, label: `CH₃`, h: 3 },
+          { id: 7, x: 425, y: 215, label: `CH₃`, h: 3 }
+        ],
+        bonds: [
+          { a: 0, b: 1, order: 2 },
+          { a: 1, b: 2, order: 1 },
+          { a: 2, b: 3, order: 1 },
+          { a: 3, b: 4, order: 1 },
+          { a: 4, b: 5, order: 2 },
+          { a: 1, b: 6, order: 1 },
+          { a: 3, b: 7, order: 1 }
+        ]
+      },
+      {
+        id: `pent1en4ino`,
+        btnLabel: `pent-1-en-4-ino`,
+        canonicalName: `pent-1-en-4-ino (empate simétrico)`,
+        canonicalNote: `Por ambos extremos las insaturaciones caen en (1,4). En este empate simétrico estricto, el doble enlace recibe el localizador menor (1).`,
+        optimalChain: [4, 3, 2, 1, 0],
+        nodes: [
+          { id: 0, x: 100, y: 145, label: `CH`,  h: 1 },
+          { id: 1, x: 230, y: 145, label: `C`,   h: 0 },
+          { id: 2, x: 360, y: 145, label: `CH₂`, h: 2 },
+          { id: 3, x: 490, y: 145, label: `CH`,  h: 1 },
+          { id: 4, x: 620, y: 145, label: `CH₂`, h: 2 }
+        ],
+        bonds: [
+          { a: 0, b: 1, order: 3 },
+          { a: 1, b: 2, order: 1 },
+          { a: 2, b: 3, order: 1 },
+          { a: 3, b: 4, order: 2 }
+        ]
+      },
+      {
+        id: `oct3en17diino`,
+        btnLabel: `oct-3-en-1,7-diino`,
+        canonicalName: `oct-3-en-1,7-diino`,
+        canonicalNote: `Desde la derecha las insaturaciones quedan en (1,3,7), menor que desde la izquierda (1,5,7). El doble enlace no vence si no hay empate.`,
+        optimalChain: [7, 6, 5, 4, 3, 2, 1, 0],
+        nodes: [
+          { id: 0, x: 55,  y: 145, label: `CH`,  h: 1 },
+          { id: 1, x: 145, y: 145, label: `C`,   h: 0 },
+          { id: 2, x: 235, y: 145, label: `CH₂`, h: 2 },
+          { id: 3, x: 325, y: 145, label: `CH₂`, h: 2 },
+          { id: 4, x: 415, y: 145, label: `CH`,  h: 1 },
+          { id: 5, x: 505, y: 145, label: `CH`,  h: 1 },
+          { id: 6, x: 595, y: 145, label: `C`,   h: 0 },
+          { id: 7, x: 685, y: 145, label: `CH`,  h: 1 }
+        ],
+        bonds: [
+          { a: 0, b: 1, order: 3 },
+          { a: 1, b: 2, order: 1 },
+          { a: 2, b: 3, order: 1 },
+          { a: 3, b: 4, order: 1 },
+          { a: 4, b: 5, order: 2 },
+          { a: 5, b: 6, order: 1 },
+          { a: 6, b: 7, order: 3 }
+        ]
+      },
+      {
+        id: `5m-hex3en1ino`,
+        btnLabel: `5-metilhex-3-en-1-ino`,
+        canonicalName: `5-metilhex-3-en-1-ino`,
+        canonicalNote: `El extremo del triple enlace da insaturaciones en (1,3) frente a (3,5) desde el lado izquierdo. El triple enlace recibe C1 por menor localizador global.`,
+        optimalChain: [0, 1, 2, 3, 4, 5],
+        nodes: [
+          { id: 0, x: 85,  y: 125, label: `CH`,  h: 1 },
+          { id: 1, x: 200, y: 125, label: `C`,   h: 0 },
+          { id: 2, x: 315, y: 125, label: `CH`,  h: 1 },
+          { id: 3, x: 430, y: 125, label: `CH`,  h: 1 },
+          { id: 4, x: 545, y: 125, label: `CH`,  h: 1 },
+          { id: 5, x: 660, y: 125, label: `CH₃`, h: 3 },
+          { id: 6, x: 545, y: 215, label: `CH₃`, h: 3 }
+        ],
+        bonds: [
+          { a: 0, b: 1, order: 3 },
+          { a: 1, b: 2, order: 1 },
+          { a: 2, b: 3, order: 2 },
+          { a: 3, b: 4, order: 1 },
+          { a: 4, b: 5, order: 1 },
+          { a: 4, b: 6, order: 1 }
+        ]
+      }
+    ];
+
+    let simMolIndex = 0;
+    let simTraced = [];
+
+    function initSimulator() {
+      const row = document.getElementById(`sim-preset-row`);
+      if (!row) return;
+      row.innerHTML = SIM_MOLECULES.map(function (m, idx) {
+        return `<button type="button" id="sim-preset-${idx}" class="chip-btn ${idx === 0 ? `is-active` : ``}" onclick="simSelectMolecule(${idx})">${m.btnLabel}</button>`;
+      }).join(``);
+      simSelectMolecule(0);
+    }
+
+    function simSelectMolecule(idx) {
+      simMolIndex = idx;
+      SIM_MOLECULES.forEach(function (m, i) {
+        const b = document.getElementById(`sim-preset-` + i);
+        if (b) b.classList.toggle(`is-active`, i === idx);
+      });
+      simTraced = SIM_MOLECULES[idx].optimalChain.slice();
+      renderSimulator();
+    }
+
+    function simReset() {
+      simTraced = [];
+      const banner = document.getElementById(`sim-instruction-banner`);
+      if (banner) {
+        banner.className = `status-banner is-info`;
+        banner.innerHTML = `Haz clic en cualquier carbono para asignarle <strong>C1</strong> y luego haz clic en carbonos adyacentes para construir la cadena.`;
+      }
+      renderSimulator();
+    }
+
+    function simShowOptimal() {
+      const mol = SIM_MOLECULES[simMolIndex];
+      simTraced = mol.optimalChain.slice();
+      const banner = document.getElementById(`sim-instruction-banner`);
+      if (banner) {
+        banner.className = `status-banner is-ok`;
+        banner.innerHTML = `Mostrando la <strong>numeración IUPAC óptima</strong>. Prueba trazarla en sentido inverso o por otra rama para comparar el resultado.`;
+      }
+      renderSimulator();
+    }
+
+    function simAutoTrace(dir) {
+      const mol = SIM_MOLECULES[simMolIndex];
+      const base = mol.optimalChain.slice();
+      if (dir === `ltr`) {
+        base.sort(function (a, b) { return mol.nodes[a].x - mol.nodes[b].x; });
+      } else {
+        base.sort(function (a, b) { return mol.nodes[b].x - mol.nodes[a].x; });
+      }
+      simTraced = base;
+      renderSimulator();
+    }
+
+    function simAreBonded(mol, idA, idB) {
+      return mol.bonds.some(function (b) {
+        return (b.a === idA && b.b === idB) || (b.a === idB && b.b === idA);
+      });
+    }
+
+    function simClickCarbon(nodeId) {
+      const mol = SIM_MOLECULES[simMolIndex];
+      const banner = document.getElementById(`sim-instruction-banner`);
+
+      if (simTraced.length === 0) {
+        simTraced.push(nodeId);
+        if (banner) {
+          banner.className = `status-banner is-info`;
+          banner.innerHTML = `Asignaste <strong>C1</strong>. Ahora haz clic en un carbono contiguo unido por un enlace para asignar <strong>C2</strong>.`;
+        }
+        renderSimulator();
+        return;
+      }
+
+      const lastId = simTraced[simTraced.length - 1];
+      if (nodeId === lastId) {
+        simTraced.pop();
+        renderSimulator();
+        return;
+      }
+
+      if (simTraced.indexOf(nodeId) !== -1) {
+        if (banner) {
+          banner.className = `status-banner is-warn`;
+          banner.innerHTML = `Ese carbono ya forma parte de tu cadena. Haz clic en el último carbono para retroceder o elige otro carbono contiguo.`;
+        }
+        return;
+      }
+
+      if (!simAreBonded(mol, lastId, nodeId)) {
+        if (banner) {
+          banner.className = `status-banner is-warn`;
+          banner.innerHTML = `Solo puedes continuar hacia un carbono conectado directamente al carbono actual (<strong>C${simTraced.length}</strong>).`;
+        }
+        return;
+      }
+
+      simTraced.push(nodeId);
+      if (banner) {
+        banner.className = `status-banner is-info`;
+        banner.innerHTML = `Cadena actual de <strong>${simTraced.length} carbonos</strong>. Sigue trazando hasta un extremo o evalúa el nombre obtenido abajo.`;
+      }
+      renderSimulator();
+    }
+
+    function getBranchSizeName(mol, startNodeId, parentChainSet) {
+      // BFS inside unvisited branch nodes to determine alkyl name
+      const visited = new Set();
+      const queue = [startNodeId];
+      visited.add(startNodeId);
+      while (queue.length > 0) {
+        const cur = queue.shift();
+        mol.bonds.forEach(function (b) {
+          const nb = b.a === cur ? b.b : (b.b === cur ? b.a : -1);
+          if (nb !== -1 && !parentChainSet.has(nb) && !visited.has(nb)) {
+            visited.add(nb);
+            queue.push(nb);
+          }
+        });
+      }
+      const count = visited.size;
+      // Check if branch has multiple bond
+      let hasDouble = false;
+      let hasTriple = false;
+      mol.bonds.forEach(function (b) {
+        if (visited.has(b.a) && visited.has(b.b)) {
+          if (b.order === 2) hasDouble = true;
+          if (b.order === 3) hasTriple = true;
+        }
+      });
+      if (hasDouble && count === 2) return `etenil (vinil)`;
+      if (hasTriple && count === 2) return `etinil`;
+      if (count === 1) return `metil`;
+      if (count === 2) return `etil`;
+      if (count === 3) return `propil`;
+      return `alquil (${count}C)`;
+    }
+
+    function evaluateTracedChain(mol, chain) {
+      if (chain.length < 2) {
+        return {
+          ready: false,
+          name: `Selecciona al menos 2 carbonos…`,
+          detail: `Haz clic en los carbonos contiguos para completar la cadena.`,
+          rules: []
+        };
+      }
+
+      const chainSet = new Set(chain);
+      const totalMultiBonds = mol.bonds.filter(function (b) { return b.order > 1; });
+      let includedMultiBonds = 0;
+      const eneLocs = [];
+      const yneLocs = [];
+
+      for (let i = 0; i < chain.length - 1; i++) {
+        const u = chain[i];
+        const v = chain[i + 1];
+        const bond = mol.bonds.find(function (b) {
+          return (b.a === u && b.b === v) || (b.a === v && b.b === u);
+        });
+        if (bond && bond.order > 1) {
+          includedMultiBonds++;
+          if (bond.order === 2) eneLocs.push(i + 1);
+          if (bond.order === 3) yneLocs.push(i + 1);
+        }
+      }
+
+      // Find substituents attached to chain
+      const subsByName = {};
+      const subLocs = [];
+      for (let i = 0; i < chain.length; i++) {
+        const cId = chain[i];
+        mol.bonds.forEach(function (b) {
+          const nb = b.a === cId ? b.b : (b.b === cId ? b.a : -1);
+          if (nb !== -1 && !chainSet.has(nb)) {
+            const bName = getBranchSizeName(mol, nb, chainSet);
+            if (!subsByName[bName]) subsByName[bName] = [];
+            subsByName[bName].push(i + 1);
+            subLocs.push(i + 1);
+          }
+        });
+      }
+
+      // Check if chain can be extended further (not ending at terminal)
+      const firstId = chain[0];
+      const lastId = chain[chain.length - 1];
+      const hasUnusedFromEnd = mol.bonds.some(function (b) {
+        const nb1 = b.a === firstId ? b.b : (b.b === firstId ? b.a : -1);
+        const nb2 = b.a === lastId ? b.b : (b.b === lastId ? b.a : -1);
+        return (nb1 !== -1 && !chainSet.has(nb1)) || (nb2 !== -1 && !chainSet.has(nb2));
+      });
+
+      // Assemble name from user's chosen chain
+      const subParts = Object.keys(subsByName).sort().map(function (sName) {
+        const locs = subsByName[sName].slice().sort(function (a, b) { return a - b; });
+        const mult = locs.length > 1 ? MULT[locs.length] : ``;
+        return locs.join(`,`) + `-` + mult + sName;
+      });
+      const prefix = subParts.join(`-`);
+      const stem = STEMS[chain.length] || (chain.length + `C`);
+      let suffix = ``;
+      const needsLinkA = (eneLocs.length + yneLocs.length > 1) || eneLocs.length > 1 || yneLocs.length > 1;
+      if (eneLocs.length === 0 && yneLocs.length === 0) {
+        suffix = `ano (sin insaturación en esta ruta)`;
+      } else if (eneLocs.length > 0 && yneLocs.length === 0) {
+        const mult = eneLocs.length > 1 ? MULT[eneLocs.length] : ``;
+        suffix = (needsLinkA ? `a` : ``) + `-` + eneLocs.join(`,`) + `-` + mult + `eno`;
+      } else if (yneLocs.length > 0 && eneLocs.length === 0) {
+        const mult = yneLocs.length > 1 ? MULT[yneLocs.length] : ``;
+        suffix = (needsLinkA ? `a` : ``) + `-` + yneLocs.join(`,`) + `-` + mult + `ino`;
+      } else {
+        const multE = eneLocs.length > 1 ? MULT[eneLocs.length] : ``;
+        const multY = yneLocs.length > 1 ? MULT[yneLocs.length] : ``;
+        suffix = (eneLocs.length > 1 ? `a` : ``) + `-` + eneLocs.join(`,`) + `-` + multE + `en-` + yneLocs.join(`,`) + `-` + multY + `ino`;
+      }
+
+      const fullUserName = (prefix ? prefix + (stem.length > 0 ? `` : ``) : ``) + stem + suffix;
+
+      // Compare against optimal
+      const opt = mol.optimalChain;
+      const isExactOptimal = chain.length === opt.length && chain.every(function (id, idx) { return id === opt[idx]; });
+      const isReverseOfOptimal = chain.length === opt.length && chain.every(function (id, idx) { return id === opt[opt.length - 1 - idx]; });
+
+      // Rule diagnostics
+      const allMultiIncluded = includedMultiBonds === totalMultiBonds.length;
+      const maxLenOk = !hasUnusedFromEnd && chain.length >= opt.length;
+
+      // Unsaturation locants vs reverse
+      const userUnsat = eneLocs.concat(yneLocs).sort(function (a, b) { return a - b; });
+      const optEne = [];
+      const optYne = [];
+      for (let i = 0; i < opt.length - 1; i++) {
+        const b = mol.bonds.find(function (bnd) {
+          return (bnd.a === opt[i] && bnd.b === opt[i + 1]) || (bnd.a === opt[i + 1] && bnd.b === opt[i]);
+        });
+        if (b && b.order === 2) optEne.push(i + 1);
+        if (b && b.order === 3) optYne.push(i + 1);
+      }
+      const optUnsat = optEne.concat(optYne).sort(function (a, b) { return a - b; });
+
+      let unsatLocOk = allMultiIncluded && userUnsat.length === optUnsat.length && userUnsat.every(function (v, idx) { return v === optUnsat[idx]; });
+      let detail = ``;
+
+      if (isExactOptimal) {
+        detail = `¡Excelente! Tu cadena de ${chain.length} carbonos y tu numeración coinciden exactamente con la norma IUPAC 1993.`;
+      } else if (!allMultiIncluded) {
+        detail = `Dejaste fuera ${totalMultiBonds.length - includedMultiBonds} enlace(s) múltiple(s). La cadena principal siempre debe contener el máximo de insaturaciones.`;
+      } else if (hasUnusedFromEnd || chain.length < opt.length) {
+        detail = `Tu cadena puede extenderse o existe una ruta más larga (${opt.length}C) que incluye todas las insaturaciones.`;
+      } else if (isReverseOfOptimal) {
+        if (!unsatLocOk) {
+          detail = `Elegiste la cadena correcta (${opt.length}C), pero numeraste desde el extremo opuesto: tus localizadores de insaturación (${userUnsat.join(`,`)}) son mayores que los óptimos (${optUnsat.join(`,`)})`;
+        } else {
+          detail = `Empate en localizadores de insaturación (${userUnsat.join(`,`)})! Revisa la regla de desempate (doble enlace antes que triple o menor localizador para sustituyentes).`;
+        }
+      } else {
+        detail = `Compara tu cadena (${chain.length}C) con la ruta principal óptima de ${opt.length} carbonos.`;
+      }
+
+      const rules = [
+        {
+          label: `1. Insaturaciones incluidas`,
+          pass: allMultiIncluded,
+          text: allMultiIncluded ? `Incluye ${includedMultiBonds}/${totalMultiBonds.length} enlaces múltiples` : `Falta ${totalMultiBonds.length - includedMultiBonds} enlace múltiple`
+        },
+        {
+          label: `2. Longitud de cadena`,
+          pass: maxLenOk && allMultiIncluded,
+          text: maxLenOk ? `${chain.length} carbonos (máxima válida)` : `Cadena incompleta o corta (${chain.length}C vs ${opt.length}C)`
+        },
+        {
+          label: `3. Numeración mínima`,
+          pass: unsatLocOk,
+          text: unsatLocOk ? `Insaturaciones en (${userUnsat.join(`,`)})` : `Óptimo en (${optUnsat.join(`,`)})`
+        },
+        {
+          label: `4. Desempate / Sustituyentes`,
+          pass: isExactOptimal,
+          text: isExactOptimal ? `Localizadores mínimos confirmados` : (isReverseOfOptimal ? `Sentido opuesto da menor localizador` : `Ajusta la ruta o el extremo C1`)
+        }
+      ];
+
+      return {
+        ready: true,
+        isExactOptimal: isExactOptimal,
+        name: fullUserName,
+        detail: detail,
+        rules: rules
+      };
+    }
+
+    function renderSimulator() {
+      const mol = SIM_MOLECULES[simMolIndex];
+      const stage = document.getElementById(`sim-svg-stage`);
+      const userNameEl = document.getElementById(`sim-user-name`);
+      const userDetailEl = document.getElementById(`sim-user-detail`);
+      const canonNameEl = document.getElementById(`sim-canonical-name`);
+      const canonNoteEl = document.getElementById(`sim-canonical-note`);
+      const rulesGrid = document.getElementById(`sim-rules-grid`);
+
+      if (!stage) return;
+
+      const chainSet = new Set(simTraced);
+      const tracedBondKeys = new Set();
+      for (let i = 0; i < simTraced.length - 1; i++) {
+        const a = simTraced[i];
+        const b = simTraced[i + 1];
+        tracedBondKeys.add(Math.min(a, b) + `-` + Math.max(a, b));
+      }
+
+      let svgParts = [];
+      svgParts.push(`<svg viewBox="0 0 740 290" width="740" height="290" role="img" aria-label="Molécula interactiva ${mol.btnLabel}">`);
+
+      // Draw bonds
+      mol.bonds.forEach(function (b) {
+        const n1 = mol.nodes[b.a];
+        const n2 = mol.nodes[b.b];
+        const key = Math.min(b.a, b.b) + `-` + Math.max(b.a, b.b);
+        const isTraced = tracedBondKeys.has(key);
+
+        if (isTraced) {
+          svgParts.push(`<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" class="bond-highlight" />`);
+        }
+
+        const dx = n2.x - n1.x;
+        const dy = n2.y - n1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const cls = b.order === 2 ? `bond-double` : (b.order === 3 ? `bond-triple` : `bond-single`);
+
+        if (b.order === 1) {
+          svgParts.push(`<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" class="${cls}" />`);
+        } else if (b.order === 2) {
+          svgParts.push(`<line x1="${n1.x + nx * 3.5}" y1="${n1.y + ny * 3.5}" x2="${n2.x + nx * 3.5}" y2="${n2.y + ny * 3.5}" class="${cls}" />`);
+          svgParts.push(`<line x1="${n1.x - nx * 3.5}" y1="${n1.y - ny * 3.5}" x2="${n2.x - nx * 3.5}" y2="${n2.y - ny * 3.5}" class="${cls}" />`);
+        } else {
+          svgParts.push(`<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" class="${cls}" />`);
+          svgParts.push(`<line x1="${n1.x + nx * 5.5}" y1="${n1.y + ny * 5.5}" x2="${n2.x + nx * 5.5}" y2="${n2.y + ny * 5.5}" class="${cls}" />`);
+          svgParts.push(`<line x1="${n1.x - nx * 5.5}" y1="${n1.y - ny * 5.5}" x2="${n2.x - nx * 5.5}" y2="${n2.y - ny * 5.5}" class="${cls}" />`);
+        }
+      });
+
+      // Draw carbon nodes
+      mol.nodes.forEach(function (n) {
+        const posInChain = simTraced.indexOf(n.id);
+        const inChain = posInChain !== -1;
+        const isLast = posInChain === simTraced.length - 1 && simTraced.length > 0;
+        const isBranch = !inChain && simTraced.length > 1;
+        const nodeClass = `atom-node` + (inChain ? ` is-in-chain` : ``) + (isLast ? ` is-last-chain` : ``) + (isBranch ? ` is-branch` : ``);
+
+        svgParts.push(`<g class="${nodeClass}" role="button" tabindex="0" aria-label="Carbono ${n.label}${inChain ? `, posición C` + (posInChain + 1) : ``}" onclick="simClickCarbon(${n.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();simClickCarbon(${n.id});}">`);
+        svgParts.push(`<circle cx="${n.x}" cy="${n.y}" r="26" class="atom-hit" />`);
+        svgParts.push(`<circle cx="${n.x}" cy="${n.y}" r="20" class="atom-circle" />`);
+        svgParts.push(`<text x="${n.x}" y="${n.y}" class="atom-label">${n.label}</text>`);
+        if (inChain) {
+          svgParts.push(`<circle cx="${n.x}" cy="${n.y - 26}" r="11" class="locant-badge-bg" />`);
+          svgParts.push(`<text x="${n.x}" y="${n.y - 26}" class="locant-badge-text">${posInChain + 1}</text>`);
+        }
+        svgParts.push(`</g>`);
+      });
+
+      svgParts.push(`</svg>`);
+      stage.innerHTML = svgParts.join(``);
+
+      // Update diagnostics
+      const evalRes = evaluateTracedChain(mol, simTraced);
+      if (userNameEl) userNameEl.textContent = evalRes.name;
+      if (userDetailEl) userDetailEl.textContent = evalRes.detail;
+      if (canonNameEl) canonNameEl.textContent = mol.canonicalName;
+      if (canonNoteEl) canonNoteEl.textContent = mol.canonicalNote;
+
+      if (rulesGrid) {
+        rulesGrid.innerHTML = evalRes.rules.map(function (r) {
+          return `
+            <div class="rule-item ${r.pass ? `pass` : `fail`}">
+              <strong>${r.label}:</strong> ${r.text}
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    /* =========================================================================
+       SHARED SKELETAL GEOMETRY ENGINE (with 120° zig-zag & 180° triple bonds)
+       ========================================================================= */
+    function computeSkeletalCoords(chainLen, bonds, subs) {
+      // Returns vertices [{x, y, angleDeg, isLinear}] and branch segments
+      const step = 62;
+      const pts = [];
+      let x = 0;
+      let y = 0;
+      pts.push({ x: x, y: y, angleDeg: 0 });
+
+      // Track current backbone angle
+      let dirSign = -1; // -1 goes up-right (-30deg), +1 goes down-right (+30deg)
+      let curAngle = dirSign * (Math.PI / 6); // +/- 30 deg
+
+      for (let i = 0; i < chainLen - 1; i++) {
+        const order = bonds[i];
+        const prevOrder = i > 0 ? bonds[i - 1] : 0;
+
+        if (i === 0) {
+          // If starts with triple bond, keep horizontal or -30 deg straight so C1≡C2-C3 is collinear
+          curAngle = (order === 3) ? 0 : (dirSign * Math.PI / 6);
+        } else if (prevOrder === 3 || order === 3) {
+          // sp carbon! Must continue collinearly (180 degrees)
+          // Keep curAngle identical!
+        } else {
+          // sp3 or sp2 carbon: alternate zig-zag (+30 / -30 deg)
+          if (curAngle === 0) {
+            curAngle = dirSign * (Math.PI / 6);
+          } else {
+            dirSign = curAngle < 0 ? 1 : -1;
+            curAngle = dirSign * (Math.PI / 6);
+          }
+        }
+
+        x += step * Math.cos(curAngle);
+        y += step * Math.sin(curAngle);
+        pts.push({ x: x, y: y, angleDeg: Math.round((curAngle * 180) / Math.PI) });
+      }
+
+      // Compute outward normal vector at each vertex for substituents
+      const branches = [];
+      for (let i = 0; i < chainLen; i++) {
+        const list = subs[i] || [];
+        if (list.length === 0) continue;
+
+        let outAngle = -Math.PI / 2;
+        if (i === 0 && chainLen > 1) {
+          const dx = pts[1].x - pts[0].x;
+          const dy = pts[1].y - pts[0].y;
+          outAngle = Math.atan2(dy, dx) - (2 * Math.PI / 3);
+        } else if (i === chainLen - 1 && chainLen > 1) {
+          const dx = pts[i - 1].x - pts[i].x;
+          const dy = pts[i - 1].y - pts[i].y;
+          outAngle = Math.atan2(dy, dx) + (2 * Math.PI / 3);
+        } else if (chainLen > 2) {
+          const v1x = pts[i - 1].x - pts[i].x;
+          const v1y = pts[i - 1].y - pts[i].y;
+          const v2x = pts[i + 1].x - pts[i].x;
+          const v2y = pts[i + 1].y - pts[i].y;
+          const l1 = Math.hypot(v1x, v1y) || 1;
+          const l2 = Math.hypot(v2x, v2y) || 1;
+          const bisX = v1x / l1 + v2x / l2;
+          const bisY = v1y / l1 + v2y / l2;
+          if (Math.hypot(bisX, bisY) < 0.05) {
+            outAngle = -Math.PI / 2;
+          } else {
+            // Point opposite to the interior bisector
+            outAngle = Math.atan2(-bisY, -bisX);
+          }
+        }
+
+        list.forEach(function (subKey, sIdx) {
+          const spread = list.length > 1 ? (sIdx === 0 ? -0.42 : 0.42) : 0;
+          const ang = outAngle + spread;
+          const bLen = 44;
+          const bx = pts[i].x + bLen * Math.cos(ang);
+          const by = pts[i].y + bLen * Math.sin(ang);
+          const item = {
+            parentIdx: i,
+            subKey: subKey,
+            x1: pts[i].x,
+            y1: pts[i].y,
+            x2: bx,
+            y2: by,
+            extraPts: []
+          };
+          if (subKey === `etil`) {
+            const ang2 = ang + (Math.cos(ang) >= 0 ? 0.55 : -0.55);
+            item.extraPts.push({ x: bx + 36 * Math.cos(ang2), y: by + 36 * Math.sin(ang2) });
+          } else if (subKey === `propil` || subKey === `butil` || subKey === `pentil`) {
+            const count = subKey === `propil` ? 2 : (subKey === `butil` ? 3 : 4);
+            let curX = bx, curY = by;
+            for (let k = 0; k < count; k++) {
+              const segAng = ang + (k % 2 === 0 ? 0.55 : 0);
+              curX += 32 * Math.cos(segAng);
+              curY += 32 * Math.sin(segAng);
+              item.extraPts.push({ x: curX, y: curY });
+            }
+          }
+          branches.push(item);
+        });
+      }
+
+      // Normalize bounding box to fit nicely inside viewBox 540 x 240
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      pts.forEach(function (p) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      });
+      branches.forEach(function (br) {
+        [br.x2].forEach(function (v, idx) {
+          if (br.x2 < minX) minX = br.x2;
+          if (br.x2 > maxX) maxX = br.x2;
+          if (br.y2 < minY) minY = br.y2;
+          if (br.y2 > maxY) maxY = br.y2;
+        });
+        br.extraPts.forEach(function (ep) {
+          if (ep.x < minX) minX = ep.x;
+          if (ep.x > maxX) maxX = ep.x;
+          if (ep.y < minY) minY = ep.y;
+          if (ep.y > maxY) maxY = ep.y;
+        });
+      });
+
+      const pad = 54;
+      const rawW = Math.max(maxX - minX, 80);
+      const rawH = Math.max(maxY - minY, 60);
+      const vw = Math.max(520, rawW + pad * 2);
+      const vh = Math.max(230, rawH + pad * 2);
+      const offsetX = (vw - rawW) / 2 - minX;
+      const offsetY = (vh - rawH) / 2 - minY;
+
+      pts.forEach(function (p) { p.x += offsetX; p.y += offsetY; });
+      branches.forEach(function (br) {
+        br.x1 += offsetX; br.y1 += offsetY;
+        br.x2 += offsetX; br.y2 += offsetY;
+        br.extraPts.forEach(function (ep) { ep.x += offsetX; ep.y += offsetY; });
+      });
+
+      return { pts: pts, branches: branches, vw: vw, vh: vh };
+    }
+
+    function renderSkeletalSVG(chainLen, bonds, subs, opts) {
+      const layout = computeSkeletalCoords(chainLen, bonds, subs);
+      const pts = layout.pts;
+      const branches = layout.branches;
+      const showImplicit = opts && opts.showImplicit;
+      const showBonds = opts && opts.showBonds;
+      const showAngles = opts && opts.showAngles;
+      const selectedIdx = opts && typeof opts.selectedIdx === `number` ? opts.selectedIdx : -1;
+      const interactive = opts && opts.interactive;
+
+      const svg = [];
+      svg.push(`<svg viewBox="0 0 ${layout.vw} ${layout.vh}" width="${layout.vw}" height="${layout.vh}" role="img" aria-label="Fórmula de esqueleto línea-vértice">`);
+
+      // Draw substituent branches
+      branches.forEach(function (br) {
+        svg.push(`<line x1="${br.x1}" y1="${br.y1}" x2="${br.x2}" y2="${br.y2}" class="bond-branch" />`);
+        let prevX = br.x2, prevY = br.y2;
+        br.extraPts.forEach(function (ep) {
+          svg.push(`<line x1="${prevX}" y1="${prevY}" x2="${ep.x}" y2="${ep.y}" class="bond-branch" />`);
+          prevX = ep.x; prevY = ep.y;
+        });
+        const labelTxt = SUB_GROUPS[br.subKey] ? SUB_GROUPS[br.subKey].label : br.subKey;
+        const isHalogen = [`F`, `Cl`, `Br`, `I`].indexOf(labelTxt) !== -1;
+        const lblX = prevX + (prevX >= br.x1 ? 14 : -14);
+        const lblY = prevY + (prevY >= br.y1 ? 14 : -14);
+        if (isHalogen) {
+          svg.push(`<circle cx="${prevX}" cy="${prevY}" r="12" fill="var(--pastel-peach)" stroke="var(--data-3)" stroke-width="1.5" />`);
+          svg.push(`<text x="${prevX}" y="${prevY}" class="atom-label" style="font-size:12px;">${labelTxt}</text>`);
+        } else if (showImplicit) {
+          svg.push(`<text x="${lblX}" y="${lblY}" class="skel-vertex-text" style="fill:var(--data-3);">${labelTxt}</text>`);
+        }
+      });
+
+      // Draw backbone bonds
+      for (let i = 0; i < chainLen - 1; i++) {
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const order = bonds[i];
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const cls = !showBonds ? `bond-single` : (order === 2 ? `bond-double` : (order === 3 ? `bond-triple` : `bond-single`));
+
+        if (showBonds && order > 1) {
+          svg.push(`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" class="bond-highlight" style="stroke:${order === 2 ? `var(--data-1)` : `var(--data-2)`};" />`);
+        }
+
+        if (order === 1) {
+          svg.push(`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" class="${cls}" />`);
+        } else if (order === 2) {
+          svg.push(`<line x1="${p1.x + nx * 3.5}" y1="${p1.y + ny * 3.5}" x2="${p2.x + nx * 3.5}" y2="${p2.y + ny * 3.5}" class="${cls}" />`);
+          svg.push(`<line x1="${p1.x - nx * 3.5}" y1="${p1.y - ny * 3.5}" x2="${p2.x - nx * 3.5}" y2="${p2.y - ny * 3.5}" class="${cls}" />`);
+        } else {
+          svg.push(`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" class="${cls}" />`);
+          svg.push(`<line x1="${p1.x + nx * 5.2}" y1="${p1.y + ny * 5.2}" x2="${p2.x + nx * 5.2}" y2="${p2.y + ny * 5.2}" class="${cls}" />`);
+          svg.push(`<line x1="${p1.x - nx * 5.2}" y1="${p1.y - ny * 5.2}" x2="${p2.x - nx * 5.2}" y2="${p2.y - ny * 5.2}" class="${cls}" />`);
+        }
+
+        // Clickable bond hitbox in interactive converter mode
+        if (interactive) {
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+          svg.push(`<g role="button" tabindex="0" style="cursor:pointer;" aria-label="Cambiar orden de enlace C${i + 1}-C${i + 2}" onclick="convCycleBond(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();convCycleBond(${i});}">`);
+          svg.push(`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="transparent" stroke-width="20" />`);
+          svg.push(`<circle cx="${mx}" cy="${my}" r="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1" opacity="0.85" />`);
+          svg.push(`<text x="${mx}" y="${my}" class="skel-vertex-text" style="font-size:10px; dominant-baseline:central;">${order === 1 ? `—` : (order === 2 ? `=` : `≡`)}</text>`);
+          svg.push(`</g>`);
+        }
+      }
+
+      // Draw angle annotations if requested
+      if (showAngles) {
+        for (let i = 0; i < chainLen; i++) {
+          const leftO = i > 0 ? bonds[i - 1] : 0;
+          const rightO = i < chainLen - 1 ? bonds[i] : 0;
+          if (leftO === 3 || rightO === 3) {
+            if (i > 0 && i < chainLen - 1) {
+              svg.push(`<text x="${pts[i].x}" y="${pts[i].y - 26}" class="skel-angle-label" style="fill:var(--data-2);">180° (sp)</text>`);
+            }
+          } else if ((leftO === 2 || rightO === 2) && i > 0 && i < chainLen - 1) {
+            svg.push(`<text x="${pts[i].x}" y="${pts[i].y + (pts[i].y < layout.vh / 2 ? -24 : 28)}" class="skel-angle-label" style="fill:var(--data-1);">120° (sp²)</text>`);
+          }
+        }
+      }
+
+      // Draw implicit carbon vertices
+      for (let i = 0; i < chainLen; i++) {
+        const p = pts[i];
+        const h = computeHydrogensForCarbon(chainLen, bonds, i, subs[i]);
+        const chTxt = formatCH(h);
+        const isSel = i === selectedIdx;
+
+        if (showImplicit || isSel) {
+          svg.push(`<circle cx="${p.x}" cy="${p.y}" r="${isSel ? 17 : 13}" class="skel-vertex-halo" style="${isSel ? `fill:var(--pastel-sky);stroke:var(--primary);stroke-width:2.5;` : ``}" />`);
+          svg.push(`<text x="${p.x}" y="${p.y + (p.y < layout.vh / 2 ? -18 : 22)}" class="skel-vertex-text">${chTxt}</text>`);
+        }
+        if (interactive) {
+          svg.push(`<g role="button" tabindex="0" style="cursor:pointer;" aria-label="Inspeccionar carbono ${i + 1}" onclick="convSelectCarbon(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();convSelectCarbon(${i});}">`);
+          svg.push(`<circle cx="${p.x}" cy="${p.y}" r="18" fill="transparent" />`);
+          svg.push(`<circle cx="${p.x}" cy="${p.y}" r="${isSel ? 6 : 4.5}" class="skel-vertex-dot" style="${isSel ? `fill:var(--primary);` : ``}" />`);
+          svg.push(`</g>`);
+        } else {
+          svg.push(`<circle cx="${p.x}" cy="${p.y}" r="4" class="skel-vertex-dot" />`);
+        }
+      }
+
+      svg.push(`</svg>`);
+      return svg.join(``);
+    }
+
+    /* =========================================================================
+       MODULE 4: CONVERTIDOR DE FÓRMULAS (SEMIDESARROLLADA <-> ESQUELETO)
+       ========================================================================= */
+    const CONV_PRESETS = [
+      { label: `But-1-eno`, formula: `CH2=CH-CH2-CH3` },
+      { label: `Pent-2-ino`, formula: `CH3-C≡C-CH2-CH3` },
+      { label: `4-Metilpent-1-eno`, formula: `CH2=CH-CH2-CH(CH3)-CH3` },
+      { label: `2,4-Dimetilhexa-1,5-dieno`, formula: `CH2=C(CH3)-CH2-CH(CH3)-CH=CH2` },
+      { label: `3-Etil-4-metilhex-1-ino`, formula: `HC≡C-CH(CH2CH3)-CH(CH3)-CH2-CH3` },
+      { label: `Pent-1-en-4-ino`, formula: `CH2=CH-CH2-C≡CH` },
+      { label: `Oct-3-en-1,7-diino`, formula: `HC≡C-CH2-CH2-CH=CH-C≡CH` },
+      { label: `2-Bromopenta-1,4-dieno`, formula: `CH2=C(Br)-CH2-CH=CH2` }
+    ];
+
+    let convState = {
+      chainLen: 6,
+      bonds: [3, 1, 1, 1, 1],
+      subs: { 2: [`etil`], 3: [`metil`] },
+      selectedIdx: 0
+    };
+
+    function parseCondensedFormula(raw) {
+      let s = (raw || ``).trim();
+      if (!s) return { error: `Escribe una fórmula semidesarrollada.` };
+      s = s.replace(/\s+/g, ``).replace(/≡|#/g, `≡`).replace(/==/g, `=`);
+
+      // Tokenize by bond symbols (=, ≡, -) outside parentheses
+      const carbonTokens = [];
+      const bondOrders = [];
+      let cur = ``;
+      let depth = 0;
+
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === `(`) { depth++; cur += ch; }
+        else if (ch === `)`) { depth = Math.max(0, depth - 1); cur += ch; }
+        else if (depth === 0 && (ch === `-` || ch === `=` || ch === `≡` || ch === `—`)) {
+          if (!cur) return { error: `Enlace inesperado al inicio o doble operador cerca de "${s.slice(0, i + 1)}".` };
+          carbonTokens.push(cur);
+          bondOrders.push(ch === `=` ? 2 : (ch === `≡` ? 3 : 1));
+          cur = ``;
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) carbonTokens.push(cur);
+
+      if (carbonTokens.length < 2) {
+        return { error: `Incluye al menos 2 carbonos unidos por enlaces (-, =, ≡), por ejemplo: CH2=CH-CH3.` };
+      }
+      if (carbonTokens.length > 12) {
+        return { error: `El convertidor admite hasta 12 carbonos en la cadena principal.` };
+      }
+
+      const subs = {};
+      for (let i = 0; i < carbonTokens.length; i++) {
+        let tok = carbonTokens[i];
+        // Normalize subscript digits
+        tok = tok.replace(/₀/g,`0`).replace(/₁/g,`1`).replace(/₂/g,`2`).replace(/₃/g,`3`).replace(/₄/g,`4`);
+        // Extract parenthetical substituents
+        const foundSubs = [];
+        const parenMatches = tok.match(/\(([^)]+)\)/g);
+        if (parenMatches) {
+          parenMatches.forEach(function (pm) {
+            const inner = pm.slice(1, -1).toUpperCase();
+            if (inner === `CH3`) foundSubs.push(`metil`);
+            else if (inner === `CH2CH3` || inner === `C2H5`) foundSubs.push(`etil`);
+            else if (inner === `CH2CH2CH3`) foundSubs.push(`propil`);
+            else if (inner === `BR`) foundSubs.push(`bromo`);
+            else if (inner === `CL`) foundSubs.push(`cloro`);
+            else if (inner === `F`) foundSubs.push(`fluoro`);
+            else if (inner === `I`) foundSubs.push(`yodo`);
+          });
+        }
+        const stripped = tok.replace(/\([^)]+\)/g, ``).toUpperCase();
+        // Check if valid C atom token (CH3, CH2, CH, HC, C, CLCH2, etc.)
+        if (!/^(H?\d*C\d*H?\d*|C|CH\d*|HC|CH)$/.test(stripped) && !/C/.test(stripped)) {
+          return { error: `Grupo no reconocido en el carbono ${i + 1}: "${tok}". Usa notación como CH3, CH2, CH, C o HC.` };
+        }
+        if (foundSubs.length > 0) subs[i] = foundSubs;
+        // Check valence
+        const leftO = i > 0 ? bondOrders[i - 1] : 0;
+        const rightO = i < carbonTokens.length - 1 ? bondOrders[i] : 0;
+        if (leftO + rightO + foundSubs.length > 4) {
+          return { error: `El carbono ${i + 1} excede la tetravalencia (más de 4 enlaces).` };
+        }
+      }
+
+      return {
+        chainLen: carbonTokens.length,
+        bonds: bondOrders,
+        subs: subs
+      };
+    }
+
+    function buildCondensedString(chainLen, bonds, subs) {
+      let out = ``;
+      for (let i = 0; i < chainLen; i++) {
+        const h = computeHydrogensForCarbon(chainLen, bonds, i, subs[i]);
+        let txt = h <= 0 ? `C` : (h === 1 ? (i === 0 && bonds[0] === 3 ? `HC` : `CH`) : `CH` + h);
+        if (subs[i] && subs[i].length > 0) {
+          txt += subs[i].map(function (s) {
+            if (s === `metil`) return `(CH3)`;
+            if (s === `etil`) return `(CH2CH3)`;
+            if (s === `propil`) return `(CH2CH2CH3)`;
+            if (s === `bromo`) return `(Br)`;
+            if (s === `cloro`) return `(Cl)`;
+            if (s === `fluoro`) return `(F)`;
+            if (s === `yodo`) return `(I)`;
+            return `(` + s + `)`;
+          }).join(``);
+        }
+        out += txt;
+        if (i < chainLen - 1) {
+          out += bonds[i] === 2 ? `=` : (bonds[i] === 3 ? `≡` : `-`);
+        }
+      }
+      return out;
+    }
+
+    function initConverter() {
+      const row = document.getElementById(`conv-preset-row`);
+      if (!row) return;
+      row.innerHTML = CONV_PRESETS.map(function (p, idx) {
+        return `<button type="button" class="chip-btn" onclick="convLoadPreset(${idx})">${p.label}</button>`;
+      }).join(``);
+      convFromTextInput();
+    }
+
+    function convLoadPreset(idx) {
+      const p = CONV_PRESETS[idx];
+      const inp = document.getElementById(`conv-condensed-input`);
+      if (inp && p) {
+        inp.value = p.formula;
+        convFromTextInput();
+      }
+    }
+
+    function convInsertToken(tok) {
+      const inp = document.getElementById(`conv-condensed-input`);
+      if (!inp) return;
+      inp.value = inp.value + tok;
+      convFromTextInput();
+    }
+
+    function convFromTextInput() {
+      const inp = document.getElementById(`conv-condensed-input`);
+      const errBox = document.getElementById(`conv-error-box`);
+      if (!inp) return;
+      const res = parseCondensedFormula(inp.value);
+      if (res.error) {
+        if (errBox) {
+          errBox.style.display = `block`;
+          errBox.textContent = res.error;
+        }
+        return;
+      }
+      if (errBox) errBox.style.display = `none`;
+      convState.chainLen = res.chainLen;
+      convState.bonds = res.bonds;
+      convState.subs = res.subs;
+      if (convState.selectedIdx >= convState.chainLen) convState.selectedIdx = 0;
+      renderConverter();
+    }
+
+    function convAdjustLength(delta) {
+      const newLen = Math.max(2, Math.min(9, convState.chainLen + delta));
+      if (newLen === convState.chainLen) return;
+      if (newLen > convState.chainLen) {
+        convState.bonds.push(1);
+      } else {
+        convState.bonds.pop();
+        delete convState.subs[newLen];
+      }
+      convState.chainLen = newLen;
+      if (convState.selectedIdx >= newLen) convState.selectedIdx = newLen - 1;
+      const inp = document.getElementById(`conv-condensed-input`);
+      if (inp) inp.value = buildCondensedString(convState.chainLen, convState.bonds, convState.subs);
+      renderConverter();
+    }
+
+    function convCycleBond(bondIdx) {
+      const oldOrder = convState.bonds[bondIdx];
+      let nextOrder = (oldOrder % 3) + 1;
+      // Check valence on left and right carbons
+      const checkValence = function (orderToTest) {
+        const testBonds = convState.bonds.slice();
+        testBonds[bondIdx] = orderToTest;
+        const hL = computeHydrogensForCarbon(convState.chainLen, testBonds, bondIdx, convState.subs[bondIdx]);
+        const hR = computeHydrogensForCarbon(convState.chainLen, testBonds, bondIdx + 1, convState.subs[bondIdx + 1]);
+        return hL >= 0 && hR >= 0;
+      };
+      if (!checkValence(nextOrder)) {
+        nextOrder = 1;
+      }
+      convState.bonds[bondIdx] = nextOrder;
+      const inp = document.getElementById(`conv-condensed-input`);
+      if (inp) inp.value = buildCondensedString(convState.chainLen, convState.bonds, convState.subs);
+      renderConverter();
+    }
+
+    function convSelectCarbon(idx) {
+      convState.selectedIdx = idx;
+      renderConverter();
+    }
+
+    function convSetSubstituent(subKey) {
+      const idx = convState.selectedIdx;
+      if (subKey === `none`) {
+        delete convState.subs[idx];
+      } else {
+        const testSubs = Object.assign({}, convState.subs);
+        testSubs[idx] = [subKey];
+        const h = computeHydrogensForCarbon(convState.chainLen, convState.bonds, idx, testSubs[idx]);
+        if (h < 0) {
+          const errBox = document.getElementById(`conv-error-box`);
+          if (errBox) {
+            errBox.style.display = `block`;
+            errBox.textContent = `No se puede añadir ese sustituyente en C${idx + 1} porque superaría los 4 enlaces del carbono.`;
+          }
+          return;
+        }
+        convState.subs[idx] = [subKey];
+      }
+      const errBox = document.getElementById(`conv-error-box`);
+      if (errBox) errBox.style.display = `none`;
+      const inp = document.getElementById(`conv-condensed-input`);
+      if (inp) inp.value = buildCondensedString(convState.chainLen, convState.bonds, convState.subs);
+      renderConverter();
+    }
+
+    function renderConverter() {
+      const infoEl = document.getElementById(`conv-chain-info`);
+      if (infoEl) infoEl.textContent = `${convState.chainLen} carbonos`;
+
+      const condDisp = document.getElementById(`conv-condensed-display`);
+      if (condDisp) {
+        const tokens = [];
+        for (let i = 0; i < convState.chainLen; i++) {
+          const lbl = formatCondensedCarbon(i, convState.chainLen, convState.bonds, convState.subs[i]);
+          const selCls = i === convState.selectedIdx ? ` is-selected` : ``;
+          tokens.push(`<button type="button" class="cond-token${selCls}" style="min-height:44px;" onclick="convSelectCarbon(${i})"><span class="cond-num">C${i + 1}</span><span>${lbl}</span></button>`);
+          if (i < convState.chainLen - 1) {
+            const ord = convState.bonds[i];
+            const bCls = ord === 2 ? ` is-double` : (ord === 3 ? ` is-triple` : ``);
+            const sym = ord === 2 ? `=` : (ord === 3 ? `≡` : `—`);
+            tokens.push(`<span class="cond-bond${bCls}">${sym}</span>`);
+          }
+        }
+        condDisp.innerHTML = tokens.join(``);
+      }
+
+      // Inspect selected carbon
+      const inspectBox = document.getElementById(`conv-inspect-box`);
+      if (inspectBox) {
+        const idx = convState.selectedIdx;
+        const leftO = idx > 0 ? convState.bonds[idx - 1] : 0;
+        const rightO = idx < convState.chainLen - 1 ? convState.bonds[idx] : 0;
+        const maxO = Math.max(leftO, rightO);
+        const h = computeHydrogensForCarbon(convState.chainLen, convState.bonds, idx, convState.subs[idx]);
+        const hyb = maxO === 3 ? `sp (lineal, 180°)` : (maxO === 2 ? `sp² (trigonal plana, 120°)` : `sp³ (tetraédrica, 109.5°)`);
+        const curSub = (convState.subs[idx] && convState.subs[idx][0]) ? convState.subs[idx][0] : `ninguno`;
+        inspectBox.innerHTML = `<strong>Vértice C${idx + 1} seleccionado:</strong> ${formatCH(h)} · Hibridación <span class="mono">${hyb}</span> · <strong>${h}</strong> hidrógeno(s) implícito(s) en el esqueleto · sustituyente: <span class="mono">${curSub}</span>.`;
+      }
+
+      // Vertex substituent buttons
+      const vCtrl = document.getElementById(`conv-vertex-controls`);
+      if (vCtrl) {
+        const curSub = (convState.subs[convState.selectedIdx] && convState.subs[convState.selectedIdx][0]) || `none`;
+        const optsList = [
+          { k: `none`, t: `Sin rama` },
+          { k: `metil`, t: `+ CH₃` },
+          { k: `etil`, t: `+ CH₂CH₃` },
+          { k: `bromo`, t: `+ Br` },
+          { k: `cloro`, t: `+ Cl` }
+        ];
+        vCtrl.innerHTML = `<span class="label">Sustituyente en C${convState.selectedIdx + 1}:</span>` + optsList.map(function (o) {
+          return `<button type="button" class="chip-btn ${curSub === o.k ? `is-active` : ``}" onclick="convSetSubstituent('${o.k}')">${o.t}</button>`;
+        }).join(``);
+      }
+
+      // Skeletal SVG
+      const skelStage = document.getElementById(`conv-skeletal-stage`);
+      if (skelStage) {
+        const showImp = document.getElementById(`conv-opt-implicit`) ? document.getElementById(`conv-opt-implicit`).checked : true;
+        const showBnd = document.getElementById(`conv-opt-bonds`) ? document.getElementById(`conv-opt-bonds`).checked : true;
+        const showAng = document.getElementById(`conv-opt-angles`) ? document.getElementById(`conv-opt-angles`).checked : true;
+        skelStage.innerHTML = renderSkeletalSVG(convState.chainLen, convState.bonds, convState.subs, {
+          showImplicit: showImp,
+          showBonds: showBnd,
+          showAngles: showAng,
+          selectedIdx: convState.selectedIdx,
+          interactive: true
+        });
+      }
+    }
+
+    /* =========================================================================
+       MODULE 5: GENERADOR ESTRUCTURAL (NOMBRE IUPAC -> FÓRMULA)
+       ========================================================================= */
+    function normalizeSpanishIupac(str) {
+      return (str || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/\s+/g, ``);
+    }
+
+    function parseIupacLocs(str) {
+      if (!str) return [];
+      return str.split(`,`).map(function (n) { return parseInt(n, 10); }).filter(function (n) { return !isNaN(n); });
+    }
+
+    function parseIupacName(rawInput) {
+      const cleaned = normalizeSpanishIupac(rawInput);
+      if (!cleaned) return { error: `Ingresa un nombre IUPAC de alqueno, alquino o enino.` };
+
+      if (cleaned.indexOf(`acido`) === 0 || cleaned.indexOf(`ol`) === cleaned.length - 2 || cleaned.indexOf(`al`) === cleaned.length - 2 || cleaned.indexOf(`ona`) === cleaned.length - 3) {
+        return { error: `Este generador está diseñado exclusivamente para hidrocarburos insaturados (alquenos, alquinos y eninos) y sus derivados halogenados.` };
+      }
+      if (cleaned.indexOf(`ciclo`) !== -1) {
+        return { error: `Ingresa un alqueno, alquino o enino de cadena abierta (acíclico), por ejemplo: "2,4-dimetilhexa-1,5-dieno".` };
+      }
+
+      const stemPattern = `(undec|dodec|prop|but|pent|hex|hept|oct|non|dec|met|et)`;
+      let prefix = ``;
+      let stemName = ``;
+      let eneLocs = [];
+      let yneLocs = [];
+      let styleDetected = `IUPAC 1993`;
+
+      // Try 1993 enyne: ...<stem>a?-<eneLocs>-(di|tri|tetra)?en-<yneLocs>-(di|tri|tetra)?ino
+      const re93Enyne = new RegExp(`^(.*?)-?` + stemPattern + `a?-(\\d+(?:,\\d+)*)-?(di|tri|tetra)?en-(\\d+(?:,\\d+)*)-?(di|tri|tetra)?ino$`);
+      // Try 1993 single type: ...<stem>a?-<locs>-(di|tri|tetra)?(eno|ino)
+      const re93Single = new RegExp(`^(.*?)-?` + stemPattern + `a?-(\\d+(?:,\\d+)*)-?(di|tri|tetra)?(eno|ino)$`);
+      // Try 1979 enyne: ...<eneLocs>-<stem>a?(di|tri|tetra)?en-<yneLocs>-(di|tri|tetra)?ino
+      const re79Enyne = new RegExp(`^(.*?)-?(\\d+(?:,\\d+)*)-` + stemPattern + `a?(di|tri|tetra)?en-(\\d+(?:,\\d+)*)-?(di|tri|tetra)?ino$`);
+      // Try 1979 single type: ...<locs>-<stem>a?(di|tri|tetra)?(eno|ino)
+      const re79Single = new RegExp(`^(.*?)-?(\\d+(?:,\\d+)*)-` + stemPattern + `a?(di|tri|tetra)?(eno|ino)$`);
+      // Try no-locant simple: ...<stem>(eno|ino)
+      const reSimple = new RegExp(`^(.*?)-?` + stemPattern + `(eno|ino)$`);
+
+      let m;
+      if ((m = cleaned.match(re93Enyne))) {
+        prefix = m[1]; stemName = m[2];
+        eneLocs = parseIupacLocs(m[3]);
+        yneLocs = parseIupacLocs(m[5]);
+      } else if ((m = cleaned.match(re79Enyne))) {
+        prefix = m[1]; eneLocs = parseIupacLocs(m[2]); stemName = m[3];
+        yneLocs = parseIupacLocs(m[5]);
+        styleDetected = `IUPAC 1979 (convertido a 1993)`;
+      } else if ((m = cleaned.match(re93Single))) {
+        prefix = m[1]; stemName = m[2];
+        const locs = parseIupacLocs(m[3]);
+        if (m[5] === `eno`) eneLocs = locs; else yneLocs = locs;
+      } else if ((m = cleaned.match(re79Single))) {
+        prefix = m[1];
+        const locs = parseIupacLocs(m[2]);
+        stemName = m[3];
+        if (m[5] === `eno`) eneLocs = locs; else yneLocs = locs;
+        styleDetected = `IUPAC 1979 (convertido a 1993)`;
+      } else if ((m = cleaned.match(reSimple))) {
+        prefix = m[1]; stemName = m[2];
+        if (m[3] === `eno`) eneLocs = [1]; else yneLocs = [1];
+      } else {
+        return { error: `No se pudo interpretar el nombre "${rawInput}". Verifica que termine en -eno, -dieno, -ino, -diino o -en-ino (ej. "3-etil-4-metilhex-1-ino").` };
+      }
+
+      const chainLen = STEMS.indexOf(stemName);
+      if (chainLen < 2) {
+        return { error: `No existen alquenos ni alquinos con 1 solo carbono ("met-"). Se requieren al menos 2 carbonos.` };
+      }
+
+      // Build bond array
+      const bonds = new Array(chainLen - 1).fill(1);
+      for (let i = 0; i < eneLocs.length; i++) {
+        const p = eneLocs[i];
+        if (p < 1 || p >= chainLen) return { error: `El localizador del doble enlace (${p}) está fuera del rango válido (1–${chainLen - 1}) para una cadena de ${chainLen}C.` };
+        if (bonds[p - 1] !== 1) return { error: `Dos enlaces múltiples coinciden en la misma posición (${p}).` };
+        bonds[p - 1] = 2;
+      }
+      for (let i = 0; i < yneLocs.length; i++) {
+        const p = yneLocs[i];
+        if (p < 1 || p >= chainLen) return { error: `El localizador del triple enlace (${p}) está fuera del rango válido (1–${chainLen - 1}) para una cadena de ${chainLen}C.` };
+        if (bonds[p - 1] !== 1) return { error: `Dos enlaces múltiples coinciden en la misma posición (${p}).` };
+        bonds[p - 1] = 3;
+      }
+
+      // Parse substituent prefix
+      const subs = {};
+      const parsedSubsList = [];
+      if (prefix) {
+        const cleanPref = prefix.replace(/^-+|-+$/g, ``);
+        if (cleanPref === `metil` && chainLen === 3 && eneLocs.length === 1 && eneLocs[0] === 1) {
+          subs[1] = [`metil`];
+          parsedSubsList.push(`2-metil`);
+        } else if (cleanPref.length > 0) {
+          const subRegex = /(\d+(?:,\d+)*)-?(di|tri|tetra)?(isopropil|metil|etil|propil|butil|pentil|fluoro|cloro|bromo|yodo)(?:-|$)/g;
+          let match;
+          let covered = 0;
+          while ((match = subRegex.exec(cleanPref)) !== null) {
+            covered += match[0].length;
+            const locs = parseIupacLocs(match[1]);
+            const multStr = match[2] || ``;
+            const grp = match[3];
+            const expectedCount = multStr === `di` ? 2 : (multStr === `tri` ? 3 : (multStr === `tetra` ? 4 : 1));
+            if (locs.length !== expectedCount) {
+              return { error: `En "${match[0]}", la cantidad de localizadores (${locs.length}) no coincide con el prefijo "${multStr || `singular`}".` };
+            }
+            for (let k = 0; k < locs.length; k++) {
+              const pos = locs[k];
+              if (pos < 1 || pos > chainLen) {
+                return { error: `El localizador ${pos} del grupo "${grp}" está fuera de la cadena de ${chainLen} carbonos.` };
+              }
+              if (!subs[pos - 1]) subs[pos - 1] = [];
+              subs[pos - 1].push(grp);
+            }
+            parsedSubsList.push(locs.join(`,`) + `-` + multStr + grp);
+          }
+          if (covered < cleanPref.length) {
+            return { error: `No se reconoció el sustituyente "${cleanPref}". Sustituyentes admitidos: metil, etil, propil, isopropil, butil, pentil, fluoro, cloro, bromo, yodo.` };
+          }
+        }
+      }
+
+      // Validate carbon tetravalence
+      for (let i = 0; i < chainLen; i++) {
+        const h = computeHydrogensForCarbon(chainLen, bonds, i, subs[i]);
+        if (h < 0) {
+          return { error: `Violación de tetravalencia en C${i + 1}: el carbono tendría más de 4 enlaces con esa combinación de insaturaciones y sustituyentes.` };
+        }
+      }
+
+      // Compute molecular formula & canonical 1993 name
+      let totalC = chainLen;
+      let totalH = 0;
+      const halogens = { F: 0, Cl: 0, Br: 0, I: 0 };
+      for (let i = 0; i < chainLen; i++) {
+        totalH += computeHydrogensForCarbon(chainLen, bonds, i, subs[i]);
+        if (subs[i]) {
+          subs[i].forEach(function (g) {
+            const info = SUB_GROUPS[g];
+            if (info) {
+              totalC += info.c;
+              totalH += info.h;
+              Object.keys(info.x).forEach(function (hx) { halogens[hx] += info.x[hx]; });
+            }
+          });
+        }
+      }
+
+      let molFormula = `C` + subDigits(totalC) + `H` + subDigits(totalH);
+      [`Br`, `Cl`, `F`, `I`].forEach(function (hx) {
+        if (halogens[hx] > 0) molFormula += hx + (halogens[hx] > 1 ? subDigits(halogens[hx]) : ``);
+      });
+
+      const needsLinkA = (eneLocs.length + yneLocs.length > 1) || eneLocs.length > 1 || yneLocs.length > 1;
+      let canonTail = ``;
+      if (eneLocs.length > 0 && yneLocs.length === 0) {
+        canonTail = (needsLinkA ? `a` : ``) + `-` + eneLocs.join(`,`) + `-` + (eneLocs.length > 1 ? MULT[eneLocs.length] : ``) + `eno`;
+      } else if (yneLocs.length > 0 && eneLocs.length === 0) {
+        canonTail = (needsLinkA ? `a` : ``) + `-` + yneLocs.join(`,`) + `-` + (yneLocs.length > 1 ? MULT[yneLocs.length] : ``) + `ino`;
+      } else {
+        canonTail = (eneLocs.length > 1 ? `a` : ``) + `-` + eneLocs.join(`,`) + `-` + (eneLocs.length > 1 ? MULT[eneLocs.length] : ``) + `en-` + yneLocs.join(`,`) + `-` + (yneLocs.length > 1 ? MULT[yneLocs.length] : ``) + `ino`;
+      }
+      const canonName = (parsedSubsList.length > 0 ? parsedSubsList.join(`-`) : ``) + stemName + canonTail;
+
+      const family = (eneLocs.length > 0 && yneLocs.length > 0)
+        ? `Enino (${eneLocs.length} doble + ${yneLocs.length} triple)`
+        : (eneLocs.length > 1 ? `Polieno (${eneLocs.length} enlaces dobles)` : (eneLocs.length === 1 ? `Alqueno` : (yneLocs.length > 1 ? `Poliino (${yneLocs.length} triples)` : `Alquino`)));
+
+      return {
+        chainLen: chainLen,
+        bonds: bonds,
+        subs: subs,
+        molFormula: molFormula,
+        canonName: canonName,
+        family: family,
+        styleDetected: styleDetected,
+        stemName: stemName,
+        eneLocs: eneLocs,
+        yneLocs: yneLocs,
+        parsedSubsList: parsedSubsList
+      };
+    }
+
+    function render2DSemidevelopedSVG(chainLen, bonds, subs) {
+      const colStep = Math.max(72, Math.min(98, Math.floor(580 / chainLen)));
+      const vw = Math.max(460, chainLen * colStep + 60);
+      const vh = 230;
+      const startX = (vw - (chainLen - 1) * colStep) / 2;
+      const cy = 96;
+
+      const svg = [];
+      svg.push(`<svg viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}" role="img" aria-label="Fórmula semidesarrollada 2D con ramificaciones">`);
+
+      // Draw bonds
+      for (let i = 0; i < chainLen - 1; i++) {
+        const x1 = startX + i * colStep + 20;
+        const x2 = startX + (i + 1) * colStep - 20;
+        const ord = bonds[i];
+        const cls = ord === 2 ? `bond-double` : (ord === 3 ? `bond-triple` : `bond-single`);
+        if (ord === 1) {
+          svg.push(`<line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" class="${cls}" />`);
+        } else if (ord === 2) {
+          svg.push(`<line x1="${x1}" y1="${cy - 3}" x2="${x2}" y2="${cy - 3}" class="${cls}" />`);
+          svg.push(`<line x1="${x1}" y1="${cy + 3}" x2="${x2}" y2="${cy + 3}" class="${cls}" />`);
+        } else {
+          svg.push(`<line x1="${x1}" y1="${cy - 5}" x2="${x2}" y2="${cy - 5}" class="${cls}" />`);
+          svg.push(`<line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" class="${cls}" />`);
+          svg.push(`<line x1="${x1}" y1="${cy + 5}" x2="${x2}" y2="${cy + 5}" class="${cls}" />`);
+        }
+      }
+
+      // Draw carbon labels & vertical branches
+      for (let i = 0; i < chainLen; i++) {
+        const cx = startX + i * colStep;
+        const h = computeHydrogensForCarbon(chainLen, bonds, i, subs[i]);
+        const ch = (i === 0 && bonds[0] === 3 && h === 1) ? `HC` : formatCH(h);
+
+        svg.push(`<circle cx="${cx}" cy="${cy - 30}" r="10" class="locant-badge-bg" />`);
+        svg.push(`<text x="${cx}" y="${cy - 30}" class="locant-badge-text">${i + 1}</text>`);
+        svg.push(`<text x="${cx}" y="${cy}" class="atom-label" style="font-size:15px;">${ch}</text>`);
+
+        if (subs[i] && subs[i].length > 0) {
+          subs[i].forEach(function (sKey, kIdx) {
+            const up = kIdx === 1;
+            const yStart = up ? cy - 14 : cy + 14;
+            const yEnd = up ? cy - 52 : cy + 56;
+            const lbl = SUB_GROUPS[sKey] ? SUB_GROUPS[sKey].label : sKey;
+            svg.push(`<line x1="${cx}" y1="${yStart}" x2="${cx}" y2="${yEnd}" class="bond-branch" />`);
+            svg.push(`<rect x="${cx - 28}" y="${up ? yEnd - 22 : yEnd + 2}" width="56" height="22" rx="6" fill="var(--pastel-peach)" stroke="var(--data-3)" stroke-width="1.3" />`);
+            svg.push(`<text x="${cx}" y="${up ? yEnd - 11 : yEnd + 13}" class="atom-label" style="font-size:12px;">${lbl}</text>`);
+          });
+        }
+      }
+
+      svg.push(`</svg>`);
+      return svg.join(``);
+    }
+
+    function genLoadPreset(name) {
+      const inp = document.getElementById(`gen-name-input`);
+      if (inp) {
+        inp.value = name;
+        runGenerator();
+      }
+    }
+
+    function runGenerator() {
+      const inp = document.getElementById(`gen-name-input`);
+      const status = document.getElementById(`gen-status-banner`);
+      const outArea = document.getElementById(`gen-output-area`);
+      if (!inp || !status || !outArea) return;
+
+      const res = parseIupacName(inp.value);
+      if (res.error) {
+        status.className = `status-banner is-error`;
+        status.textContent = res.error;
+        outArea.style.display = `none`;
+        return;
+      }
+
+      outArea.style.display = `block`;
+      status.className = `status-banner is-ok`;
+      status.innerHTML = `<strong>Estructura generada correctamente</strong> (${res.styleDetected}): cadena principal de <strong>${res.chainLen} carbonos</strong> (${res.stemName}-) con tetravalencia verificada en cada carbono.`;
+
+      const molEl = document.getElementById(`gen-mol-formula`);
+      const famEl = document.getElementById(`gen-family-badge`);
+      const canEl = document.getElementById(`gen-canonical-name`);
+      const morphEl = document.getElementById(`gen-morph-note`);
+      if (molEl) molEl.textContent = res.molFormula;
+      if (famEl) famEl.textContent = res.family;
+      if (canEl) canEl.textContent = res.canonName;
+      if (morphEl) {
+        morphEl.textContent = `Raíz: ${res.stemName} (${res.chainLen}C) · ` +
+          (res.eneLocs.length ? `Dobles C=C en: ${res.eneLocs.join(`, `)} · ` : ``) +
+          (res.yneLocs.length ? `Triples C≡C en: ${res.yneLocs.join(`, `)} · ` : ``) +
+          (res.parsedSubsList.length ? `Ramas: ${res.parsedSubsList.join(`, `)}` : `Sin ramificaciones`);
+      }
+
+      const condOut = document.getElementById(`gen-condensed-out`);
+      if (condOut) {
+        const parts = [];
+        for (let i = 0; i < res.chainLen; i++) {
+          const lbl = formatCondensedCarbon(i, res.chainLen, res.bonds, res.subs[i]);
+          parts.push(`<div class="cond-token"><span class="cond-num">C${i + 1}</span><span>${lbl}</span></div>`);
+          if (i < res.chainLen - 1) {
+            const ord = res.bonds[i];
+            const bCls = ord === 2 ? ` is-double` : (ord === 3 ? ` is-triple` : ``);
+            const sym = ord === 2 ? `=` : (ord === 3 ? `≡` : `—`);
+            parts.push(`<span class="cond-bond${bCls}">${sym}</span>`);
+          }
+        }
+        condOut.innerHTML = parts.join(``);
+      }
+
+      const svg2d = document.getElementById(`gen-2d-svg`);
+      if (svg2d) svg2d.innerHTML = render2DSemidevelopedSVG(res.chainLen, res.bonds, res.subs);
+
+      const svgSkel = document.getElementById(`gen-skel-svg`);
+      if (svgSkel) {
+        svgSkel.innerHTML = renderSkeletalSVG(res.chainLen, res.bonds, res.subs, {
+          showImplicit: false,
+          showBonds: true,
+          showAngles: true,
+          interactive: false
+        });
+      }
+    }
+
+    /* =========================================================================
+       MODULE 6: EJEMPLOS BIDIRECCIONALES PASO A PASO
+       ========================================================================= */
+    const EX_A = [
+      {
+        title: `2,4-dimetilhexa-1,5-dieno`,
+        chainLen: 6,
+        bonds: [2, 1, 1, 1, 2],
+        subs: { 1: [`metil`], 3: [`metil`] },
+        steps: [
+          {
+            btn: `Paso 1: Cadena principal`,
+            text: `<strong>Identificar la cadena principal:</strong> La cadena horizontal contiene ambos dobles enlaces y abarca <strong>6 átomos de carbono</strong> (raíz <span class="mono">hexa-</span>).`
+          },
+          {
+            btn: `Paso 2: Numerar`,
+            text: `<strong>Numerar por el extremo prioritario:</strong> De izquierda a derecha y de derecha a izquierda los dobles enlaces caen en <strong>(1,5)</strong>. Se elige <strong>izquierda → derecha</strong> porque otorga localizadores menores a los sustituyentes metilo: <strong>(2,4)</strong> frente a (3,5).`
+          },
+          {
+            btn: `Paso 3: Sustituyentes`,
+            text: `<strong>Agrupar sustituyentes:</strong> Hay dos grupos metilo (<span class="mono">-CH₃</span>) en C2 y C4, por lo que se antepone <span class="mono">2,4-dimetil</span>.`
+          },
+          {
+            btn: `Paso 4: Nombre IUPAC`,
+            text: `<strong>Ensamblaje IUPAC 1993:</strong> <span class="mono">2,4-dimetilhexa-1,5-dieno</span> (equivalente 1979: <span class="mono">2,4-dimetil-1,5-hexadieno</span>).`
+          }
+        ]
+      },
+      {
+        title: `3-etil-4-metilhex-1-ino`,
+        chainLen: 6,
+        bonds: [3, 1, 1, 1, 1],
+        subs: { 2: [`etil`], 3: [`metil`] },
+        steps: [
+          {
+            btn: `Paso 1: Cadena principal`,
+            text: `<strong>Cadena con el triple enlace:</strong> Trazando desde el extremo <span class="mono">HC≡C-</span> hacia la derecha obtenemos <strong>6 carbonos</strong> (<span class="mono">hex-1-ino</span>), más larga que bajando por el etilo (5C).`
+          },
+          {
+            btn: `Paso 2: Numerar`,
+            text: `<strong>Numeración obligatoria:</strong> Se inicia por el extremo más cercano al triple enlace, quedando en la posición <strong>1</strong> (<span class="mono">C1≡C2</span>).`
+          },
+          {
+            btn: `Paso 3: Orden alfabético`,
+            text: `<strong>Ordenar radicales:</strong> En C3 hay un grupo <span class="mono">etil</span> y en C4 un <span class="mono">metil</span>. Alfabéticamente, <strong>etil</strong> precede a <strong>metil</strong>.`
+          },
+          {
+            btn: `Paso 4: Nombre IUPAC`,
+            text: `<strong>Nombre final:</strong> <span class="mono">3-etil-4-metilhex-1-ino</span> (notación 1979: <span class="mono">3-etil-4-metil-1-hexino</span>).`
+          }
+        ]
+      },
+      {
+        title: `oct-3-en-1,7-diino`,
+        chainLen: 8,
+        bonds: [3, 1, 2, 1, 1, 1, 3],
+        subs: {},
+        steps: [
+          {
+            btn: `Paso 1: Enino de 8C`,
+            text: `<strong>Seleccionar insaturaciones combinadas:</strong> La cadena lineal tiene 8 carbonos con dos triples enlaces y un doble enlace (<span class="mono">oct-</span>).`
+          },
+          {
+            btn: `Paso 2: Numeración global`,
+            text: `<strong>Comparar extremos:</strong> Desde la izquierda las insaturaciones quedan en <strong>(1, 3, 7)</strong>; desde la derecha quedarían en (1, 5, 7). Como (1,3,7) < (1,5,7), se numera de izquierda a derecha.`
+          },
+          {
+            btn: `Paso 3: Orden de sufijos`,
+            text: `<strong>Citar siempre -eno antes que -ino:</strong> El doble enlace está en C3 (<span class="mono">3-en</span>) y los dos triples en C1 y C7 (<span class="mono">1,7-diino</span>).`
+          },
+          {
+            btn: `Paso 4: Nombre IUPAC`,
+            text: `<strong>Nombre final:</strong> <span class="mono">oct-3-en-1,7-diino</span> (la vocal 'a' se omite antes de <span class="mono">-en</span>).`
+          }
+        ]
+      }
+    ];
+
+    const EX_B = [
+      {
+        title: `2-bromopenta-1,4-dieno`,
+        chainLen: 5,
+        bonds: [2, 1, 1, 2],
+        subs: { 1: [`bromo`] },
+        steps: [
+          {
+            btn: `Paso 1: Esqueleto base`,
+            text: `<strong>Dibujar la raíz:</strong> El prefijo <span class="mono">pent-</span> indica una cadena lineal de <strong>5 átomos de carbono</strong> numerados del 1 al 5.`
+          },
+          {
+            btn: `Paso 2: Dobles enlaces`,
+            text: `<strong>Ubicar insaturaciones:</strong> <span class="mono">-1,4-dieno</span> coloca un doble enlace entre C1–C2 y otro entre C4–C5.`
+          },
+          {
+            btn: `Paso 3: Sustituyente`,
+            text: `<strong>Colocar ramificaciones:</strong> <span class="mono">2-bromo</span> añade un átomo de bromo (<span class="mono">-Br</span>) en el carbono 2.`
+          },
+          {
+            btn: `Paso 4: Completar H`,
+            text: `<strong>Saturar con hidrógenos (tetravalencia):</strong> <span class="mono">CH₂=C(Br)-CH₂-CH=CH₂</span>.`
+          }
+        ]
+      },
+      {
+        title: `4,6-dimetilhept-1-ino`,
+        chainLen: 7,
+        bonds: [3, 1, 1, 1, 1, 1],
+        subs: { 3: [`metil`], 5: [`metil`] },
+        steps: [
+          {
+            btn: `Paso 1: Esqueleto base`,
+            text: `<strong>Trazar cadena de 7 carbonos:</strong> La raíz <span class="mono">hept-</span> define 7 carbonos consecutivos numerados de C1 a C7.`
+          },
+          {
+            btn: `Paso 2: Triple enlace`,
+            text: `<strong>Ubicar el triple enlace:</strong> <span class="mono">-1-ino</span> indica un enlace triple entre C1 y C2 (<span class="mono">C1≡C2</span>).`
+          },
+          {
+            btn: `Paso 3: Ramificaciones`,
+            text: `<strong>Insertar metilos:</strong> <span class="mono">4,6-dimetil</span> coloca un grupo <span class="mono">-CH₃</span> en C4 y otro en C6.`
+          },
+          {
+            btn: `Paso 4: Completar H`,
+            text: `<strong>Fórmula semidesarrollada final:</strong> <span class="mono">HC≡C-CH₂-CH(CH₃)-CH₂-CH(CH₃)-CH₃</span>.`
+          }
+        ]
+      },
+      {
+        title: `pent-1-en-4-ino`,
+        chainLen: 5,
+        bonds: [2, 1, 1, 3],
+        subs: {},
+        steps: [
+          {
+            btn: `Paso 1: Esqueleto base`,
+            text: `<strong>Cadena de 5 carbonos:</strong> <span class="mono">pent-</span> establece una cadena de cinco carbonos de C1 a C5.`
+          },
+          {
+            btn: `Paso 2: Doble enlace`,
+            text: `<strong>Colocar el alqueno prioritario:</strong> En empate (1,4), <span class="mono">-1-en</span> ubica el doble enlace entre C1 y C2.`
+          },
+          {
+            btn: `Paso 3: Triple enlace`,
+            text: `<strong>Colocar el alquino:</strong> <span class="mono">-4-ino</span> coloca el enlace triple entre C4 y C5.`
+          },
+          {
+            btn: `Paso 4: Completar H`,
+            text: `<strong>Fórmula semidesarrollada final:</strong> <span class="mono">CH₂=CH-CH₂-C≡CH</span>.`
+          }
+        ]
+      }
+    ];
+
+    let exAIdx = 0, exAStep = 0;
+    let exBIdx = 0, exBStep = 0;
+
+    function selectExA(idx) {
+      exAIdx = idx;
+      exAStep = 0;
+      [0, 1, 2].forEach(function (i) {
+        const b = document.getElementById(`exA-mol-` + i);
+        if (b) b.classList.toggle(`is-active`, i === idx);
+      });
+      renderExA();
+    }
+
+    function setExAStep(s) {
+      exAStep = s;
+      renderExA();
+    }
+
+    function renderExA() {
+      const ex = EX_A[exAIdx];
+      const svgEl = document.getElementById(`exA-svg`);
+      const navEl = document.getElementById(`exA-steps`);
+      const boxEl = document.getElementById(`exA-step-content`);
+      if (!svgEl || !navEl || !boxEl) return;
+
+      svgEl.innerHTML = render2DSemidevelopedSVG(ex.chainLen, ex.bonds, ex.subs);
+      navEl.innerHTML = ex.steps.map(function (st, idx) {
+        return `<button type="button" class="chip-btn ${idx === exAStep ? `is-active` : ``}" onclick="setExAStep(${idx})">${st.btn}</button>`;
+      }).join(``);
+      boxEl.innerHTML = ex.steps[exAStep].text;
+    }
+
+    function selectExB(idx) {
+      exBIdx = idx;
+      exBStep = 0;
+      [0, 1, 2].forEach(function (i) {
+        const b = document.getElementById(`exB-mol-` + i);
+        if (b) b.classList.toggle(`is-active`, i === idx);
+      });
+      renderExB();
+    }
+
+    function setExBStep(s) {
+      exBStep = s;
+      renderExB();
+    }
+
+    function renderExB() {
+      const ex = EX_B[exBIdx];
+      const svgEl = document.getElementById(`exB-svg`);
+      const navEl = document.getElementById(`exB-steps`);
+      const boxEl = document.getElementById(`exB-step-content`);
+      if (!svgEl || !navEl || !boxEl) return;
+
+      // Progressive reveal per step!
+      const progBonds = exBStep >= 1
+        ? (exBStep === 1 && exBIdx === 2 ? [2, 1, 1, 1] : ex.bonds)
+        : new Array(ex.chainLen - 1).fill(1);
+      const progSubs = exBStep >= 2 ? ex.subs : {};
+
+      if (exBStep < 3) {
+        // Show skeleton / carbon backbone progressively before saturating H
+        svgEl.innerHTML = renderSkeletalSVG(ex.chainLen, progBonds, progSubs, {
+          showImplicit: false,
+          showBonds: true,
+          showAngles: false,
+          interactive: false
+        });
+      } else {
+        svgEl.innerHTML = render2DSemidevelopedSVG(ex.chainLen, ex.bonds, ex.subs);
+      }
+
+      navEl.innerHTML = ex.steps.map(function (st, idx) {
+        return `<button type="button" class="chip-btn ${idx === exBStep ? `is-active` : ``}" onclick="setExBStep(${idx})">${st.btn}</button>`;
+      }).join(``);
+      boxEl.innerHTML = ex.steps[exBStep].text;
+    }
+
+    /* =========================================================================
+       BOOT ON DOM READY
+       ========================================================================= */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderTheoryDiagram();
+      initSimulator();
+      initConverter();
+      runGenerator();
+      renderExA();
+      renderExB();
+    });
+  </script>
+</body>
+</html>
