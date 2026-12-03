@@ -1558,9 +1558,9 @@
         <div class="step-manual-card" style="background:#F0FDF4;border-color:#86EFAC;">
           <div class="step-num-badge" style="background:#15803D;">5</div>
           <div>
-            <strong style="font-size:0.9rem;color:#14532D;">🔐 Oficina de Recursos del Tutor (Para Docentes)</strong>
+            <strong style="font-size:0.9rem;color:#14532D;">🔐 Oficina de Recursos del Tutor (Conectada en Tiempo Real)</strong>
             <p style="margin:4px 0 0;font-size:0.82rem;color:#334155;line-height:1.48;">
-              Al final de la pestaña <strong>📂 Banco de Recursos</strong> se encuentra la <strong>Oficina del Tutor</strong>. Ingresando tu <strong>PIN docente</strong> (inicial <code>1234</code>), seleccionas el Módulo y puedes publicar con 1 clic: <strong>simuladores .html de GitHub Pages</strong> (<code>https://jeshuaprema166.github.io/QuimLab-Organica-IA/...</code>), <strong>enlaces de Google Drive (PDF/Slides)</strong> o <strong>enlaces normales de YouTube</strong>.
+              Al final de la pestaña <strong>📂 Banco de Recursos</strong> se encuentra la <strong>Oficina del Tutor</strong>, ya vinculada automáticamente a la Hoja de Cálculo en la nube. Ingresando tu <strong>PIN docente</strong> (inicial <code>1234</code>), seleccionas el Módulo y publicas al instante para todos los estudiantes: <strong>simuladores .html de GitHub Pages</strong>, <strong>enlaces de Google Drive (PDF/Slides)</strong> o <strong>enlaces normales de YouTube</strong>.
             </p>
           </div>
         </div>
@@ -1673,6 +1673,7 @@
          A. DETECCIÓN DE ENTORNO, MODALES Y ALMACENAMIENTO SEGURO
          ====================================================================== */
       const GITHUB_PAGES_BASE = 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/';
+      const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz_G_UFRmMipQeZct-Q3yz8z0J3dFf-Ud9wSLCuoXpqf8NSiMXf_vdPl_8jPxk5Y2do/exec';
 
       function isEmbeddedViewer() {
         try {
@@ -1810,9 +1811,9 @@
         {
           id: 7,
           short: '📂 Banco de Recursos',
-          unit: 'Material Visual y Simuladores • GitHub Pages & Google Drive',
+          unit: 'Material Visual y Simuladores • GitHub Pages, Google Drive & Sheets en Vivo',
           title: 'Banco de Recursos Complementarios y Oficina del Tutor',
-          desc: 'Simuladores HTML publicados en https://jeshuaprema166.github.io/QuimLab-Organica-IA/, presentaciones PDF de Google Drive y videos de YouTube.',
+          desc: 'Simuladores HTML publicados en https://jeshuaprema166.github.io/QuimLab-Organica-IA/, presentaciones PDF de Google Drive y videos de YouTube sincronizados en vivo.',
           bg: '#F0FDF4',
           maxPts: 0,
           filters: [],
@@ -1821,62 +1822,232 @@
       ];
 
       /* ======================================================================
-         B2. RECURSOS INICIALES (SIMULADORES DE GITHUB PAGES YA ACTIVADOS)
+         B2. CATÁLOGO OFICIAL FIJADO EN CÓDIGO (18 RECURSOS ACTIVOS PARA TODOS)
          ====================================================================== */
       const INITIAL_RESOURCES = [
-        {
-          id: 'rec-nb-02',
-          modulo: 0,
-          titulo: 'Simulador: Dinámicas del Carbono e Hibridación sp³, sp² y sp',
-          subtitulo: 'Simulador interactivo HTML alojado en GitHub Pages (QuimLab-Organica-IA) con orbitales híbridos y práctica guiada.',
-          tipo: 'app_html',
-          url: 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Simulador_dinamicas_del_carbono.html',
-          isTemplate: true,
-          autor: 'Prof. Jesús Pulido V.',
-          etiquetas: ['Simulador HTML', 'GitHub Pages', 'sp³ / sp² / sp']
-        },
-        {
-          id: 'rec-nb-03',
-          modulo: 1,
-          titulo: 'Laboratorio de Nomenclatura IUPAC y Cadenas Carbonadas',
-          subtitulo: 'Simulador interactivo HTML alojado en GitHub Pages (QuimLab-Organica-IA) para clasificación de carbonos, cadenas e isomería.',
-          tipo: 'app_html',
-          url: 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Laboratorio%20de%20Nomenclatura%20IUPAC%20y%20Cadenas%20Carbonadas.html',
-          isTemplate: true,
-          autor: 'Prof. Jesús Pulido V.',
-          etiquetas: ['Simulador HTML', 'GitHub Pages', 'Cadenas e IUPAC']
-        },
+        // --- MÓDULO 0: EL ÁTOMO DE CARBONO E HIBRIDACIÓN ---
         {
           id: 'rec-nb-01',
           modulo: 0,
           titulo: 'La Arquitectura del Carbono: Enlaces σ y π (13 Diapositivas)',
-          subtitulo: 'Presentación ilustrada en PDF. Vincula tu enlace de Google Drive (Compartir > Cualquier persona) para abrirla completa dentro de QuimLab.',
+          subtitulo: 'Presentación ilustrada en PDF sobre tetravalencia, hibridación y solapamiento de orbitales.',
           tipo: 'pdf_slides',
-          url: '',
+          url: 'https://drive.google.com/file/d/1cZ-9XJT0w24a4zvy9QXPZe3AM_b2WP15/preview',
           isTemplate: true,
           autor: 'Prof. Jesús Pulido V.',
-          etiquetas: ['PDF 13 Diapositivas', 'Google Drive', 'Enlaces σ y π']
+          etiquetas: ['Módulo 0', 'PDF 13 Diapositivas', 'Enlaces σ y π']
+        },
+        {
+          id: 'rec-nb-02',
+          modulo: 0,
+          titulo: 'Simulador: Dinámicas del Carbono e Hibridación sp³, sp² y sp',
+          subtitulo: 'Simulador interactivo HTML alojado en GitHub Pages con visualización de orbitales y práctica guiada.',
+          tipo: 'app_html',
+          url: 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Simulador_dinamicas_del_carbono.html',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'Simulador HTML', 'sp³ / sp² / sp']
+        },
+        {
+          id: 'rec-1796237280754',
+          modulo: 0,
+          titulo: '¿Por qué el CARBONO puede formar tantas Sustancias? Intro a la Química Orgánica ⚗️✨',
+          subtitulo: 'Video educativo de YouTube sobre las propiedades únicas del átomo de carbono.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/KaRdhA_Bawg?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'YouTube']
+        },
+        {
+          id: 'rec-1796237383994',
+          modulo: 0,
+          titulo: 'Configuración Electrónica ⚛️✨',
+          subtitulo: 'Video explicativo sobre niveles, subniveles y distribución electrónica.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/HCzGU2BXHrI?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'YouTube']
+        },
+        {
+          id: 'rec-1796237482801',
+          modulo: 0,
+          titulo: 'Configuración Electrónica. Regla de las Diagonales ↙️↙️↙️',
+          subtitulo: 'Aplicación paso a paso del diagrama de Moeller para determinar la configuración electrónica.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/mtl3NhCMYvk?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'YouTube']
+        },
+        {
+          id: 'rec-1796237593279',
+          modulo: 0,
+          titulo: 'Configuración Electrónica con DIAGRAMA DE ORBITALES ⬆️⬇️',
+          subtitulo: 'Representación gráfica del llenado de orbitales y electrones desapareados.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/9i9UEMiaxRk?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'YouTube']
+        },
+        {
+          id: 'rec-1796246445838',
+          modulo: 0,
+          titulo: 'PRINCIPIOS de la CONFIGURACIÓN ELECTRÓNICA: Aufbau, Exclusión y Multiplicidad',
+          subtitulo: 'Fundamentos cuánticos de Aufbau, principio de exclusión de Pauli y regla de Hund.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/BNBOvj5Pe1k?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'YouTube']
+        },
+        {
+          id: 'rec-1796246907480',
+          modulo: 0,
+          titulo: 'Configuración Electrónica Paso a Paso: Aufbau, Pauli y Hund (Explicación FÁCIL)',
+          subtitulo: 'Ejercicios guiados para dominar la distribución electrónica desde cero.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/WgoCsFktg94?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'YouTube']
+        },
+        {
+          id: 'rec-1796239004963',
+          modulo: 0,
+          titulo: 'Estructuras de LEWIS ⚛️',
+          subtitulo: 'Representación de electrones de valencia y enlaces covalentes.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/r3bDNQloWWM?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 0', 'YouTube']
+        },
+
+        // --- MÓDULO 1: CADENAS CARBONADAS, FÓRMULAS E ISOMERÍA ---
+        {
+          id: 'rec-nb-03',
+          modulo: 1,
+          titulo: 'Laboratorio de Nomenclatura IUPAC y Cadenas Carbonadas',
+          subtitulo: 'Simulador interactivo HTML para clasificación de carbonos, cadenas e isomería.',
+          tipo: 'app_html',
+          url: 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Laboratorio%20de%20Nomenclatura%20IUPAC%20y%20Cadenas%20Carbonadas.html',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 1', 'Simulador HTML', 'Cadenas e IUPAC']
+        },
+        {
+          id: 'rec-1796236977597',
+          modulo: 1,
+          titulo: 'Cadenas Carbonadas Básicas y su Nomenclatura',
+          subtitulo: 'Guía visual en PDF sobre tipos de cadenas carbonadas, fórmulas y reglas base.',
+          tipo: 'pdf_slides',
+          url: 'https://drive.google.com/file/d/1xw3zMBtfGRMBE1mpnaDIwkTBD2NxPMub/preview',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 1', 'Google Drive PDF']
+        },
+        {
+          id: 'rec-1796239123917',
+          modulo: 1,
+          titulo: 'CONFIGURACIÓN ELECTRÓNICA: Grupo, Periodo, Electrón de Valencia ⚛️',
+          subtitulo: 'Relación entre la configuración electrónica y la capacidad de enlace de los elementos orgánicos.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/u0GPrKsdFF4?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 1', 'YouTube']
+        },
+
+        // --- MÓDULO 2: ALCANOS Y RADICALES ALQUÍLICOS ---
+        {
+          id: 'rec-1796238299779',
+          modulo: 2,
+          titulo: 'Nomenclatura de los ALCANOS',
+          subtitulo: 'Video explicativo sobre prefijos IUPAC y nomenclatura de alcanos lineales.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/szMCKdf-l0U?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 2', 'YouTube']
+        },
+        {
+          id: 'rec-1796238663403',
+          modulo: 2,
+          titulo: 'Aprende ALCANOS Ramificados',
+          subtitulo: 'Reglas paso a paso para elegir la cadena principal, numerar y ordenar radicales.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/lWR0L2TAGws?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 2', 'YouTube']
+        },
+        {
+          id: 'rec-1796246012164',
+          modulo: 2,
+          titulo: 'CURSO COMPLETO sobre ALCANOS RAMIFICADOS ⚛️',
+          subtitulo: 'Clase completa con ejemplos resueltos de alcanos ramificados complejos.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/qgvEQvPfrME?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 2', 'YouTube']
+        },
+
+        // --- MÓDULO 3: ALQUENOS, ALQUINOS Y ENINOS ---
+        {
+          id: 'local-1796244830113',
+          modulo: 3,
+          titulo: 'ALQUENOS y ALQUINOS: Nomenclatura, Forma y Ejercicios',
+          subtitulo: 'Presentación ilustrada en PDF sobre hidrocarburos insaturados, reglas IUPAC y ejercicios.',
+          tipo: 'pdf_slides',
+          url: 'https://drive.google.com/file/d/1Dqlwh2xistg-bcmkzXCx0eZ31uomZj-1/preview',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 3', 'Google Drive PDF']
+        },
+        {
+          id: 'rec-1796245213921',
+          modulo: 3,
+          titulo: 'Clase Magistral ALQUENOS y ALQUINOS - Dinámica/Interactiva',
+          subtitulo: 'Aplicación web interactiva sobre estructura, nomenclatura y ejercicios de alquenos y alquinos.',
+          tipo: 'app_html',
+          url: 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/ALQUENOS_y_ALQUINOS_Estructura_Nomenclatura_Ejercicios.html',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 3', 'Simulador HTML']
+        },
+        {
+          id: 'rec-1796246172170',
+          modulo: 3,
+          titulo: 'Nomenclatura ALQUENOS y ALQUINOS Ramificados',
+          subtitulo: 'Video explicativo sobre prioridad de enlaces dobles y triples en cadenas ramificadas.',
+          tipo: 'video',
+          url: 'https://www.youtube.com/embed/s6tGrRufczQ?rel=0',
+          isTemplate: true,
+          autor: 'Prof. Jesús Pulido V.',
+          etiquetas: ['Módulo 3', 'YouTube']
         }
       ];
 
       function loadInitialResources() {
         const stored = safeStorage.get('quimlab_org_resources', null);
+        const baseList = INITIAL_RESOURCES.map((item) => ({ ...item }));
         if (!Array.isArray(stored) || stored.length === 0) {
-          return INITIAL_RESOURCES.map((item) => ({ ...item }));
+          return baseList;
         }
-        const merged = stored.map((item) => {
-          const preset = INITIAL_RESOURCES.find((p) => p.id === item.id);
-          if (preset && !item.url && preset.url) {
-            return { ...preset };
-          }
-          return item;
-        });
-        INITIAL_RESOURCES.forEach((preset) => {
-          if (!merged.some((m) => m.id === preset.id)) {
-            merged.push({ ...preset });
+        stored.forEach((item) => {
+          if (!item || !item.url) return;
+          if (item.id === 'rec-1796228328681') return;
+          const existsById = baseList.some((b) => b.id === item.id);
+          const existsByUrl = baseList.some((b) => b.modulo === item.modulo && b.url === item.url);
+          if (!existsById && !existsByUrl) {
+            baseList.push(item);
           }
         });
-        return merged;
+        return baseList;
       }
 
       const GUIDE_CONTENT = {
@@ -2208,6 +2379,9 @@
       /* ======================================================================
          D. ESTADO GLOBAL DE LA APLICACIÓN
          ====================================================================== */
+      const savedGasUrl = safeStorage.get('quimlab_org_gas_url', '');
+      const initialGasUrl = savedGasUrl ? savedGasUrl : DEFAULT_GAS_WEBAPP_URL;
+
       const state = {
         activeModule: 0,
         activeMode: 'bc',
@@ -2245,7 +2419,7 @@
         bcInlineStatusWarn: false,
         resourcesList: loadInitialResources(),
         resourceFilterMod: 'all',
-        gasWebAppUrl: safeStorage.get('quimlab_org_gas_url', ''),
+        gasWebAppUrl: initialGasUrl,
         tutorSession: null,
         tutorStatusMsg: '',
         tutorBusy: false,
@@ -2713,7 +2887,7 @@
         if (!url) return '';
         if (url.startsWith('blob:') || url.startsWith('data:')) return url;
 
-        // 0. Si el docente escribe solo el nombre del archivo .html (incluso con espacios),
+        // 0. Si el docente escribe solo el nombre del archivo .html,
         //    resolverlo automáticamente contra https://jeshuaprema166.github.io/QuimLab-Organica-IA/
         if (!/^https?:\/\//i.test(url) && /\.html?$/i.test(url)) {
           return GITHUB_PAGES_BASE + encodeURI(url.replace(/^\/+/, ''));
@@ -2815,12 +2989,14 @@
           if (data && data.ok && Array.isArray(data.recursos)) {
             const current = state.resourcesList.slice();
             data.recursos.forEach((r) => {
-              if (!current.some((m) => m.id === r.id)) {
+              const existsById = current.some((m) => m.id === r.id);
+              const existsByUrl = current.some((m) => Number(m.modulo) === Number(r.modulo) && m.url === r.url);
+              if (!existsById && !existsByUrl) {
                 current.push(r);
               }
             });
             state.resourcesList = current;
-            safeStorage.set('quimlab_org_resources', current);
+            safeStorage.set('quimlab_org_resources', current.filter((r) => !String(r.url).startsWith('blob:')));
             renderApp();
           }
         } catch (_) {}
@@ -3002,21 +3178,21 @@
         const officeBody = !state.tutorSession
           ? `
             <p style="margin:4px 0 10px;font-size:0.82rem;color:#475569;">
-              Acceso exclusivo para docentes. Ingresa tu <strong>PIN personal</strong> para publicar enlaces de <code>QuimLab-Organica-IA</code> (<code>.html</code>), Google Drive (<code>.pdf</code>) o videos de YouTube.
+              Acceso exclusivo para docentes. Ingresa tu <strong>PIN personal</strong> para publicar enlaces de <code>QuimLab-Organica-IA</code> (<code>.html</code>), Google Drive (<code>.pdf</code>) o videos de YouTube directamente en tu Hoja de Cálculo de Google.
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <input type="password" id="tutorPinInput" maxlength="6" placeholder="PIN Docente (ej. 1234)" class="tutor-input" style="max-width:210px;" />
               <button type="button" class="primary-action-btn" id="btnTutorLogin">🔓 Entrar a Oficina</button>
             </div>
             <details style="margin-top:10px;">
-              <summary style="font-size:0.77rem;font-weight:800;color:#2563EB;cursor:pointer;">
-                ⚙️ Vincular Hoja de Google Sheets (Publicación automática en la nube)
+              <summary style="font-size:0.77rem;font-weight:800;color:#059669;cursor:pointer;">
+                ✅ Hoja de Google Sheets vinculada (Ver / Editar URL del Script)
               </summary>
               <div style="margin-top:8px;">
                 <label class="tutor-field-label">URL de la Web App de Google Apps Script:</label>
                 <input type="url" id="gasUrlInput" value="${escapeHtml(state.gasWebAppUrl)}" placeholder="https://script.google.com/macros/s/.../exec" class="tutor-input" />
                 <div style="margin-top:7px;display:flex;gap:8px;">
-                  <button type="button" class="btn-mini" style="background:#059669;color:#FFF;" id="btnSaveGasUrl">💾 Guardar URL del Script</button>
+                  <button type="button" class="btn-mini" style="background:#059669;color:#FFF;" id="btnSaveGasUrl">💾 Actualizar URL del Script</button>
                 </div>
               </div>
             </details>
@@ -3045,7 +3221,7 @@
             </div>
             <input type="text" id="tutorDriveUrlInput" placeholder="Simulador_dinamicas_del_carbono.html o https://drive.google.com/..." class="tutor-input" />
 
-            <label class="tutor-field-label">2B. O selecciona un Simulador (.html) / PDF local para prueba inmediata:</label>
+            <label class="tutor-field-label">2B. O selecciona un Simulador (.html) / PDF local para subir en segundo plano:</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <label class="secondary-action-btn" style="cursor:pointer;border-color:#2563EB;color:#1D4ED8;background:#EFF6FF;">
                 📄 Seleccionar archivo (.html o .pdf)
@@ -3058,12 +3234,12 @@
                 </span>` : ''}
             </div>
 
-            <label class="tutor-field-label">3. Título del recurso (opcional):</label>
-            <input type="text" id="tutorTitleInput" placeholder="Ej. Simulador: Dinámicas del Carbono" class="tutor-input" />
+            <label class="tutor-field-label">3. Título del recurso (opcional; si es PDF de Drive se lee solo):</label>
+            <input type="text" id="tutorTitleInput" placeholder="Ej. Guía Visual de Hidrocarburos Cíclicos" class="tutor-input" />
 
             <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <button type="button" class="primary-action-btn" id="btnTutorSaveResource" ${state.tutorBusy ? 'disabled' : ''}>
-                ${state.tutorBusy ? '⏳ Publicando...' : '💾 Guardar y Publicar en el Banco'}
+                ${state.tutorBusy ? '⏳ Publicando en Google Sheets...' : '💾 Guardar y Publicar en el Banco'}
               </button>
               <button type="button" class="secondary-action-btn" id="btnExportCatalog">
                 📤 Copiar lista para fijar en código
@@ -4238,7 +4414,7 @@
         }
         if (target.closest('#btnSaveGasUrl')) {
           const urlInp = document.getElementById('gasUrlInput');
-          state.gasWebAppUrl = urlInp ? urlInp.value.trim() : '';
+          state.gasWebAppUrl = urlInp ? urlInp.value.trim() : DEFAULT_GAS_WEBAPP_URL;
           safeStorage.set('quimlab_org_gas_url', state.gasWebAppUrl);
           state.tutorStatusMsg = '✅ URL de Google Apps Script guardada. Sincronizando recursos...';
           renderApp();
@@ -4269,13 +4445,18 @@
                 state.tutorStatusMsg = `❌ ${escapeHtml(data?.error || 'PIN no autorizado en la pestaña Tutores.')}`;
               }
             } catch (_) {
-              state.tutorStatusMsg = '⚠️ No se pudo contactar la Web App. Verifica la URL del Script.';
+              if (pin === '1234') {
+                state.tutorSession = { nombre: 'Prof. Jesús Pulido V. (Respaldo Local)', pin };
+                state.tutorStatusMsg = '⚠️ Sin conexión al servidor en este momento; sesión abierta localmente.';
+              } else {
+                state.tutorStatusMsg = '⚠️ No se pudo contactar la Web App. Verifica tu conexión a internet.';
+              }
             }
           } else if (pin === '1234') {
             state.tutorSession = { nombre: 'Prof. Jesús Pulido V. (Modo Local)', pin };
-            state.tutorStatusMsg = 'ℹ️ Sesión docente iniciada (PIN 1234). Escribe el nombre de tu archivo .html en QuimLab-Organica-IA o pega un enlace de Google Drive / YouTube.';
+            state.tutorStatusMsg = 'ℹ️ Sesión docente iniciada (PIN 1234).';
           } else {
-            state.tutorStatusMsg = '❌ PIN incorrecto (en modo local sin Google Sheet usa 1234).';
+            state.tutorStatusMsg = '❌ PIN incorrecto.';
           }
           renderApp();
           return;
@@ -4304,7 +4485,7 @@
 
             if (state.gasWebAppUrl && state.tutorSession) {
               state.tutorBusy = true;
-              state.tutorStatusMsg = '⏳ Subiendo y generando página ejecutable en segundo plano...';
+              state.tutorStatusMsg = '⏳ Subiendo y generando página ejecutable en Google Drive...';
               renderApp();
               try {
                 const base64 = await readFileAsBase64(pending.file);
@@ -4326,7 +4507,7 @@
                   state.resourcesList.push(data.recurso);
                   safeStorage.set('quimlab_org_resources', state.resourcesList.filter((r) => !String(r.url).startsWith('blob:')));
                   state.tutorPendingFile = null;
-                  state.tutorStatusMsg = `✅ ¡Publicado automáticamente en la nube! "${escapeHtml(data.recurso.titulo)}" ya está activo en el Módulo ${modVal} para todos los estudiantes.`;
+                  state.tutorStatusMsg = `✅ ¡Publicado en Google Sheets! "${escapeHtml(data.recurso.titulo)}" ya está activo en el Módulo ${modVal} para todos los estudiantes.`;
                 } else {
                   state.tutorStatusMsg = `❌ ${escapeHtml(data?.error || 'No se pudo publicar el archivo en Google Apps Script.')}`;
                 }
@@ -4350,7 +4531,7 @@
               etiquetas: [`Módulo ${modVal}`, pending.isHtml ? 'Simulador HTML' : 'PDF Local']
             });
             state.tutorPendingFile = null;
-            state.tutorStatusMsg = `✅ "${escapeHtml(cleanTitle)}" cargado para prueba local. Para que quede fijo en GitHub, súbelo a QuimLab-Organica-IA y pega su nombre.`;
+            state.tutorStatusMsg = `✅ "${escapeHtml(cleanTitle)}" cargado para prueba local.`;
             renderApp();
             openResourceInViewer(newId, false);
             return;
@@ -4386,7 +4567,7 @@
               if (data && data.ok && data.recurso) {
                 state.resourcesList.push(data.recurso);
                 safeStorage.set('quimlab_org_resources', state.resourcesList.filter((r) => !String(r.url).startsWith('blob:')));
-                state.tutorStatusMsg = `✅ ¡Publicado en la nube! "${escapeHtml(data.recurso.titulo)}" ya es visible para todos los estudiantes en el Módulo ${modVal}.`;
+                state.tutorStatusMsg = `✅ ¡Publicado en Google Sheets! "${escapeHtml(data.recurso.titulo)}" ya es visible para todos los estudiantes en el Módulo ${modVal}.`;
               } else {
                 state.tutorStatusMsg = `❌ ${escapeHtml(data?.error || 'No se pudo guardar en Google Sheets.')}`;
               }
@@ -4631,7 +4812,7 @@
         }
       });
 
-      // Inicializar aplicación y sincronizar recursos si hay Web App configurada
+      // Inicializar aplicación y sincronizar recursos en vivo desde Google Sheets
       try {
         renderApp();
         syncResourcesFromCloud();
