@@ -10,9 +10,9 @@
 [![IA Pedagógica](https://img.shields.io/badge/IA_Contextual-Puente_Socrático_Gemini-7C3AED?style=for-the-badge)](#asistente-puente-contextual-con-gemini)
 
 **Diseño y Creación Didáctica con IA por:**  
-**Producciones e Inversiones Sathya** — 
-**Prof. Jesús Pulido V.**
-**Tlfs. +58 424 728.3199 / +58 416 291.6426**
+**Producciones e Inversiones Sathya**<br> 
+**Prof. Jesús Pulido V.**<br>
+**Tlfs. +58 424 728.3199 / +58 416 291.6426**<br>
 *Santa Bárbara, Barinas, Venezuela*
 
 </div>
