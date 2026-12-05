@@ -56,11 +56,11 @@
        ======================================================================== */
     .app-header {
       position: relative;
-      background: #FFFFFF;
+      background: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 52%, #F5F3FF 100%);
       color: #0F172A;
       padding: 16px 14px 16px;
-      border-bottom: 1px solid #E2E8F0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      border-bottom: 1.5px solid #CBD5E1;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
 
     .header-inner {
@@ -80,9 +80,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border: 1px solid #BFDBFE;
+      background: rgba(255, 255, 255, 0.88);
+      color: #065F46;
+      border: 1px solid #A7F3D0;
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -240,13 +240,88 @@
       cursor: pointer;
     }
 
-    /* ========================================================================
-       2. NAVEGACIÓN MODULAR HORIZONTAL DESLIZABLE
-       ======================================================================== */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 12px 24px;
+    /* Barra de Identificación de Estudiante (Código por Cédula) y Acceso Docente */
+    .student-access-strip {
+      margin-top: 9px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #CBD5E1;
+      border-radius: 13px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+    }
+
+    .student-identity-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .student-strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-pill-mono {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.76rem;
+      background: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #93C5FD;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tutor-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      background: #E2E8F0;
+      padding: 5px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+
+    .students-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      background: #FFFFFF;
+      margin-top: 10px;
+    }
+
+    .students-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: left;
+    }
+
+    .students-table th {
+      background: #F1F5F9;
+      color: #0F172A;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-bottom: 1px solid #CBD5E1;
+      white-space: nowrap;
+    }
+
+    .students-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      color: #334155;
+      vertical-align: middle;
     }
 
     .module-nav {
@@ -298,6 +373,12 @@
     .mod-pill.active .mod-badge {
       background: rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
     }
 
     /* ========================================================================
@@ -1437,7 +1518,7 @@
   <header class="app-header" id="appHeader">
     <div class="header-inner">
       <div class="brand-row">
-        <span class="header-level-pill">⚗️ Química Orgánica • 5.º Año de Bachillerato</span>
+        <span class="header-level-pill">⚛️ Química Orgánica • 5.º Año de Bachillerato</span>
         <h1 class="app-title">⚗️ QuimLab: Química Orgánica (Unidades I y II)</h1>
         <div class="authorship-block">
           <span class="auth-line-1">Diseño y Creación Didáctica con IA por:</span>
@@ -1466,6 +1547,9 @@
           📖 Manual
         </button>
       </div>
+
+      <!-- Barra de Identificación de Estudiante (Código por Cédula) y Acceso Docente -->
+      <div class="student-access-strip" id="studentAccessStrip"></div>
 
       <!-- Confirmación en línea (sin window.confirm) -->
       <div class="inline-confirm" id="resetConfirmBox">
@@ -1558,9 +1642,9 @@
         <div class="step-manual-card" style="background:#F0FDF4;border-color:#86EFAC;">
           <div class="step-num-badge" style="background:#15803D;">5</div>
           <div>
-            <strong style="font-size:0.9rem;color:#14532D;">🔐 Oficina de Recursos del Tutor (Conectada en Tiempo Real)</strong>
+            <strong style="font-size:0.9rem;color:#14532D;">🎓 Registro Estudiantil por Cédula y Oficina Privada del Tutor</strong>
             <p style="margin:4px 0 0;font-size:0.82rem;color:#334155;line-height:1.48;">
-              Al final de la pestaña <strong>📂 Banco de Recursos</strong> se encuentra la <strong>Oficina del Tutor</strong>, ya vinculada automáticamente a la Hoja de Cálculo en la nube. Ingresando tu <strong>PIN docente</strong> (inicial <code>1234</code>), seleccionas el Módulo y publicas al instante para todos los estudiantes: <strong>simuladores .html de GitHub Pages</strong>, <strong>enlaces de Google Drive (PDF/Slides)</strong> o <strong>enlaces normales de YouTube</strong>.
+              Los estudiantes pueden registrarse voluntariamente o ingresar con su <strong>Número de Cédula</strong> (que genera automáticamente su código personal <code>QL-...</code>) para sincronizar su nota. La pestaña <strong>📂 Banco de Recursos y Gestión</strong> permanece oculta para los alumnos y solo se activa cuando el docente ingresa su <strong>PIN</strong> en <strong>🔐 Docente</strong>.
             </p>
           </div>
         </div>
@@ -1662,6 +1746,32 @@
         </a>
       </div>
       <div class="viewer-iframe-stage" id="viewerStageBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 6: PORTAL DE ACCESO Y REGISTRO VOLUNTARIO DE ALUMNOS (POR CÉDULA)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalStudentAuth">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🎓 Portal Estudiantil • Identificación por Cédula</h2>
+        <button type="button" class="modal-close" data-close="modalStudentAuth">✕</button>
+      </div>
+      <div class="modal-body" id="studentAuthModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 7: ACCESO DOCENTE POR PIN (DESBLOQUEA BANCO DE RECURSOS Y OFICINA)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalTutorPinGate">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🔐 Acceso Exclusivo Docente / Tutor</h2>
+        <button type="button" class="modal-close" data-close="modalTutorPinGate">✕</button>
+      </div>
+      <div class="modal-body" id="tutorPinGateBody"></div>
     </div>
   </div>
 
@@ -2382,6 +2492,18 @@
       const savedGasUrl = safeStorage.get('quimlab_org_gas_url', '');
       const initialGasUrl = savedGasUrl ? savedGasUrl : DEFAULT_GAS_WEBAPP_URL;
 
+      const DEFAULT_INSTITUTIONS = [
+        'L.B. Creación Santa Bárbara',
+        'U.E.N. Ezequiel Zamora',
+        'L.N. Dr. José Gregorio Hernández',
+        'U.E. Colegio Privado Santa Bárbara',
+        'U.E.N. Antonio José de Sucre'
+      ];
+
+      const DEFAULT_TUTORS_PUBLIC = [
+        'Prof. Jesús Pulido V.'
+      ];
+
       const state = {
         activeModule: 0,
         activeMode: 'bc',
@@ -2421,10 +2543,22 @@
         resourceFilterMod: 'all',
         gasWebAppUrl: initialGasUrl,
         tutorSession: null,
+        tutorOfficeTab: 'resources',
         tutorStatusMsg: '',
         tutorBusy: false,
         tutorPendingFile: null,
-        editingResourceId: null
+        editingResourceId: null,
+        studentSession: safeStorage.get('quimlab_org_student_session', null),
+        studentsRegistry: safeStorage.get('quimlab_org_students_local', []),
+        publicTutorsList: safeStorage.get('quimlab_org_public_tutors', DEFAULT_TUTORS_PUBLIC),
+        publicInstitutionsList: safeStorage.get('quimlab_org_public_insts', DEFAULT_INSTITUTIONS),
+        studentAuthTab: 'login',
+        studentAuthMsg: '',
+        studentAuthBusy: false,
+        studentRegCedulaDraft: '',
+        studentRegInstChoice: DEFAULT_INSTITUTIONS[0],
+        studentManageMsg: '',
+        studentManageBusy: false
       };
 
       /* ======================================================================
@@ -2681,6 +2815,245 @@
         document.getElementById('masteryText').textContent = `🏆 Dominio: ${total} / 100`;
         document.getElementById('masteryPct').textContent = `${total}%`;
         document.getElementById('masteryFill').style.width = `${total}%`;
+      }
+
+      /* ======================================================================
+         F2. CÓDIGO DE ACCESO POR CÉDULA Y DOBLE REGISTRO DE ESTUDIANTES
+         ====================================================================== */
+      function cleanCedula(raw) {
+        return String(raw || '').replace(/\D/g, '');
+      }
+
+      function generateStudentCodeFromCedula(rawCedula) {
+        const digits = cleanCedula(rawCedula);
+        if (digits.length < 5) return '';
+        const alphabet = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+        let sum = 0;
+        for (let i = 0; i < digits.length; i++) {
+          sum += Number(digits[i]) * (i + 3);
+        }
+        const checkChar = alphabet[sum % alphabet.length];
+        return `QL-${digits}-${checkChar}`;
+      }
+
+      function saveLocalStudentsRegistry(list) {
+        state.studentsRegistry = list;
+        safeStorage.set('quimlab_org_students_local', list);
+      }
+
+      function upsertLocalStudent(studentObj) {
+        const ced = cleanCedula(studentObj.cedula);
+        if (!ced) return studentObj;
+        const code = studentObj.codigo || generateStudentCodeFromCedula(ced);
+        const normalized = {
+          codigo: code,
+          cedula: ced,
+          nombre: String(studentObj.nombre || '').trim(),
+          institucion: String(studentObj.institucion || '').trim(),
+          anio: String(studentObj.anio || '5.º Año').trim(),
+          seccion: String(studentObj.seccion || 'A').trim(),
+          docente: String(studentObj.docente || 'Prof. Jesús Pulido V.').trim(),
+          dominio: Number(studentObj.dominio) || 0,
+          fecha: studentObj.fecha || new Date().toLocaleDateString('es-VE')
+        };
+        const next = state.studentsRegistry.filter((s) => cleanCedula(s.cedula) !== ced);
+        next.push(normalized);
+        saveLocalStudentsRegistry(next);
+        return normalized;
+      }
+
+      async function syncStudentProgressToCloud(silent = true) {
+        if (!state.studentSession) return;
+        const { total } = computeMastery();
+        state.studentSession.dominio = total;
+        safeStorage.set('quimlab_org_student_session', state.studentSession);
+        upsertLocalStudent(state.studentSession);
+        renderStudentAccessStrip();
+
+        if (!state.gasWebAppUrl) return;
+        try {
+          await fetch(state.gasWebAppUrl, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'syncProgress',
+              codigo: state.studentSession.codigo,
+              cedula: state.studentSession.cedula,
+              dominio: total
+            })
+          });
+          if (!silent) {
+            state.studentAuthMsg = `✅ Progreso (${total}/100 pts) sincronizado en la nube para ${escapeHtml(state.studentSession.nombre)}.`;
+            renderStudentAuthModal();
+          }
+        } catch (_) {}
+      }
+
+      function renderStudentAccessStrip() {
+        const strip = document.getElementById('studentAccessStrip');
+        if (!strip) return;
+        const st = state.studentSession;
+        const tutorBadge = state.tutorSession
+          ? `<button type="button" class="btn-mini" style="background:#065F46;color:#FFFFFF;" id="btnGoTutorBank">📂 Gestión Docente</button>
+             <button type="button" class="btn-mini" style="background:#FEE2E2;color:#991B1B;" id="btnHeaderTutorLogout">Salir Docente</button>`
+          : `<button type="button" class="btn-mini" style="background:#E2E8F0;color:#334155;" id="btnOpenTutorGate" title="Acceso exclusivo docente">🔐 Docente</button>`;
+
+        if (!st) {
+          strip.innerHTML = `
+            <div class="student-identity-info">
+              <span style="font-weight:800;color:#0F172A;">🎓 Modo Invitado <span style="font-weight:500;color:#475569;">(Avance guardado en este dispositivo)</span></span>
+              <span style="font-size:0.72rem;color:#475569;">Regístrate o ingresa con tu <strong>Cédula</strong> para generar tu código y reportar tu nota.</span>
+            </div>
+            <div class="student-strip-actions">
+              <button type="button" class="btn-mini" style="background:#2563EB;color:#FFFFFF;" id="btnOpenStudentModal">👤 Ingresar / Registrarme</button>
+              ${tutorBadge}
+            </div>`;
+        } else {
+          const { total } = computeMastery();
+          strip.innerHTML = `
+            <div class="student-identity-info">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="color:#0F172A;">🎓 ${escapeHtml(st.nombre)}</strong>
+                <span class="code-pill-mono" title="Código generado por tu cédula">${escapeHtml(st.codigo)}</span>
+              </div>
+              <span style="font-size:0.72rem;color:#475569;">
+                C.I. ${escapeHtml(st.cedula)} • ${escapeHtml(st.anio)} "${escapeHtml(st.seccion)}" • ${escapeHtml(st.institucion)} • Prof. ${escapeHtml(st.docente)}
+              </span>
+            </div>
+            <div class="student-strip-actions">
+              <button type="button" class="btn-mini" style="background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7;" id="btnSyncNowStudent">💾 Sync (${total}/100)</button>
+              <button type="button" class="btn-mini" style="background:#EFF6FF;color:#1D4ED8;" id="btnOpenStudentModal">🪪 Mi Ficha</button>
+              ${tutorBadge}
+            </div>`;
+        }
+      }
+
+      function renderStudentAuthModal() {
+        const body = document.getElementById('studentAuthModalBody');
+        if (!body) return;
+
+        if (state.studentSession) {
+          const st = state.studentSession;
+          const { total } = computeMastery();
+          body.innerHTML = `
+            <div class="info-callout" style="margin-top:0;border-left-color:#059669;background:#ECFDF5;">
+              <strong style="color:#065F46;font-size:0.95rem;">✅ Sesión Estudiantil Activa</strong><br><br>
+              • <strong>Estudiante:</strong> ${escapeHtml(st.nombre)}<br>
+              • <strong>Cédula de Identidad:</strong> ${escapeHtml(st.cedula)}<br>
+              • <strong>Código de Acceso (por Cédula):</strong> <span class="code-pill-mono">${escapeHtml(st.codigo)}</span>
+                <button type="button" class="btn-mini" style="background:#DBEAFE;color:#1D4ED8;margin-left:4px;" data-copystdcode="${escapeHtml(st.codigo)}">📋 Copiar</button><br>
+              • <strong>Institución:</strong> ${escapeHtml(st.institucion)}<br>
+              • <strong>Año y Sección:</strong> ${escapeHtml(st.anio)} — Sección "${escapeHtml(st.seccion)}"<br>
+              • <strong>Docente Asignado:</strong> ${escapeHtml(st.docente)}<br>
+              • <strong>Puntaje de Dominio Actual:</strong> <strong>${total} / 100 pts</strong>
+            </div>
+            ${state.studentAuthMsg ? `<div class="info-callout">${state.studentAuthMsg}</div>` : ''}
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="primary-action-btn" id="btnModalSyncProgress">💾 Sincronizar Nota con el Docente</button>
+              <button type="button" class="secondary-action-btn" style="color:#DC2626;border-color:#FCA5A5;" id="btnStudentLogout">🚪 Cerrar sesión de alumno</button>
+            </div>`;
+          return;
+        }
+
+        const previewCode = generateStudentCodeFromCedula(state.studentRegCedulaDraft);
+        const instOptions = state.publicInstitutionsList
+          .map((inst) => `<option value="${escapeHtml(inst)}" ${state.studentRegInstChoice === inst ? 'selected' : ''}>${escapeHtml(inst)}</option>`)
+          .join('');
+        const tutorOptions = state.publicTutorsList
+          .map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`)
+          .join('');
+
+        body.innerHTML = `
+          <div class="tutor-subtabs">
+            <button type="button" class="mode-tab ${state.studentAuthTab === 'login' ? 'active' : ''}" data-stdtab="login">🔑 Ingresar con Cédula / Código</button>
+            <button type="button" class="mode-tab ${state.studentAuthTab === 'register' ? 'active' : ''}" data-stdtab="register">📝 Registrarme (Nuevo)</button>
+          </div>
+
+          ${state.studentAuthTab === 'login' ? `
+            <p style="margin:4px 0 10px;font-size:0.83rem;color:#475569;line-height:1.45;">
+              Escribe tu <strong>Número de Cédula</strong> (o el <strong>Código de Acceso</strong> generado con tu cédula) para cargar tu ficha y sincronizar tus puntos:
+            </p>
+            <label class="tutor-field-label">Número de Cédula o Código de Acceso:</label>
+            <input type="text" id="stdLoginInput" class="tutor-input" placeholder="Ej. 32456789 o QL-32456789-K" />
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="primary-action-btn" id="btnStudentLoginSubmit" ${state.studentAuthBusy ? 'disabled' : ''}>
+                ${state.studentAuthBusy ? '⏳ Verificando...' : '🔓 Entrar con mi Cédula'}
+              </button>
+            </div>
+          ` : `
+            <p style="margin:4px 0 8px;font-size:0.82rem;color:#475569;line-height:1.4;">
+              Completa tus datos académicos. Tu <strong>Código de Acceso</strong> se generará automáticamente a partir de tu <strong>Número de Cédula</strong>:
+            </p>
+
+            <label class="tutor-field-label">1. Apellidos y Nombres completos:</label>
+            <input type="text" id="stdRegName" class="tutor-input" placeholder="Ej. Pérez Gómez, María Fernanda" />
+
+            <label class="tutor-field-label">2. Número de Cédula de Identidad:</label>
+            <input type="text" id="stdRegCedula" inputmode="numeric" value="${escapeHtml(state.studentRegCedulaDraft)}" class="tutor-input" placeholder="Ej. 32456789 (solo números)" />
+            <div style="margin-top:5px;font-size:0.78rem;color:#1E3A8A;background:#EFF6FF;border:1px solid #BFDBFE;padding:6px 10px;border-radius:9px;">
+              🪪 Código generado por Cédula: <strong>${previewCode || 'Escribe al menos 5 dígitos...'}</strong>
+            </div>
+
+            <label class="tutor-field-label">3. Institución Educativa:</label>
+            <select id="stdRegInstSelect" class="tutor-select">
+              ${instOptions}
+              <option value="__OTHER__" ${state.studentRegInstChoice === '__OTHER__' ? 'selected' : ''}>➕ Otra institución (escribir nombre)...</option>
+            </select>
+            ${state.studentRegInstChoice === '__OTHER__' ? `
+              <input type="text" id="stdRegInstCustom" class="tutor-input" style="margin-top:6px;" placeholder="Escribe el nombre completo de tu liceo o colegio" />
+            ` : ''}
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="tutor-field-label">4. Año:</label>
+                <select id="stdRegAnio" class="tutor-select">
+                  <option value="5.º Año" selected>5.º Año</option>
+                  <option value="4.º Año">4.º Año</option>
+                  <option value="6.º Año (Técnica)">6.º Año (Técnica)</option>
+                </select>
+              </div>
+              <div>
+                <label class="tutor-field-label">5. Sección:</label>
+                <select id="stdRegSeccion" class="tutor-select">
+                  <option value="A">Sección A</option>
+                  <option value="B">Sección B</option>
+                  <option value="C">Sección C</option>
+                  <option value="D">Sección D</option>
+                  <option value="E">Sección E</option>
+                  <option value="F">Sección F</option>
+                  <option value="U">Sección Única</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="tutor-field-label">6. Docente / Tutor de Química:</label>
+            <select id="stdRegDocente" class="tutor-select">
+              ${tutorOptions}
+            </select>
+
+            <div style="margin-top:12px;">
+              <button type="button" class="primary-action-btn" id="btnStudentRegisterSubmit" ${state.studentAuthBusy ? 'disabled' : ''}>
+                ${state.studentAuthBusy ? '⏳ Registrando...' : '✅ Registrarme y Generar mi Código'}
+              </button>
+            </div>
+          `}
+
+          ${state.studentAuthMsg ? `<div class="info-callout" style="margin-top:10px;">${state.studentAuthMsg}</div>` : ''}
+        `;
+      }
+
+      function renderTutorPinGateModal() {
+        const body = document.getElementById('tutorPinGateBody');
+        if (!body) return;
+        body.innerHTML = `
+          <p style="margin:0 0 10px;font-size:0.83rem;color:#475569;line-height:1.45;">
+            Ingresa tu <strong>PIN de Docente / Tutor</strong> para desbloquear la pestaña privada <strong>📂 Banco de Recursos y Gestión Estudiantil</strong>:
+          </p>
+          <input type="password" id="gateTutorPinInput" maxlength="6" class="tutor-input" placeholder="PIN Docente (ej. 1234)" />
+          <div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="primary-action-btn" id="btnGateTutorLogin">🔓 Validar PIN y Entrar</button>
+          </div>
+          ${state.tutorStatusMsg ? `<div class="info-callout" style="margin-top:9px;">${state.tutorStatusMsg}</div>` : ''}
+        `;
       }
 
       function updateDockAiLockState() {
@@ -2986,20 +3359,55 @@
         try {
           const res = await fetch(`${state.gasWebAppUrl}?action=list`);
           const data = await res.json();
-          if (data && data.ok && Array.isArray(data.recursos)) {
-            const current = state.resourcesList.slice();
-            data.recursos.forEach((r) => {
-              const existsById = current.some((m) => m.id === r.id);
-              const existsByUrl = current.some((m) => Number(m.modulo) === Number(r.modulo) && m.url === r.url);
-              if (!existsById && !existsByUrl) {
-                current.push(r);
-              }
-            });
-            state.resourcesList = current;
-            safeStorage.set('quimlab_org_resources', current.filter((r) => !String(r.url).startsWith('blob:')));
+          if (data && data.ok) {
+            if (Array.isArray(data.recursos)) {
+              const current = state.resourcesList.slice();
+              data.recursos.forEach((r) => {
+                const existsById = current.some((m) => m.id === r.id);
+                const existsByUrl = current.some((m) => Number(m.modulo) === Number(r.modulo) && m.url === r.url);
+                if (!existsById && !existsByUrl) {
+                  current.push(r);
+                }
+              });
+              state.resourcesList = current;
+              safeStorage.set('quimlab_org_resources', current.filter((r) => !String(r.url).startsWith('blob:')));
+            }
+            if (Array.isArray(data.tutores) && data.tutores.length > 0) {
+              state.publicTutorsList = data.tutores;
+              safeStorage.set('quimlab_org_public_tutors', data.tutores);
+            }
+            if (Array.isArray(data.instituciones) && data.instituciones.length > 0) {
+              const mergedInsts = Array.from(new Set([...DEFAULT_INSTITUTIONS, ...data.instituciones]));
+              state.publicInstitutionsList = mergedInsts;
+              safeStorage.set('quimlab_org_public_insts', mergedInsts);
+            }
             renderApp();
           }
         } catch (_) {}
+      }
+
+      async function loadStudentsForTutorFromCloud() {
+        if (!state.gasWebAppUrl || !state.tutorSession) return;
+        state.studentManageBusy = true;
+        renderApp();
+        try {
+          const res = await fetch(state.gasWebAppUrl, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'listStudents',
+              pin: state.tutorSession.pin
+            })
+          });
+          const data = await res.json();
+          state.studentManageBusy = false;
+          if (data && data.ok && Array.isArray(data.estudiantes)) {
+            data.estudiantes.forEach((st) => upsertLocalStudent(st));
+            state.studentManageMsg = `✅ Lista actualizada desde Google Sheets (${data.estudiantes.length} estudiantes sincronizados).`;
+          }
+        } catch (_) {
+          state.studentManageBusy = false;
+        }
+        renderApp();
       }
 
       function openResourceInViewer(resId, forceEmbed = false) {
@@ -3078,7 +3486,10 @@
       }
 
       function renderModuleContextualResources(modId) {
-        const modResources = state.resourcesList.filter((r) => Number(r.modulo) === Number(modId));
+        const isTutor = Boolean(state.tutorSession);
+        const modResources = state.resourcesList.filter(
+          (r) => Number(r.modulo) === Number(modId) && (isTutor || Boolean(r.url))
+        );
         if (modResources.length === 0) return '';
         return `
           <div class="module-resources-strip">
@@ -3091,16 +3502,18 @@
                 <div class="resource-card" style="margin-bottom:8px;">
                   <div class="resource-meta-row">
                     <span class="res-type-badge">${resourceTypeLabel(r.tipo)}</span>
-                    ${hasRealUrl
-                      ? `<span style="font-size:0.72rem;color:#059669;font-weight:800;">✅ Archivo vinculado</span>`
-                      : `<span class="res-pending-badge">⚠️ Falta vincular archivo</span>`}
+                    ${isTutor
+                      ? (hasRealUrl
+                          ? `<span style="font-size:0.72rem;color:#059669;font-weight:800;">✅ Archivo vinculado</span>`
+                          : `<span class="res-pending-badge">⚠️ Falta vincular archivo</span>`)
+                      : `<span style="font-size:0.72rem;color:#059669;font-weight:800;">✨ Material disponible</span>`}
                   </div>
                   <div style="font-weight:800;font-size:0.9rem;color:#0F172A;">${escapeHtml(r.titulo)}</div>
                   <div style="font-size:0.8rem;color:#475569;">${escapeHtml(r.subtitulo || '')}</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     ${hasRealUrl
                       ? `<button type="button" class="primary-action-btn" style="padding:8px 14px;min-height:38px;" data-openres="${escapeHtml(r.id)}">👁️ Abrir Recurso Completo</button>`
-                      : `<button type="button" class="primary-action-btn" style="padding:8px 14px;min-height:38px;background:#D97706;" data-linkres="${escapeHtml(r.id)}">🔗 Vincular PDF o HTML real</button>`}
+                      : (isTutor ? `<button type="button" class="primary-action-btn" style="padding:8px 14px;min-height:38px;background:#D97706;" data-linkres="${escapeHtml(r.id)}">🔗 Vincular PDF o HTML real</button>` : '')}
                   </div>
                 </div>`;
             }).join('')}
@@ -3108,6 +3521,17 @@
       }
 
       function renderResourceBankAndOffice() {
+        if (!state.tutorSession) {
+          return `
+            <div class="card" style="border-color:#FCA5A5;background:#FEF2F2;">
+              <h3 class="card-title" style="color:#991B1B;">🔒 Área Exclusiva para Docentes y Tutores</h3>
+              <p style="font-size:0.84rem;color:#7F1D1D;margin:0 0 10px;">
+                Esta pestaña de gestión permanece oculta para los estudiantes. Ingresa tu <strong>PIN docente</strong> para administrar recursos y listas de alumnos.
+              </p>
+              <button type="button" class="primary-action-btn" id="btnOpenTutorGate">🔐 Ingresar PIN Docente</button>
+            </div>`;
+        }
+
         const filtered = state.resourceFilterMod === 'all'
           ? state.resourcesList
           : state.resourcesList.filter((r) => Number(r.modulo) === Number(state.resourceFilterMod));
@@ -3146,7 +3570,7 @@
                     <button type="button" class="secondary-action-btn" style="${!hasRealUrl ? 'background:#2563EB;color:#FFFFFF;border-color:#2563EB;' : ''}" data-linkres="${escapeHtml(r.id)}">
                       🔗 ${hasRealUrl ? 'Cambiar enlace / archivo' : 'Vincular archivo real ahora'}
                     </button>
-                    ${state.tutorSession && !r.isTemplate ? `<button type="button" class="secondary-action-btn" style="color:#DC2626;border-color:#FCA5A5;" data-delres="${escapeHtml(r.id)}">🗑️ Quitar</button>` : ''}
+                    ${!r.isTemplate ? `<button type="button" class="secondary-action-btn" style="color:#DC2626;border-color:#FCA5A5;" data-delres="${escapeHtml(r.id)}">🗑️ Quitar</button>` : ''}
                   </div>
 
                   ${isEditingThis ? `
@@ -3175,32 +3599,10 @@
             }).join('')
           : `<div class="info-callout">No hay recursos registrados aún para este filtro.</div>`;
 
-        const officeBody = !state.tutorSession
-          ? `
-            <p style="margin:4px 0 10px;font-size:0.82rem;color:#475569;">
-              Acceso exclusivo para docentes. Ingresa tu <strong>PIN personal</strong> para publicar enlaces de <code>QuimLab-Organica-IA</code> (<code>.html</code>), Google Drive (<code>.pdf</code>) o videos de YouTube directamente en tu Hoja de Cálculo de Google.
-            </p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <input type="password" id="tutorPinInput" maxlength="6" placeholder="PIN Docente (ej. 1234)" class="tutor-input" style="max-width:210px;" />
-              <button type="button" class="primary-action-btn" id="btnTutorLogin">🔓 Entrar a Oficina</button>
-            </div>
-            <details style="margin-top:10px;">
-              <summary style="font-size:0.77rem;font-weight:800;color:#059669;cursor:pointer;">
-                ✅ Hoja de Google Sheets vinculada (Ver / Editar URL del Script)
-              </summary>
-              <div style="margin-top:8px;">
-                <label class="tutor-field-label">URL de la Web App de Google Apps Script:</label>
-                <input type="url" id="gasUrlInput" value="${escapeHtml(state.gasWebAppUrl)}" placeholder="https://script.google.com/macros/s/.../exec" class="tutor-input" />
-                <div style="margin-top:7px;display:flex;gap:8px;">
-                  <button type="button" class="btn-mini" style="background:#059669;color:#FFF;" id="btnSaveGasUrl">💾 Actualizar URL del Script</button>
-                </div>
-              </div>
-            </details>
-            ${state.tutorStatusMsg ? `<div class="info-callout" style="margin-top:8px;">${state.tutorStatusMsg}</div>` : ''}`
-          : `
+        const officeBody = `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
               <span style="font-size:0.83rem;font-weight:800;color:#065F46;">✅ Sesión activa: ${escapeHtml(state.tutorSession.nombre)}</span>
-              <button type="button" class="btn-mini" style="background:#E2E8F0;color:#0F172A;" id="btnTutorLogout">Cerrar sesión</button>
+              <button type="button" class="btn-mini" style="background:#E2E8F0;color:#0F172A;" id="btnTutorLogout">Cerrar sesión docente</button>
             </div>
 
             <label class="tutor-field-label">1. Selecciona el Módulo destino:</label>
@@ -3247,17 +3649,112 @@
             </div>
             ${state.tutorStatusMsg ? `<div class="info-callout" style="margin-top:10px;border-left-color:#059669;">${state.tutorStatusMsg}</div>` : ''}`;
 
-        return `
+        const instOptions = state.publicInstitutionsList
+          .map((inst) => `<option value="${escapeHtml(inst)}">${escapeHtml(inst)}</option>`)
+          .join('');
+
+        const studentsRows = state.studentsRegistry.length
+          ? state.studentsRegistry.map((st) => `
+              <tr>
+                <td><span class="code-pill-mono">${escapeHtml(st.codigo)}</span></td>
+                <td><strong>${escapeHtml(st.cedula)}</strong></td>
+                <td>${escapeHtml(st.nombre)}</td>
+                <td>${escapeHtml(st.anio)} "${escapeHtml(st.seccion)}"<br><span style="font-size:0.7rem;color:#64748B;">${escapeHtml(st.institucion)}</span></td>
+                <td><strong style="color:#059669;">${Number(st.dominio) || 0} / 100</strong></td>
+              </tr>
+            `).join('')
+          : `<tr><td colspan="5" style="text-align:center;color:#64748B;padding:14px;">Aún no hay estudiantes registrados en esta lista.</td></tr>`;
+
+        const studentsTabHtml = `
           <div class="card">
-            <h3 class="card-title">📚 Catálogo General de Recursos Complementarios</h3>
-            <div class="filter-bar">${filterPills}</div>
-            ${cardsHtml}
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <h3 class="card-title" style="margin:0;">🎓 Registro Docente de Listas Estudiantiles (Código por Cédula)</h3>
+              <button type="button" class="btn-mini" style="background:#EFF6FF;color:#1D4ED8;border:1px solid #93C5FD;" id="btnRefreshStudentsCloud" ${state.studentManageBusy ? 'disabled' : ''}>
+                ${state.studentManageBusy ? '⏳ Sincronizando...' : '🔄 Actualizar Notas desde Sheets'}
+              </button>
+            </div>
+            <p style="margin:0 0 10px;font-size:0.81rem;color:#475569;line-height:1.45;">
+              Registra una lista completa de estudiantes de tu sección o uno por uno. QuimLab generará automáticamente el <strong>Código de Acceso a partir de cada Cédula</strong> (<code>QL-CÉDULA-X</code>) y los guardará en la pestaña <strong>Estudiantes</strong> de Google Sheets.
+            </p>
+
+            <label class="tutor-field-label">1. Institución Educativa (o escribe una nueva abajo):</label>
+            <select id="batchInstSelect" class="tutor-select">
+              ${instOptions}
+              <option value="__CUSTOM__">➕ Escribir otra institución...</option>
+            </select>
+            <input type="text" id="batchInstCustom" class="tutor-input" style="margin-top:6px;" placeholder="Si elegiste 'Otra institución', escríbela aquí" />
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="tutor-field-label">2. Año:</label>
+                <select id="batchAnioSelect" class="tutor-select">
+                  <option value="5.º Año" selected>5.º Año</option>
+                  <option value="4.º Año">4.º Año</option>
+                  <option value="6.º Año (Técnica)">6.º Año (Técnica)</option>
+                </select>
+              </div>
+              <div>
+                <label class="tutor-field-label">3. Sección:</label>
+                <select id="batchSeccionSelect" class="tutor-select">
+                  <option value="A">Sección A</option>
+                  <option value="B">Sección B</option>
+                  <option value="C">Sección C</option>
+                  <option value="D">Sección D</option>
+                  <option value="E">Sección E</option>
+                  <option value="F">Sección F</option>
+                  <option value="U">Sección Única</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="tutor-field-label">4. Pega la lista de estudiantes (un alumno por línea: <code>Cédula, Apellidos y Nombres</code>):</label>
+            <textarea id="batchStudentsTextarea" class="bridge-textarea" placeholder="Ejemplo (puedes pegar desde Excel o WhatsApp):&#10;32456789, Pérez Gómez María Fernanda&#10;31987654, Rodríguez Silva Carlos Eduardo&#10;33112233, Mendoza Ruiz Sofía"></textarea>
+
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="primary-action-btn" id="btnRegisterBatchStudents" ${state.studentManageBusy ? 'disabled' : ''}>
+                ${state.studentManageBusy ? '⏳ Registrando lista...' : '💾 Registrar Lista y Generar Códigos'}
+              </button>
+              <button type="button" class="secondary-action-btn" id="btnCopyStudentCodesList">
+                📋 Copiar Códigos para WhatsApp
+              </button>
+            </div>
+            ${state.studentManageMsg ? `<div class="info-callout" style="margin-top:10px;border-left-color:#059669;">${state.studentManageMsg}</div>` : ''}
+
+            <div class="students-table-wrap">
+              <table class="students-table">
+                <thead>
+                  <tr>
+                    <th>Código (Cédula)</th>
+                    <th>Cédula</th>
+                    <th>Estudiante</th>
+                    <th>Año / Sec. / Plantel</th>
+                    <th>Dominio</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${studentsRows}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+
+        return `
+          <div class="tutor-subtabs">
+            <button type="button" class="mode-tab ${state.tutorOfficeTab === 'resources' ? 'active' : ''}" data-officetab="resources">📚 Gestión de Recursos (${state.resourcesList.length})</button>
+            <button type="button" class="mode-tab ${state.tutorOfficeTab === 'students' ? 'active' : ''}" data-officetab="students">🎓 Alumnos y Calificaciones (${state.studentsRegistry.length})</button>
           </div>
 
-          <div class="tutor-office-box">
-            <h3 class="card-title" style="margin-bottom:4px;">🔐 Oficina de Recursos del Tutor</h3>
-            ${officeBody}
-          </div>`;
+          ${state.tutorOfficeTab === 'resources' ? `
+            <div class="tutor-office-box" style="margin-top:0;margin-bottom:14px;">
+              <h3 class="card-title" style="margin-bottom:4px;">🔐 Publicar Nuevo Recurso en Tiempo Real</h3>
+              ${officeBody}
+            </div>
+            <div class="card">
+              <h3 class="card-title">📚 Catálogo General de Recursos Complementarios</h3>
+              <div class="filter-bar">${filterPills}</div>
+              ${cardsHtml}
+            </div>
+          ` : studentsTabHtml}`;
       }
 
       /* ======================================================================
@@ -3988,14 +4485,22 @@
          J. RENDERIZADO PRINCIPAL DEL WORKSPACE
          ====================================================================== */
       function renderApp() {
+        const isTutor = Boolean(state.tutorSession);
+        if (!isTutor && state.activeModule === 7) {
+          state.activeModule = 0;
+          state.activeMode = 'bc';
+        }
+
         const mod = MODULES[state.activeModule];
         document.body.style.backgroundColor = mod.bg;
         updateMasteryHeader();
+        renderStudentAccessStrip();
         updateDockAiLockState();
 
         const { perMod } = computeMastery();
+        const visibleModules = isTutor ? MODULES : MODULES.filter((m) => m.id !== 7);
         const navEl = document.getElementById('moduleNav');
-        navEl.innerHTML = MODULES.map((m) => `
+        navEl.innerHTML = visibleModules.map((m) => `
           <button type="button" class="mod-pill ${m.id === state.activeModule ? 'active' : ''}" data-mod="${m.id}">
             <span>${m.short}</span>
             <span class="mod-badge">${perMod[m.id]}/${m.maxPts}</span>
@@ -4003,7 +4508,7 @@
         `).join('');
 
         const ws = document.getElementById('mainWorkspace');
-        if (state.activeModule === 7) {
+        if (state.activeModule === 7 && isTutor) {
           ws.innerHTML = `
             <div class="module-hero">
               <span class="unit-tag">${mod.unit}</span>
@@ -4101,11 +4606,23 @@
           }
         } else if (target && target.id === 'builderInput') {
           state.builderText = target.value;
+        } else if (target && target.id === 'stdRegCedula') {
+          state.studentRegCedulaDraft = target.value;
+          const codeBox = target.nextElementSibling;
+          if (codeBox) {
+            const code = generateStudentCodeFromCedula(target.value);
+            codeBox.innerHTML = `🪪 Código generado por Cédula: <strong>${code || 'Escribe al menos 5 dígitos...'}</strong>`;
+          }
         }
       });
 
       document.addEventListener('change', async (e) => {
         const target = e.target;
+        if (target && target.id === 'stdRegInstSelect') {
+          state.studentRegInstChoice = target.value;
+          renderStudentAuthModal();
+          return;
+        }
         if (target && target.hasAttribute('data-localfilefor')) {
           const resId = target.getAttribute('data-localfilefor');
           const file = target.files && target.files[0];
@@ -4404,7 +4921,351 @@
           return;
         }
 
-        // Oficina del Tutor
+        // Portal Estudiantil (Acceso por Cédula y Registro Voluntario)
+        if (target.closest('#btnOpenStudentModal')) {
+          state.studentAuthMsg = '';
+          renderStudentAuthModal();
+          openModal('modalStudentAuth');
+          return;
+        }
+        const stdTabBtn = target.closest('[data-stdtab]');
+        if (stdTabBtn) {
+          state.studentAuthTab = stdTabBtn.getAttribute('data-stdtab');
+          state.studentAuthMsg = '';
+          renderStudentAuthModal();
+          return;
+        }
+        const copyStdCodeBtn = target.closest('[data-copystdcode]');
+        if (copyStdCodeBtn) {
+          copyTextSync(copyStdCodeBtn.getAttribute('data-copystdcode'), document.getElementById('studentAuthModalBody'));
+          copyStdCodeBtn.textContent = '✅ ¡Código copiado!';
+          return;
+        }
+        if (target.closest('#btnStudentLogout')) {
+          state.studentSession = null;
+          safeStorage.set('quimlab_org_student_session', null);
+          state.studentAuthMsg = '';
+          renderStudentAccessStrip();
+          renderStudentAuthModal();
+          return;
+        }
+        if (target.closest('#btnSyncNowStudent')) {
+          syncStudentProgressToCloud(true);
+          return;
+        }
+        if (target.closest('#btnModalSyncProgress')) {
+          syncStudentProgressToCloud(false);
+          return;
+        }
+        if (target.closest('#btnStudentLoginSubmit')) {
+          const inp = document.getElementById('stdLoginInput');
+          const rawVal = inp ? inp.value.trim() : '';
+          const ced = cleanCedula(rawVal);
+          if (ced.length < 5) {
+            state.studentAuthMsg = '⚠️ Ingresa un número de cédula válido (al menos 5 dígitos) o tu código QL-...';
+            renderStudentAuthModal();
+            return;
+          }
+          const expectedCode = generateStudentCodeFromCedula(ced);
+          const localMatch = state.studentsRegistry.find((s) => cleanCedula(s.cedula) === ced);
+
+          if (state.gasWebAppUrl) {
+            state.studentAuthBusy = true;
+            state.studentAuthMsg = '⏳ Buscando tu ficha estudiantil en Google Sheets...';
+            renderStudentAuthModal();
+            try {
+              const res = await fetch(state.gasWebAppUrl, {
+                method: 'POST',
+                body: JSON.stringify({
+                  action: 'loginStudent',
+                  cedula: ced,
+                  codigo: expectedCode
+                })
+              });
+              const data = await res.json();
+              state.studentAuthBusy = false;
+              if (data && data.ok && data.estudiante) {
+                const synced = upsertLocalStudent(data.estudiante);
+                state.studentSession = synced;
+                safeStorage.set('quimlab_org_student_session', synced);
+                state.studentAuthMsg = '';
+                renderStudentAccessStrip();
+                renderStudentAuthModal();
+                return;
+              }
+            } catch (_) {
+              state.studentAuthBusy = false;
+            }
+          }
+
+          if (localMatch) {
+            state.studentSession = localMatch;
+            safeStorage.set('quimlab_org_student_session', localMatch);
+            state.studentAuthMsg = '';
+            renderStudentAccessStrip();
+            renderStudentAuthModal();
+          } else {
+            state.studentAuthTab = 'register';
+            state.studentRegCedulaDraft = ced;
+            state.studentAuthMsg = `ℹ️ La cédula <strong>${escapeHtml(ced)}</strong> aún no está registrada. Completa tus datos aquí abajo para generar tu código <strong>${escapeHtml(expectedCode)}</strong>.`;
+            renderStudentAuthModal();
+          }
+          return;
+        }
+        if (target.closest('#btnStudentRegisterSubmit')) {
+          const nombre = (document.getElementById('stdRegName')?.value || '').trim();
+          const cedRaw = (document.getElementById('stdRegCedula')?.value || '').trim();
+          const ced = cleanCedula(cedRaw);
+          const instSel = document.getElementById('stdRegInstSelect')?.value || '';
+          const instCustom = (document.getElementById('stdRegInstCustom')?.value || '').trim();
+          const institucion = instSel === '__OTHER__' ? instCustom : instSel;
+          const anio = document.getElementById('stdRegAnio')?.value || '5.º Año';
+          const seccion = document.getElementById('stdRegSeccion')?.value || 'A';
+          const docente = document.getElementById('stdRegDocente')?.value || 'Prof. Jesús Pulido V.';
+
+          if (!nombre || ced.length < 5 || !institucion) {
+            state.studentAuthMsg = '⚠️ Completa tus Apellidos y Nombres, tu Cédula de Identidad (mínimo 5 dígitos) y la Institución Educativa.';
+            renderStudentAuthModal();
+            return;
+          }
+
+          const codigo = generateStudentCodeFromCedula(ced);
+          const { total } = computeMastery();
+          const newStudent = upsertLocalStudent({
+            codigo,
+            cedula: ced,
+            nombre,
+            institucion,
+            anio,
+            seccion,
+            docente,
+            dominio: total
+          });
+
+          if (!state.publicInstitutionsList.includes(institucion)) {
+            state.publicInstitutionsList.push(institucion);
+            safeStorage.set('quimlab_org_public_insts', state.publicInstitutionsList);
+          }
+
+          if (state.gasWebAppUrl) {
+            state.studentAuthBusy = true;
+            state.studentAuthMsg = '⏳ Registrando ficha estudiantil en Google Sheets...';
+            renderStudentAuthModal();
+            try {
+              await fetch(state.gasWebAppUrl, {
+                method: 'POST',
+                body: JSON.stringify({
+                  action: 'registerStudent',
+                  estudiante: newStudent
+                })
+              });
+            } catch (_) {}
+            state.studentAuthBusy = false;
+          }
+
+          state.studentSession = newStudent;
+          safeStorage.set('quimlab_org_student_session', newStudent);
+          state.studentAuthMsg = `🎉 ¡Registro exitoso! Guarda tu Código de Acceso generado por Cédula: <strong>${escapeHtml(codigo)}</strong>`;
+          renderStudentAccessStrip();
+          renderStudentAuthModal();
+          return;
+        }
+
+        // Acceso Docente por PIN (Desbloquea Pestaña Oculta Banco de Recursos y Gestión)
+        if (target.closest('#btnOpenTutorGate')) {
+          state.tutorStatusMsg = '';
+          renderTutorPinGateModal();
+          openModal('modalTutorPinGate');
+          return;
+        }
+        if (target.closest('#btnGoTutorBank')) {
+          state.activeModule = 7;
+          renderApp();
+          return;
+        }
+        if (target.closest('#btnHeaderTutorLogout') || target.closest('#btnTutorLogout')) {
+          state.tutorSession = null;
+          state.tutorPendingFile = null;
+          state.tutorStatusMsg = '';
+          if (state.activeModule === 7) {
+            state.activeModule = 0;
+            state.activeMode = 'bc';
+          }
+          renderApp();
+          return;
+        }
+        const officeTabBtn = target.closest('[data-officetab]');
+        if (officeTabBtn) {
+          state.tutorOfficeTab = officeTabBtn.getAttribute('data-officetab');
+          if (state.tutorOfficeTab === 'students') {
+            loadStudentsForTutorFromCloud();
+          } else {
+            renderApp();
+          }
+          return;
+        }
+        if (target.closest('#btnGateTutorLogin')) {
+          const pinInp = document.getElementById('gateTutorPinInput');
+          const pin = pinInp ? pinInp.value.trim() : '';
+          if (!pin) {
+            state.tutorStatusMsg = '⚠️ Ingresa tu código PIN docente.';
+            renderTutorPinGateModal();
+            return;
+          }
+          if (state.gasWebAppUrl) {
+            state.tutorStatusMsg = '⏳ Validando PIN docente en Google Sheets...';
+            renderTutorPinGateModal();
+            try {
+              const res = await fetch(state.gasWebAppUrl, {
+                method: 'POST',
+                body: JSON.stringify({ action: 'verifyPin', pin })
+              });
+              const data = await res.json();
+              if (data && data.ok) {
+                state.tutorSession = { nombre: data.nombre || 'Docente Autorizado', pin };
+                state.tutorStatusMsg = '';
+                closeModal('modalTutorPinGate');
+                state.activeModule = 7;
+                renderApp();
+                loadStudentsForTutorFromCloud();
+                return;
+              } else {
+                state.tutorStatusMsg = `❌ ${escapeHtml(data?.error || 'PIN no autorizado en la pestaña Tutores.')}`;
+                renderTutorPinGateModal();
+                return;
+              }
+            } catch (_) {
+              if (pin === '1234') {
+                state.tutorSession = { nombre: 'Prof. Jesús Pulido V. (Modo Local)', pin };
+                state.tutorStatusMsg = '';
+                closeModal('modalTutorPinGate');
+                state.activeModule = 7;
+                renderApp();
+                return;
+              }
+              state.tutorStatusMsg = '⚠️ Sin conexión al servidor en este momento.';
+              renderTutorPinGateModal();
+              return;
+            }
+          } else if (pin === '1234') {
+            state.tutorSession = { nombre: 'Prof. Jesús Pulido V.', pin };
+            state.tutorStatusMsg = '';
+            closeModal('modalTutorPinGate');
+            state.activeModule = 7;
+            renderApp();
+          } else {
+            state.tutorStatusMsg = '❌ PIN docente incorrecto.';
+            renderTutorPinGateModal();
+          }
+          return;
+        }
+
+        // Gestión Docente de Listas de Estudiantes
+        if (target.closest('#btnRefreshStudentsCloud')) {
+          loadStudentsForTutorFromCloud();
+          return;
+        }
+        if (target.closest('#btnCopyStudentCodesList')) {
+          if (!state.studentsRegistry.length) {
+            state.studentManageMsg = '⚠️ Aún no hay estudiantes en la lista para copiar.';
+            renderApp();
+            return;
+          }
+          const lines = state.studentsRegistry.map(
+            (s, i) => `${i + 1}. ${s.nombre} | C.I. ${s.cedula} | Código: ${s.codigo} | Nota: ${s.dominio}/100`
+          );
+          copyTextSync(`📋 *Códigos de Acceso QuimLab Orgánica*\n\n${lines.join('\n')}`, document.body);
+          state.studentManageMsg = '✅ Lista de estudiantes y códigos generados por cédula copiada al portapapeles.';
+          renderApp();
+          return;
+        }
+        if (target.closest('#btnRegisterBatchStudents')) {
+          const instSel = document.getElementById('batchInstSelect')?.value || '';
+          const instCustom = (document.getElementById('batchInstCustom')?.value || '').trim();
+          const institucion = instSel === '__CUSTOM__' && instCustom ? instCustom : (instSel === '__CUSTOM__' ? DEFAULT_INSTITUTIONS[0] : instSel);
+          const anio = document.getElementById('batchAnioSelect')?.value || '5.º Año';
+          const seccion = document.getElementById('batchSeccionSelect')?.value || 'A';
+          const rawText = document.getElementById('batchStudentsTextarea')?.value || '';
+          const docente = state.tutorSession ? state.tutorSession.nombre : 'Prof. Jesús Pulido V.';
+
+          const parsedList = [];
+          rawText.split(/\r?\n/).forEach((line) => {
+            const trimmed = line.trim();
+            if (!trimmed) return;
+            const parts = trimmed.split(/[,;\t|]+/);
+            let ced = '';
+            let nombre = '';
+            if (parts.length >= 2) {
+              const p0Digits = cleanCedula(parts[0]);
+              const p1Digits = cleanCedula(parts[1]);
+              if (p0Digits.length >= 5) {
+                ced = p0Digits;
+                nombre = parts.slice(1).join(' ').trim();
+              } else if (p1Digits.length >= 5) {
+                nombre = parts[0].trim();
+                ced = p1Digits;
+              }
+            } else {
+              const m = trimmed.match(/(\d[\d.\s]{4,})/);
+              if (m) {
+                ced = cleanCedula(m[1]);
+                nombre = trimmed.replace(m[1], '').replace(/^[-–:.\s]+|[-–:.\s]+$/g, '').trim();
+              }
+            }
+            if (ced.length >= 5 && nombre) {
+              parsedList.push(
+                upsertLocalStudent({
+                  codigo: generateStudentCodeFromCedula(ced),
+                  cedula: ced,
+                  nombre,
+                  institucion,
+                  anio,
+                  seccion,
+                  docente,
+                  dominio: 0
+                })
+              );
+            }
+          });
+
+          if (!parsedList.length) {
+            state.studentManageMsg = '⚠️ Escribe al menos una línea válida con formato: <code>Cédula, Apellidos y Nombres</code>.';
+            renderApp();
+            return;
+          }
+
+          if (state.gasWebAppUrl && state.tutorSession) {
+            state.studentManageBusy = true;
+            state.studentManageMsg = `⏳ Guardando ${parsedList.length} estudiante(s) en Google Sheets...`;
+            renderApp();
+            try {
+              const res = await fetch(state.gasWebAppUrl, {
+                method: 'POST',
+                body: JSON.stringify({
+                  action: 'registerStudentsBatch',
+                  pin: state.tutorSession.pin,
+                  estudiantes: parsedList
+                })
+              });
+              const data = await res.json();
+              state.studentManageBusy = false;
+              if (data && data.ok) {
+                state.studentManageMsg = `✅ ¡${parsedList.length} estudiante(s) registrados en Google Sheets con sus códigos generados por cédula!`;
+              } else {
+                state.studentManageMsg = `⚠️ Guardados localmente, pero Sheets reportó: ${escapeHtml(data?.error || 'Error')}`;
+              }
+            } catch (_) {
+              state.studentManageBusy = false;
+              state.studentManageMsg = `✅ ${parsedList.length} estudiante(s) guardados localmente con sus códigos por cédula.`;
+            }
+          } else {
+            state.studentManageMsg = `✅ ${parsedList.length} estudiante(s) registrados con sus códigos generados por cédula.`;
+          }
+          renderApp();
+          return;
+        }
+
+        // Oficina del Tutor (Recursos)
         if (target.closest('#btnExportCatalog')) {
           const cleanExport = state.resourcesList.filter((r) => r.url && !String(r.url).startsWith('blob:'));
           copyTextSync(JSON.stringify(cleanExport, null, 2), document.body);
@@ -4755,6 +5616,7 @@
           if (ok) {
             state.solvedIds[solveKey] = true;
             safeStorage.set('quimlab_org_solved', state.solvedIds);
+            syncStudentProgressToCloud(true);
           }
           renderApp();
           return;
@@ -4799,6 +5661,7 @@
           if (ok) {
             state.solvedIds[solveKey] = true;
             safeStorage.set('quimlab_org_solved', state.solvedIds);
+            syncStudentProgressToCloud(true);
           }
           renderApp();
           return;
