@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>QuimLab: Unidad III — Funciones Oxigenadas y Nitrogenadas</title>
+  <style>
+    :root {
+      --bg-module: #ECFDF5;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #CBD5E1;
+      --accent: #047857;
+      --accent-dark: #065F46;
+      --accent-soft: #D1FAE5;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-module);
+      color: var(--ink);
+      transition: background-color 0.35s ease;
+      line-height: 1.55;
+      padding-bottom: 96px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 10px 28px;
+    }
+
+    /* Portada Pastel Unidad III */
+    .hero-card {
+      background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 52%, #F5F3FF 100%);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 22px;
+      padding: 16px 12px 14px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-title-main {
+      margin: 0;
+      font-size: clamp(1.12rem, 4.5vw, 1.52rem);
+      font-weight: 900;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .hero-title-sub {
+      display: block;
+      margin: 3px 0 8px;
+      font-size: clamp(0.88rem, 3.55vw, 1.15rem);
+      font-weight: 800;
+      color: #065F46;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .hero-credits {
+      font-size: 0.78rem;
+      color: #334155;
+      line-height: 1.38;
+      margin-bottom: 12px;
+    }
+    .hero-credits strong { color: #0F172A; display: block; font-size: 0.84rem; }
+    .hero-credits .author-line { color: #047857; font-weight: 700; }
+
+    .progress-strip {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-info { flex: 1; text-align: left; }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #B45309;
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #7C3AED);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .identity-strip {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .identity-text { flex: 1; min-width: 190px; font-size: 0.76rem; color: #475569; line-height: 1.35; }
+    .identity-text strong { color: #0F172A; font-size: 0.82rem; }
+    .identity-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-danger-soft { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+    .btn-soft { background: #F1F5F9; color: #1E293B; border: 1px solid #CBD5E1; }
+    .btn-tutor { background: #FEFCE8; color: #854D0E; border: 1px solid #FDE047; }
+
+    /* Fila Superior Justo Encima de los Selectores de Módulos */
+    .nav-return-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 4px 0 8px;
+    }
+    .btn-back-u12 {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Selector Horizontal de Módulos (Clase Magistral al principio + M-III A, B, C) */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      scrollbar-width: none;
+      margin-bottom: 6px;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .tab-pill {
+      flex: 0 0 auto;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      color: #1E293B;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .tab-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .tab-pill .badge-pts {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+    .tab-pill.active .badge-pts {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+    .tab-pill.masterclass-pill {
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .module-header-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+    .unit-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .module-title {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+    .module-desc {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .stage-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 14px;
+    }
+    .stage-btn {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.2;
+    }
+    .stage-btn.active {
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .content-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .content-banner {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .content-banner span.sub { color: #94A3B8; font-weight: 600; font-size: 0.74rem; }
+    .content-body { padding: 16px; }
+
+    .theory-block {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .theory-block h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--accent-dark); }
+    .theory-block p, .theory-block ul { margin: 0 0 6px; font-size: 0.87rem; color: #1E293B; }
+    .theory-block ul { padding-left: 18px; }
+
+    .formula-box {
+      background: #FFFFFF;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #0F172A;
+      margin: 6px 0;
+      overflow-x: auto;
+    }
+
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .lab-chip {
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #1E293B;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lab-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .lab-display {
+      background: linear-gradient(135deg, #F8FAFC, var(--accent-soft));
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .quiz-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .quiz-dir {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+    .quiz-q { font-weight: 800; font-size: 0.94rem; margin: 0 0 10px; color: #0F172A; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0F172A;
+      margin-bottom: 7px;
+      cursor: pointer;
+      display: block;
+    }
+    .opt-btn.correct { background: #D1FAE5; border-color: #059669; color: #065F46; }
+    .opt-btn.wrong { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+
+    .chem-keyboard { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+    .key-btn {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      margin-bottom: 8px;
+    }
+    .feedback-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .feedback-ok { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .feedback-err { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 520px);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 6px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      z-index: 900;
+    }
+    .dock-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border-radius: 999px;
+      padding: 10px 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .dock-btn.ai-center {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1200;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .viewer-fullscreen {
+      position: fixed;
+      inset: 0;
+      background: #0F172A;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+    }
+    .viewer-bar {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+    }
+    .viewer-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .viewer-frame { flex: 1; width: 100%; border: none; background: #FFFFFF; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    table.data-table th, table.data-table td { border: 1px solid #E2E8F0; padding: 6px 8px; text-align: left; }
+    table.data-table th { background: #F1F5F9; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modalRoot"></div>
+  <div id="viewerRoot"></div>
+
+  <script>
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz_G_UFRmMipQeZct-Q3yz8z0J3dFf-Ud9wSLCuoXpqf8NSiMXf_vdPl_8jPxk5Y2do/exec';
+    const CLASE_MAGISTRAL_URL = 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Clase_Magistral_Unidad_III.html';
+
+    const memoryStore = {};
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch (e) { return memoryStore[key] || null; }
+      },
+      set(key, val) {
+        memoryStore[key] = val;
+        try { localStorage.setItem(key, val); } catch (e) {}
+      },
+      remove(key) {
+        delete memoryStore[key];
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+    };
+
+    const U3_THEMES = {
+      'IIIA': { bg: '#ECFDF5', accent: '#047857', dark: '#065F46', soft: '#D1FAE5' },
+      'IIIB': { bg: '#FFF7ED', accent: '#C2410C', dark: '#9A3412', soft: '#FFEDD5' },
+      'IIIC': { bg: '#F5F3FF', accent: '#6D28D9', dark: '#5B21B6', soft: '#EDE9FE' },
+      'EXAM': { bg: '#FDF2F8', accent: '#BE185D', dark: '#9D174D', soft: '#FCE7F3' },
+      'bank': { bg: '#F0FDF4', accent: '#15803D', dark: '#166534', soft: '#DCFCE7' }
+    };
+
+    const U3_MODULES = [
+      {
+        id: 'IIIA',
+        shortTitle: 'M-III.A: Halógenos y Oxigenadas 1°',
+        unitTag: 'UNIDAD III • BLOQUE A • ENLACES SIMPLES C–X Y C–O',
+        title: 'Módulo III.A: Halogenuros, Alcoholes, Fenoles y Éteres',
+        desc: 'Derivados halogenados (R–X), clasificación de alcoholes 1°, 2° y 3° (R–OH), fenoles aromáticos (Ar–OH), éteres (R–O–R′) e isomería funcional.',
+        maxPts: 28,
+        theory: `
+          <div class="theory-block">
+            <h4>1. Funciones de Enlace Simple (C–X y C–O) y Jerarquía</h4>
+            <p>En este bloque los heteroátomos se unen mediante enlaces covalentes simples. Según la <strong>jerarquía IUPAC</strong>, el grupo hidroxilo de <strong>alcoholes y fenoles (–OH)</strong> tiene prioridad sobre los enlaces múltiples (=, ≡), mientras que <strong>éteres (–O–R′)</strong> y <strong>halógenos (–F, –Cl, –Br, –I)</strong> actúan siempre como sustituyentes con prefijos (<em>alcoxi-, fluoro-, cloro-, bromo-, yodo-</em>).</p>
+          </div>
+          <div class="theory-block">
+            <h4>2. Alcoholes (R–OH) y Fenoles (Ar–OH)</h4>
+            <ul>
+              <li><strong>Alcohol Primario (1°):</strong> El grupo <code>–OH</code> se une a un carbono primario (<code>R–CH₂–OH</code>). Ej: <em>etanol</em>.</li>
+              <li><strong>Alcohol Secundario (2°):</strong> El grupo <code>–OH</code> se une a un carbono secundario (<code>R₂CH–OH</code>). Ej: <em>propan-2-ol</em>.</li>
+              <li><strong>Alcohol Terciario (3°):</strong> El grupo <code>–OH</code> se une a un carbono terciario (<code>R₃C–OH</code>). Ej: <em>2-metilpropan-2-ol</em>.</li>
+              <li><strong>Fenoles:</strong> El <code>–OH</code> está unido directamente a un anillo bencénico (<code>C₆H₅–OH</code>), otorgándole acidez débil frente a bases fuertes.</li>
+            </ul>
+          </div>
+          <div class="theory-block">
+            <h4>3. Éteres (R–O–R′) y Nomenclatura IUPAC</h4>
+            <p>El radical más corto unido al oxígeno se nombra como sustituyente <strong>alcoxi-</strong> (ej. <em>metoxi-, etoxi-</em>) sobre el alcano principal: <code>CH₃–O–CH₂–CH₃</code> = <strong>metoxietano</strong> (o <em>etil metil éter</em>).</p>
+          </div>
+        `,
+        labConfig: {
+          options: [
+            { key: 'alc1', label: 'Butan-1-ol (Alcohol 1°)', prop: 'CH₃–CH₂–CH₂–CH₂–OH', detail: 'Carbono carbinol unido a 1 solo carbono. Forma puentes de hidrógeno (alto punto de ebullición).' },
+            { key: 'alc3', label: '2-metilpropan-2-ol (Alcohol 3°)', prop: '(CH₃)₃C–OH', detail: 'Carbono carbinol terciario; resiste la oxidación suave y deshidrata fácilmente formando alquenos.' },
+            { key: 'eter', label: 'Etoxietano (Éter simétrico)', prop: 'CH₃–CH₂–O–CH₂–CH₃', detail: 'Isómero de función del butan-1-ol (C₄H₁₀O). Carece de enlaces O–H, por lo que es muy volátil.' },
+            { key: 'halo', label: '2-clorobutano (Halogenuro 2°)', prop: 'CH₃–CH(Cl)–CH₂–CH₃', detail: 'Los halógenos nunca cambian el sufijo de la cadena; se nombran con el prefijo cloro-.' }
+          ]
+        },
+        questions: [
+          { id: 'u3aq1', dir: 'Sentido A • Estructura → Clasificación', type: 'mcq', pts: 9, q: '¿Cómo se clasifica el alcohol CH₃–CH(OH)–CH₂–CH₃ (butan-2-ol)?', opts: ['Alcohol primario (1°)', 'Alcohol secundario (2°)', 'Alcohol terciario (3°)', 'Fenol'], ans: 1, exp: 'El carbono que porta el grupo –OH está enlazado a dos carbonos vecinos, por lo que es un alcohol secundario (2°).' },
+          { id: 'u3aq2', dir: 'Sentido A • Reglas IUPAC Sustitutivas', type: 'mcq', pts: 9, q: '¿Cuál es el nombre IUPAC sustitutivo correcto para el éter CH₃–O–CH₂–CH₂–CH₃?', opts: ['Propoximetano', '1-metoxipropano', 'Metil propil alcohol', 'Butan-1-ol'], ans: 1, exp: 'El grupo más pequeño (–OCH₃) se nombra como sustituyente metoxi en el carbono 1 del propano: 1-metoxipropano.' },
+          { id: 'u3aq3', dir: 'Sentido B • Nombre → Fórmula Semidesarrollada', type: 'build', pts: 10, q: 'Construye la fórmula semidesarrollada del 2-bromopropano:', keys: ['CH₃', 'CH', '(', 'Br', ')', '–'], answerNorm: 'ch3-ch(br)-ch3', placeholder: 'Ej: CH₃–CH(Br)–CH₃', exp: 'Cadena de 3 carbonos con el sustituyente bromo en el carbono 2: CH₃–CH(Br)–CH₃.' }
+        ]
+      },
+      {
+        id: 'IIIB',
+        shortTitle: 'M-III.B: Carbonílicas y Carboxílicas',
+        unitTag: 'UNIDAD III • BLOQUE B • GRUPOS CARBONILO (C=O) Y CARBOXILO (–COOH)',
+        title: 'Módulo III.B: Aldehídos, Cetonas, Ácidos Carboxílicos y Ésteres',
+        desc: 'Grupo carbonilo terminal (–CHO) e intermedio (–CO–), máxima prioridad del ácido carboxílico (–COOH) y formación de ésteres (–COOR′).',
+        maxPts: 28,
+        theory: `
+          <div class="theory-block">
+            <h4>1. Aldehídos (R–CHO) y Cetonas (R–CO–R′)</h4>
+            <ul>
+              <li><strong>Aldehídos:</strong> El grupo carbonilo (<code>C=O</code>) está en un <strong>carbono terminal (C-1)</strong>. Sufijo <strong>-al</strong> (ej. <em>propanal</em>). Como grupo secundario se nombra <strong>formil-</strong> u <strong>oxo-</strong>.</li>
+              <li><strong>Cetonas:</strong> El grupo carbonilo está en un <strong>carbono secundario intermedio</strong>. Sufijo <strong>-ona</strong> (ej. <em>propanona</em>, <em>butan-2-ona</em>). Como grupo secundario recibe el prefijo <strong>oxo-</strong>.</li>
+            </ul>
+          </div>
+          <div class="theory-block">
+            <h4>2. Ácidos Carboxílicos (R–COOH) — Máxima Jerarquía</h4>
+            <p>Ocupan el <strong>1.er lugar absoluto en la tabla IUPAC</strong>. Se nombran anteponiendo la palabra <strong>Ácido</strong> y cambiando la terminación <em>-o</em> por <strong>-oico</strong> (ej. <em>ácido etanoico</em>, <em>ácido 2-hidroxi-4-oxopentanoico</em>).</p>
+          </div>
+          <div class="theory-block">
+            <h4>3. Ésteres (R–COOR′) y Esterificación de Fischer</h4>
+            <div class="formula-box">Ácido Carboxílico + Alcohol ⇄ Éster + Agua<br>Nombre IUPAC: [Alcanoato de alquilo] → Ej: Etanoato de metilo (CH₃–COO–CH₃)</div>
+          </div>
+        `,
+        labConfig: {
+          options: [
+            { key: 'ester1', label: 'Reactor: Ácido Etanoico + Metanol', prop: 'CH₃–COOH + CH₃–OH ⇄ CH₃–COO–CH₃ + H₂O', detail: 'Producto: Etanoato de metilo (acetato de metilo) + Agua. Reacción reversible catalizada por H₂SO₄.' },
+            { key: 'ester2', label: 'Reactor: Ácido Butanoico + Etanol', prop: 'CH₃CH₂CH₂–COOH + CH₃CH₂–OH ⇄ CH₃CH₂CH₂–COOCH₂CH₃ + H₂O', detail: 'Producto: Butanoato de etilo (aroma característico a piña).' },
+            { key: 'poli', label: 'Polifuncional: Ácido 2-hidroxi-4-oxopentanoico', prop: 'CH₃–CO–CH₂–CH(OH)–COOH', detail: 'Prioridad: –COOH (C1, sufijo -oico) > –CO– (C4, prefijo oxo-) > –OH (C2, prefijo hidroxi-).' }
+          ]
+        },
+        questions: [
+          { id: 'u3bq1', dir: 'Sentido A • Jerarquía Polifuncional', type: 'mcq', pts: 9, q: 'En el compuesto CH₃–CO–CH₂–COOH, ¿qué función es principal y cómo se nombra el otro grupo?', opts: ['Cetona principal; –COOH como carboxi-', 'Ácido carboxílico principal; –CO– como 3-oxo-', 'Aldehído principal; –CO– como formil-', 'Éster principal; –OH como hidroxi-'], ans: 1, exp: 'El ácido carboxílico (C1) tiene máxima jerarquía (ácido ...-butanoico) y el carbonilo en C3 se nombra con el prefijo 3-oxo- (ácido 3-oxobutanoico).' },
+          { id: 'u3bq2', dir: 'Sentido A • Nomenclatura de Ésteres', type: 'mcq', pts: 9, q: '¿Cuál es el nombre IUPAC del éster CH₃–CH₂–COO–CH₃?', opts: ['Metanoato de propilo', 'Propanoato de metilo', 'Butanoato de metilo', 'Ácido propanoico'], ans: 1, exp: 'La parte ácida tiene 3 carbonos (propanoato) y el radical unido al oxígeno es metilo: propanoato de metilo.' },
+          { id: 'u3bq3', dir: 'Sentido B • Nombre → Fórmula Semidesarrollada', type: 'build', pts: 10, q: 'Escribe la fórmula semidesarrollada de la butanona (butan-2-ona):', keys: ['CH₃', 'CO', 'CH₂', '–'], answerNorm: 'ch3-co-ch2-ch3', placeholder: 'Ej: CH₃–CO–CH₂–CH₃', exp: 'Cetona de 4 carbonos con el grupo carbonilo en el carbono 2: CH₃–CO–CH₂–CH₃.' }
+        ]
+      },
+      {
+        id: 'IIIC',
+        shortTitle: 'M-III.C: Funciones Nitrogenadas',
+        unitTag: 'UNIDAD III • BLOQUE C • AMINAS, AMIDAS Y NITRILOS',
+        title: 'Módulo III.C: Aminas, Amidas y Nitrilos',
+        desc: 'Derivados del amoniaco (1°, 2°, 3°), amidas con locantes N- y N,N-, nitrilos (–C≡N) y tabla completa de jerarquía IUPAC.',
+        maxPts: 28,
+        theory: `
+          <div class="theory-block">
+            <h4>1. Aminas (R–NH₂, R₂NH, R₃N)</h4>
+            <p>Derivadas del <code>NH₃</code> por sustitución de hidrógenos: <strong>1°</strong> (<code>R–NH₂</code>), <strong>2°</strong> (<code>R–NH–R′</code>) y <strong>3°</strong> (<code>R–N(R′)R″</code>). En aminas asimétricas se usa el localizador en cursiva <strong>N-</strong> para los grupos unidos al nitrógeno (ej. <em>N-etil-N-metilpropan-1-amina</em>). Como grupo secundario se nombra <strong>amino-</strong>.</p>
+          </div>
+          <div class="theory-block">
+            <h4>2. Amidas (R–CO–NH₂) y Nitrilos (R–C≡N)</h4>
+            <ul>
+              <li><strong>Amidas:</strong> El carbonilo está unido directamente al nitrógeno. Sufijo <strong>-amida</strong> (ej. <em>N-metilpropanamida</em>). Como sustituyente: <strong>carbamoil-</strong>.</li>
+              <li><strong>Nitrilos:</strong> Grupo ciano (<code>–C≡N</code>) en C-1. Sufijo <strong>-nitrilo</strong> (ej. <em>butanonitrilo</em>). Como sustituyente: <strong>ciano-</strong>.</li>
+            </ul>
+          </div>
+          <div class="theory-block">
+            <h4>3. Jerarquía IUPAC Completa (11 Órdenes)</h4>
+            <div class="formula-box">1° Ácido (-oico) &gt; 2° Éster (-oato) &gt; 3° Amida (-amida) &gt; 4° Nitrilo (-nitrilo) &gt; 5° Aldehído (-al) &gt; 6° Cetona (-ona) &gt; 7° Alcohol (-ol) &gt; 8° Amina (-amina) &gt; 9° Éter &gt; 10° = / ≡ &gt; 11° Halógenos</div>
+          </div>
+        `,
+        labConfig: {
+          options: [
+            { key: 'amina3', label: 'N-etil-N-metilpropan-1-amina', prop: 'CH₃–CH₂–CH₂–N(CH₃)–CH₂–CH₃', detail: 'Amina terciaria (3°). Cadena principal: propan-1-amina; sustituyentes sobre N: N-etil y N-metil.' },
+            { key: 'amida', label: '4-cloro-N,N-dimetilbutanamida', prop: 'CH₃–CH(Cl)–CH₂–CO–N(CH₃)₂', detail: 'Amida terciaria con C-1 en el grupo –CO–N– y dos metilos en el nitrógeno (N,N-dimetil).' },
+            { key: 'ciano', label: 'Ácido 3-cianopropanoico', prop: 'N≡C–CH₂–CH₂–COOH', detail: 'El ácido carboxílico (1°) vence al nitrilo (4°), por lo que el grupo –C≡N pasa a prefijo 3-ciano-.' }
+          ]
+        },
+        questions: [
+          { id: 'u3cq1', dir: 'Sentido A • Locantes sobre el Nitrógeno', type: 'mcq', pts: 9, q: '¿Cuál es el nombre IUPAC correcto para CH₃–CH₂–CO–NH–CH₃?', opts: ['N-metilpropanamida', 'N-etilacetamida', 'Butanamida', '1-metilpropanamina'], ans: 0, exp: 'Cadena principal de 3 carbonos con grupo amida (propanamida) y un grupo metilo unido al nitrógeno (N-metil).' },
+          { id: 'u3cq2', dir: 'Sentido A • Prioridad entre Nitrogenadas', type: 'mcq', pts: 9, q: 'En el compuesto H₂N–CH₂–CH₂–CH(CH₃)–C≡N, ¿qué función tiene mayor prioridad IUPAC?', opts: ['La amina (–NH₂)', 'El nitrilo (–C≡N)', 'Ambos tienen igual prioridad', 'Ninguno es grupo funcional'], ans: 1, exp: 'El nitrilo (4.º orden) tiene prioridad sobre la amina (8.º orden), nombrándose 4-amino-2-metilbutanonitrilo.' },
+          { id: 'u3cq3', dir: 'Sentido B • Nombre → Fórmula Semidesarrollada', type: 'build', pts: 10, q: 'Construye la fórmula semidesarrollada del propanonitrilo:', keys: ['CH₃', 'CH₂', 'C≡N', '–'], answerNorm: 'ch3-ch2-c≡n', placeholder: 'Ej: CH₃–CH₂–C≡N', exp: 'Cadena de 3 carbonos donde el carbono 1 forma el triple enlace con el nitrógeno: CH₃–CH₂–C≡N.' }
+        ]
+      },
+      {
+        id: 'EXAM',
+        shortTitle: '🏆 Autoevaluación U-III',
+        unitTag: 'EVALUACIÓN INTEGRADORA • UNIDAD III',
+        title: 'Autoevaluación Integradora — Unidad III',
+        desc: 'Reto integrador sobre derivados halogenados, funciones oxigenadas (1° y 2°) y funciones nitrogenadas (16 puntos).',
+        maxPts: 16,
+        isExam: true,
+        questions: [
+          { id: 'u3e1', dir: 'Integradora U-III • Bloque A', type: 'mcq', pts: 4, q: '¿Qué prefijo se utiliza cuando el grupo –OH actúa como función secundaria frente a un ácido carboxílico?', opts: ['oxo-', 'formil-', 'hidroxi-', 'alcoxi-'], ans: 2, exp: 'Cuando hay un grupo de mayor jerarquía, el –OH se nombra como sustituyente hidroxi-.' },
+          { id: 'u3e2', dir: 'Integradora U-III • Bloque B', type: 'mcq', pts: 4, q: '¿Qué reactivos producen el éster etanoato de etilo mediante esterificación de Fischer?', opts: ['Ácido metanoico + etanol', 'Ácido etanoico + etanol', 'Etanal + metanol', 'Propanona + agua'], ans: 1, exp: 'El ácido etanoico (2 C) y el etanol (2 C) condensan formando etanoato de etilo y agua.' },
+          { id: 'u3e3', dir: 'Integradora U-III • Bloque C', type: 'mcq', pts: 4, q: 'En la jerarquía IUPAC, ¿cuál de los siguientes grupos funcionales tiene MAYOR prioridad?', opts: ['Cetona (–CO–)', 'Alcohol (–OH)', 'Amida (–CONH₂)', 'Amina (–NH₂)'], ans: 2, exp: 'Las amidas (3.º) superan a aldehídos, cetonas (6.º), alcoholes (7.º) y aminas (8.º).' },
+          { id: 'u3e4', dir: 'Integradora U-III • Bloque C', type: 'mcq', pts: 4, q: '¿Cómo se clasifica la amina (CH₃)₃N (trimetilamina)?', opts: ['Amina primaria (1°)', 'Amina secundaria (2°)', 'Amina terciaria (3°)', 'Amida primaria'], ans: 2, exp: 'El átomo de nitrógeno está unido a 3 radicales metilo y carece de hidrógenos, por lo que es una amina terciaria (3°).' }
+        ]
+      }
+    ];
+
+    const state = {
+      activeTab: 'IIIA',
+      stage: 'theory',
+      labChoice: { IIIA: 'alc1', IIIB: 'ester1', IIIC: 'amina3' },
+      answers: JSON.parse(safeStorage.get('quimlab_u3_answers_v1') || '{}'),
+      student: JSON.parse(safeStorage.get('quimlab_student_v1') || 'null'),
+      tutor: JSON.parse(safeStorage.get('quimlab_tutor_v1') || 'null'),
+      gasUrl: safeStorage.get('quimlab_gas_url_v1') || DEFAULT_GAS_URL,
+      resources: [
+        { id: 'u3-cm-01', modulo: 'IIIA', titulo: 'Clase Magistral Interactiva — Unidad III', subtitulo: 'Visualizador completo con 6 pestañas interactivas: Jerarquía IUPAC, Oxigenadas, Reactor de Esterificación y Nitrogenadas.', tipo: 'app_html', url: CLASE_MAGISTRAL_URL, autor: 'Prof. Jesús Pulido V.' }
+      ],
+      cloudStudents: [],
+      statusMsg: ''
+    };
+
+    function saveLocalProgress() {
+      safeStorage.set('quimlab_u3_answers_v1', JSON.stringify(state.answers));
+    }
+
+    function generateCodeFromCedula(rawCedula) {
+      const digits = String(rawCedula || '').replace(/\D/g, '');
+      if (digits.length < 5) return '';
+      let sum = 0;
+      for (let i = 0; i < digits.length; i++) sum += Number(digits[i]) * (i + 3);
+      return `QL-${digits}-${sum % 10}`;
+    }
+
+    function getModuleScore(modId) {
+      const mod = U3_MODULES.find(m => m.id === modId);
+      if (!mod) return 0;
+      let pts = 0;
+      mod.questions.forEach(q => {
+        if (state.answers[q.id] && state.answers[q.id].ok) pts += q.pts;
+      });
+      return Math.min(pts, mod.maxPts);
+    }
+
+    function getTotalScore() {
+      let total = 0;
+      U3_MODULES.forEach(m => { total += getModuleScore(m.id); });
+      return Math.min(100, total);
+    }
+
+    function applyTheme() {
+      const t = U3_THEMES[state.activeTab] || U3_THEMES['IIIA'];
+      document.documentElement.style.setProperty('--bg-module', t.bg);
+      document.documentElement.style.setProperty('--accent', t.accent);
+      document.documentElement.style.setProperty('--accent-dark', t.dark);
+      document.documentElement.style.setProperty('--accent-soft', t.soft);
+    }
+
+    async function syncU3ScoreToCloud() {
+      if (!state.student || !state.gasUrl) return;
+      try {
+        await fetch(state.gasUrl, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'updateProgress',
+            codigo: state.student.codigo,
+            dominioU3: getTotalScore(),
+            autoEvalU3: getModuleScore('EXAM')
+          })
+        });
+      } catch (e) {}
+    }
+
+    function openResourceViewer(title, url) {
+      const root = document.getElementById('viewerRoot');
+      root.innerHTML = `
+        <div class="viewer-fullscreen">
+          <div class="viewer-bar">
+            <button class="btn btn-primary" onclick="closeResourceViewer()">← Volver a Unidad III</button>
+            <div class="viewer-title">${title}</div>
+            <a class="btn btn-soft" href="${url}" target="_blank" rel="noopener">↗ Abrir fuera</a>
+          </div>
+          <iframe class="viewer-frame" src="${url}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      `;
+    }
+
+    function closeResourceViewer() {
+      document.getElementById('viewerRoot').innerHTML = '';
+    }
+
+    function openModal(html) {
+      document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal-box">${html}</div></div>`;
+    }
+
+    function closeModal() {
+      document.getElementById('modalRoot').innerHTML = '';
+    }
+
+    function openManualModal() {
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">📖 Manual — QuimLab: Unidad III</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <div class="theory-block">
+          <h4>1. Clase Magistral y Bloques III.A, III.B, III.C</h4>
+          <p>Comienza explorando <strong>🎓 Clase Magistral</strong> al inicio de la barra de módulos para obtener una visión interactiva panorámica, y luego avanza por los bloques <strong>M-III.A</strong>, <strong>M-III.B</strong>, <strong>M-III.C</strong> y la <strong>Autoevaluación U-III</strong>.</p>
+        </div>
+        <div class="theory-block">
+          <h4>2. Código Único con Unidades I y II</h4>
+          <p>Tu mismo código estudiantil generado por <strong>Cédula</strong> (<code>QL-CÉDULA-DÍGITO</code>) sincroniza automáticamente tu calificación de Unidad III con tu docente.</p>
+        </div>
+      `);
+    }
+
+    function openTableIupacModal() {
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">🧬 Tabla Maestra de Jerarquía IUPAC</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <table class="data-table">
+          <tr><th>Orden</th><th>Función</th><th>Grupo</th><th>Sufijo</th><th>Prefijo</th></tr>
+          <tr><td>1°</td><td>Ácido Carboxílico</td><td>–COOH</td><td>ácido ...-oico</td><td>carboxi-</td></tr>
+          <tr><td>2°</td><td>Éster</td><td>–COOR′</td><td>...-oato de ...-ilo</td><td>alcoxicarbonil-</td></tr>
+          <tr><td>3°</td><td>Amida</td><td>–CONH₂</td><td>...-amida</td><td>carbamoil-</td></tr>
+          <tr><td>4°</td><td>Nitrilo</td><td>–C≡N</td><td>...-nitrilo</td><td>ciano-</td></tr>
+          <tr><td>5°</td><td>Aldehído</td><td>–CHO</td><td>...-al</td><td>formil- / oxo-</td></tr>
+          <tr><td>6°</td><td>Cetona</td><td>–CO–</td><td>...-ona</td><td>oxo-</td></tr>
+          <tr><td>7°</td><td>Alcohol / Fenol</td><td>–OH</td><td>...-ol</td><td>hidroxi-</td></tr>
+          <tr><td>8°</td><td>Amina</td><td>–NH₂</td><td>...-amina</td><td>amino-</td></tr>
+          <tr><td>9°</td><td>Éter</td><td>–O–R′</td><td>alcoxi-...</td><td>alcoxi-</td></tr>
+          <tr><td>10°</td><td>Alqueno / Alquino</td><td>= / ≡</td><td>...-eno / -ino</td><td>—</td></tr>
+          <tr><td>11°</td><td>Halógenos</td><td>–F, –Cl, –Br, –I</td><td>—</td><td>halo-</td></tr>
+        </table>
+      `);
+    }
+
+    function openGuideModal() {
+      const mod = U3_MODULES.find(m => m.id === state.activeTab) || U3_MODULES[0];
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">🧑‍🏫 Guía Táctica — ${mod.shortTitle}</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <div class="theory-block">
+          <h4>Pasos Clave para Compuestos Polifuncionales</h4>
+          <ul>
+            <li>Identifica primero el <strong>grupo funcional de mayor jerarquía</strong> (define el sufijo final y el carbono 1).</li>
+            <li>Todos los demás grupos funcionales presentes pasan automáticamente a nombrarse como <strong>prefijos secundarios</strong> en orden alfabético.</li>
+            <li>En aminas y amidas sustituidas en el nitrógeno, usa siempre los locantes <strong>N-</strong> o <strong>N,N-</strong>.</li>
+          </ul>
+        </div>
+      `);
+    }
+
+    function openGeminiBridgeModal() {
+      const mod = U3_MODULES.find(m => m.id === state.activeTab) || U3_MODULES[0];
+      const isPractice = state.stage === 'trainer' || mod.isExam;
+      const basePrompt = isPractice
+        ? `Actúa como tutor socrático de Química Orgánica (Unidad III, 5.º año). Estoy practicando "${mod.title}". Guíame con pistas sobre la jerarquía IUPAC sin darme la respuesta directa. Mi duda es: `
+        : `Actúa como profesor de Química Orgánica (Unidad III, 5.º año). Estoy estudiando "${mod.title}" (${mod.desc}). Explícame con claridad y un ejemplo paso a paso: `;
+
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">✨ Asistente Puente con Gemini</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <textarea id="geminiU3Query" class="text-input" rows="3" placeholder="Escribe tu consulta sobre funciones oxigenadas o nitrogenadas..."></textarea>
+        <button class="btn btn-primary" style="width:100%;" onclick="copyAndOpenGemini(\`${basePrompt.replace(/`/g, '')}\`)">📋 Copiar consulta y abrir Gemini ✨</button>
+      `);
+    }
+
+    function copyAndOpenGemini(prefix) {
+      const q = (document.getElementById('geminiU3Query')?.value || '').trim();
+      try { navigator.clipboard.writeText(prefix + (q || 'Explica los conceptos principales de este bloque.')); } catch (e) {}
+      window.open('https://gemini.google.com/app', '_blank', 'noopener');
+    }
+
+    function openStudentModal() {
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">👤 Ingresar con Cédula</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.82rem;color:#475569;">Ingresa tu <strong>Cédula</strong> para usar tu mismo código <code>QL-...</code> de Unidades I y II y sincronizar tu nota de Unidad III.</p>
+        <input id="u3CedulaInput" class="text-input" placeholder="Número de Cédula (ej. 31456789)" />
+        <button class="btn btn-primary" style="width:100%;" onclick="u3StudentLogin()">🔓 Ingresar</button>
+      `);
+    }
+
+    function u3StudentLogin() {
+      const raw = document.getElementById('u3CedulaInput')?.value || '';
+      const code = raw.toUpperCase().startsWith('QL-') ? raw.toUpperCase().trim() : generateCodeFromCedula(raw);
+      if (!code) return;
+      state.student = { codigo: code, cedula: raw.replace(/\D/g, ''), nombre: 'Estudiante ' + code, institucion: 'QuimLab', anio: '5.º Año', seccion: 'A' };
+      safeStorage.set('quimlab_student_v1', JSON.stringify(state.student));
+      syncU3ScoreToCloud();
+      closeModal();
+      renderApp();
+    }
+
+    function openTutorPinModal() {
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">🔐 Acceso Docente</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <input id="u3TutorPin" type="password" class="text-input" placeholder="PIN Docente (ej. 1234)" />
+        <button class="btn btn-primary" style="width:100%;" onclick="u3VerifyTutor()">🔓 Entrar</button>
+      `);
+    }
+
+    function u3VerifyTutor() {
+      const pin = (document.getElementById('u3TutorPin')?.value || '').trim();
+      if (!pin) return;
+      state.tutor = { nombre: pin === '1234' ? 'Prof. Jesús Pulido V.' : 'Docente Asociado', pin, rol: pin === '1234' ? 'MAESTRO' : 'TUTOR' };
+      safeStorage.set('quimlab_tutor_v1', JSON.stringify(state.tutor));
+      state.activeTab = 'bank';
+      closeModal();
+      renderApp();
+    }
+
+    function selectAnswerMcq(qId, optIdx, correctIdx) {
+      state.answers[qId] = { ok: optIdx === correctIdx, chosen: optIdx };
+      saveLocalProgress();
+      syncU3ScoreToCloud();
+      renderApp();
+    }
+
+    function insertChemKey(inputId, token) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.value += token;
+      el.focus();
+    }
+
+    function checkBuildAnswer(qId, expectedNorm) {
+      const el = document.getElementById('input_' + qId);
+      if (!el) return;
+      const clean = el.value.toLowerCase().replace(/\s+/g, '').replace(/—|−/g, '-');
+      const ok = clean === expectedNorm.toLowerCase().replace(/\s+/g, '').replace(/—|−/g, '-');
+      state.answers[qId] = { ok, text: el.value };
+      saveLocalProgress();
+      syncU3ScoreToCloud();
+      renderApp();
+    }
+
+    function resetU3Progress() {
+      state.answers = {};
+      saveLocalProgress();
+      syncU3ScoreToCloud();
+      renderApp();
+    }
+
+    function renderApp() {
+      applyTheme();
+      const totalPts = getTotalScore();
+      const isTutor = Boolean(state.tutor);
+      const activeMod = U3_MODULES.find(m => m.id === state.activeTab) || U3_MODULES[0];
+
+      document.getElementById('app').innerHTML = `
+        <div class="container">
+          <!-- Portada Pastel Unidad III (sin texto superior y título en dos líneas) -->
+          <header class="hero-card">
+            <h1 class="hero-title-main">⚗️ QuimLab: Unidad III</h1>
+            <span class="hero-title-sub">Funciones Oxigenadas y Nitrogenadas</span>
+            <div class="hero-credits">
+              Diseño y Creación Didáctica con IA por:
+              <strong>Producciones e Inversiones Sathya</strong>
+              <span class="author-line">Prof. Jesús Pulido V. - Tlfs. 0424-728.3199 / 0416-291.6426</span>
+            </div>
+
+            <div class="progress-strip">
+              <div class="progress-info">
+                <div class="progress-top">
+                  <span>🏆 Dominio U-III: ${totalPts} / 100</span>
+                  <span>${totalPts}%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${totalPts}%"></div>
+                </div>
+              </div>
+              <button class="btn btn-danger-soft" onclick="resetU3Progress()">🔄 Reiniciar</button>
+              <button class="btn btn-primary" onclick="openManualModal()">📖 Manual</button>
+            </div>
+
+            <div class="identity-strip">
+              ${isTutor ? `
+                <div class="identity-text">
+                  <strong>👩‍🏫 Sesión Docente: ${state.tutor.nombre}</strong><br>
+                  Gestión de Recursos Unidad III activa.
+                </div>
+                <div class="identity-actions">
+                  <button class="btn btn-soft" onclick="state.tutor=null;safeStorage.remove('quimlab_tutor_v1');state.activeTab='IIIA';renderApp()">Cerrar sesión</button>
+                </div>
+              ` : state.student ? `
+                <div class="identity-text">
+                  <strong>🎓 ${state.student.nombre} (${state.student.codigo})</strong><br>
+                  Sincronizado con Unidades I y II.
+                </div>
+                <div class="identity-actions">
+                  <button class="btn btn-soft" onclick="state.student=null;safeStorage.remove('quimlab_student_v1');renderApp()">Salir</button>
+                </div>
+              ` : `
+                <div class="identity-text">
+                  <strong>🎓 Modo Invitado</strong> (Unidad III)<br>
+                  Ingresa con tu <strong>Cédula</strong> para usar tu mismo código <code>QL-...</code> de Unidades I y II.
+                </div>
+                <div class="identity-actions">
+                  <button class="btn btn-primary" onclick="openStudentModal()">👤 Ingresar con Cédula</button>
+                  <button class="btn btn-tutor" onclick="openTutorPinModal()">🔐 Docente</button>
+                </div>
+              `}
+            </div>
+          </header>
+
+          <!-- Botón negro "⬅️ Ir a Unidades I y II" justo encima de los selectores de módulos -->
+          <div class="nav-return-row">
+            <a href="index.html" class="btn-back-u12">⬅️ Ir a Unidades I y II</a>
+          </div>
+
+          <!-- Fila de Módulos: Clase Magistral al principio + M-III.A, M-III.B, M-III.C + Autoevaluación -->
+          <nav class="tabs-scroll" aria-label="Módulos Unidad III">
+            <button class="tab-pill masterclass-pill" onclick="openResourceViewer('Clase Magistral Interactiva — Unidad III', '${CLASE_MAGISTRAL_URL}')">
+              <span>🎓 Clase Magistral</span>
+            </button>
+
+            ${U3_MODULES.map(m => `
+              <button class="tab-pill ${state.activeTab === m.id ? 'active' : ''}" onclick="state.activeTab='${m.id}';renderApp()">
+                <span>${m.shortTitle}</span>
+                <span class="badge-pts">${getModuleScore(m.id)}/${m.maxPts}</span>
+              </button>
+            `).join('')}
+
+            ${isTutor ? `
+              <button class="tab-pill ${state.activeTab === 'bank' ? 'active' : ''}" onclick="state.activeTab='bank';renderApp()">
+                <span>📂 Banco de Recursos</span>
+              </button>
+            ` : ''}
+          </nav>
+
+          ${state.activeTab === 'bank' && isTutor ? `
+            <div class="module-header-card">
+              <span class="unit-tag">GESTIÓN DOCENTE • UNIDAD III</span>
+              <h2 class="module-title">📂 Banco de Recursos — Unidad III</h2>
+              <p class="module-desc">Gestiona los simuladores y guías de Unidad III o regresa a <a href="index.html">Unidades I y II</a> para el directorio completo de estudiantes.</p>
+              <button class="btn btn-primary" onclick="openResourceViewer('Clase Magistral Interactiva — Unidad III', '${CLASE_MAGISTRAL_URL}')">🎓 Abrir Clase Magistral Unidad III</button>
+            </div>
+          ` : `
+            <section class="module-header-card">
+              <span class="unit-tag">${activeMod.unitTag}</span>
+              <h2 class="module-title">${activeMod.title}</h2>
+              <p class="module-desc">${activeMod.desc}</p>
+
+              ${!activeMod.isExam ? `
+                <div class="stage-switcher">
+                  <button class="stage-btn ${state.stage === 'theory' ? 'active' : ''}" onclick="state.stage='theory';renderApp()">
+                    <span>📚 Bases</span><span>Conceptuales</span>
+                  </button>
+                  <button class="stage-btn ${state.stage === 'lab' ? 'active' : ''}" onclick="state.stage='lab';renderApp()">
+                    <span>🔬 Laboratorio</span><span>Interactivo</span>
+                  </button>
+                  <button class="stage-btn ${state.stage === 'trainer' ? 'active' : ''}" onclick="state.stage='trainer';renderApp()">
+                    <span>🎯 Entrenador</span><span>Bidireccional</span>
+                  </button>
+                </div>
+              ` : ''}
+            </section>
+
+            ${(!activeMod.isExam && state.stage === 'theory') ? `
+              <div class="content-card">
+                <div class="content-banner">
+                  <span>📚 Bases Conceptuales • Desliza para estudiar</span>
+                  <span class="sub">Química 2 (Unidad III)</span>
+                </div>
+                <div class="content-body">${activeMod.theory}</div>
+              </div>
+            ` : ''}
+
+            ${(!activeMod.isExam && state.stage === 'lab' && activeMod.labConfig) ? (() => {
+              const selKey = state.labChoice[activeMod.id] || activeMod.labConfig.options[0].key;
+              const item = activeMod.labConfig.options.find(o => o.key === selKey) || activeMod.labConfig.options[0];
+              return `
+                <div class="content-card">
+                  <div class="content-banner">
+                    <span>🔬 Laboratorio Conceptual Interactivo</span>
+                    <span class="sub">Explora cada función</span>
+                  </div>
+                  <div class="content-body">
+                    <div class="lab-controls">
+                      ${activeMod.labConfig.options.map(o => `
+                        <button class="lab-chip ${o.key === item.key ? 'active' : ''}" onclick="state.labChoice['${activeMod.id}']='${o.key}';renderApp()">${o.label}</button>
+                      `).join('')}
+                    </div>
+                    <div class="lab-display">
+                      <h4 style="margin:0 0 8px;color:var(--accent-dark);">${item.label}</h4>
+                      <div class="formula-box">${item.prop}</div>
+                      <p style="margin:6px 0 0;font-size:0.86rem;">${item.detail}</p>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })() : ''}
+
+            ${(activeMod.isExam || state.stage === 'trainer') ? `
+              <div class="content-card">
+                <div class="content-banner">
+                  <span>${activeMod.isExam ? '🏆 Autoevaluación Unidad III (16 pts)' : `🎯 Entrenador Bidireccional (${activeMod.maxPts} pts)`}</span>
+                  <span class="sub">Puntaje: ${getModuleScore(activeMod.id)}/${activeMod.maxPts}</span>
+                </div>
+                <div class="content-body">
+                  ${activeMod.questions.map((q, idx) => {
+                    const prev = state.answers[q.id];
+                    return `
+                      <div class="quiz-card">
+                        <span class="quiz-dir">${q.dir} • ${q.pts} pts</span>
+                        <p class="quiz-q">${idx + 1}. ${q.q}</p>
+                        ${q.type === 'mcq' ? q.opts.map((opt, oIdx) => {
+                          let cls = 'opt-btn';
+                          if (prev) {
+                            if (oIdx === q.ans) cls += ' correct';
+                            else if (prev.chosen === oIdx) cls += ' wrong';
+                          }
+                          return `<button class="${cls}" onclick="selectAnswerMcq('${q.id}', ${oIdx}, ${q.ans})">${opt}</button>`;
+                        }).join('') : `
+                          <div class="chem-keyboard">
+                            ${q.keys.map(k => `<button type="button" class="key-btn" onclick="insertChemKey('input_${q.id}', '${k}')">${k}</button>`).join('')}
+                          </div>
+                          <input id="input_${q.id}" class="text-input" value="${prev ? (prev.text || '') : ''}" placeholder="${q.placeholder}" />
+                          <button class="btn btn-primary" onclick="checkBuildAnswer('${q.id}', '${q.answerNorm}')">✔️ Verificar Construcción</button>
+                        `}
+                        ${prev ? `<div class="feedback-box ${prev.ok ? 'feedback-ok' : 'feedback-err'}">${prev.ok ? '✅ ¡Correcto! ' : '❌ Revisa: '}${q.exp}</div>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          `}
+        </div>
+
+        <div class="bottom-dock">
+          <button class="dock-btn" onclick="openTableIupacModal()">🧬 Tabla IUPAC</button>
+          <button class="dock-btn ai-center" onclick="openGeminiBridgeModal()">✨ Tutor IA</button>
+          <button class="dock-btn" onclick="openGuideModal()">🧑‍🏫 Guía</button>
+        </div>
+      `;
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
