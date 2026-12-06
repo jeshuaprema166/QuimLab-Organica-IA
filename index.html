@@ -1022,6 +1022,28 @@
       document.getElementById('viewerRoot').innerHTML = '';
     }
 
+    function navigateToUnit3() {
+      const isHostedWeb = /^https?:$/i.test(window.location.protocol) && window.origin !== 'null';
+      if (isHostedWeb) {
+        window.location.href = 'unidad3.html';
+        return;
+      }
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">🧪 Conexión con Unidad III</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <div class="theory-block">
+          <h4>Estás en la Vista Previa de Gemini Canvas</h4>
+          <p>En el entorno de prueba de Gemini cada archivo (<code>index.html</code> y <code>unidad3.html</code>) se ejecuta en una ventana aislada, por lo que el navegador bloquea el salto directo entre archivos locales.</p>
+          <ul>
+            <li><strong>Para ver Unidad III aquí ahora:</strong> selecciona el archivo <strong>«QuimLab Unidad III»</strong> en el menú superior de archivos de Canvas.</li>
+            <li><strong>En tu sitio web GitHub Pages:</strong> al subir ambos archivos (<code>index.html</code> y <code>unidad3.html</code>) a tu repositorio <code>QuimLab-Organica-IA</code>, este botón abrirá Unidad III en la misma pestaña manteniendo tu sesión y tu código de Cédula activos.</li>
+          </ul>
+        </div>
+      `);
+    }
+
     function openModal(html) {
       document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal-box">${html}</div></div>`;
     }
@@ -1673,7 +1695,7 @@
               </button>
             `).join('')}
 
-            <a href="unidad3.html" class="tab-pill unit3-link">🧪 Ir a Unidad III ➡️</a>
+            <button type="button" class="tab-pill unit3-link" onclick="navigateToUnit3()">🧪 Ir a Unidad III ➡️</button>
 
             <button class="tab-pill ${state.activeTab === 6 ? 'active' : ''}" onclick="state.activeTab=6;renderApp()">
               <span>🏆 Autoevaluación</span>
