@@ -751,6 +751,111 @@
       document.getElementById('viewerRoot').innerHTML = '';
     }
 
+    function navigateToUnits12() {
+      const isHostedWeb = /^https?:$/i.test(window.location.protocol) && window.origin !== 'null';
+      if (isHostedWeb) {
+        window.location.href = 'index.html';
+        return;
+      }
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">⚗️ Regreso a Unidades I y II</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <div class="theory-block">
+          <h4>Estás en la Vista Previa de Gemini Canvas</h4>
+          <p>En el visor previo de Gemini cada archivo se ejecuta por separado.</p>
+          <ul>
+            <li><strong>Para volver aquí ahora:</strong> elige <strong>«QuimLab Unidades I y II»</strong> en el selector superior de archivos de Canvas.</li>
+            <li><strong>En tu sitio web GitHub Pages:</strong> al tener <code>index.html</code> y <code>unidad3.html</code> en tu repositorio <code>QuimLab-Organica-IA</code>, este botón regresará directamente a las Unidades I y II conservando tu progreso.</li>
+          </ul>
+        </div>
+      `);
+    }
+
+    function openMasterclassViewer() {
+      const root = document.getElementById('viewerRoot');
+      const masterHtml = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:#F3F6FB;color:#0F172A;padding-bottom:28px;line-height:1.5}
+  .hdr{background:linear-gradient(135deg,#312E81,#4338CA 55%,#047857);color:#fff;padding:18px 14px;text-align:center}
+  .hdr h1{margin:4px 0;font-size:1.15rem;font-weight:900}
+  .hdr p{margin:0;font-size:.78rem;opacity:.92}
+  .wrap{max-width:880px;margin:0 auto;padding:12px}
+  .tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px}
+  .tab{flex:0 0 auto;border:1.5px solid #CBD5E1;background:#fff;border-radius:999px;padding:8px 13px;font-size:.78rem;font-weight:800;cursor:pointer}
+  .tab.act{background:#4F46E5;border-color:#4F46E5;color:#fff}
+  .card{background:#fff;border-radius:18px;padding:15px;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:.78rem}
+  th{background:#0F172A;color:#fff;padding:8px}
+  td{padding:7px 8px;border-bottom:1px solid #E2E8F0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}
+  .box{border-radius:13px;padding:11px;border:1.5px solid #E2E8F0;text-align:center;background:#F8FAFC}
+  .chem{font-family:monospace;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;padding:12px;font-size:.98rem;font-weight:800;text-align:center;margin:8px 0}
+  .note{background:#EEF2FF;border-left:4px solid #4F46E5;border-radius:10px;padding:10px 12px;font-size:.83rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .chip{border:1.5px solid #CBD5E1;background:#F8FAFC;border-radius:10px;padding:7px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
+  .chip.act{background:#EEF2FF;border-color:#4F46E5;color:#3730A3}
+  .opt{width:100%;text-align:left;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:11px;padding:10px 12px;font-size:.84rem;font-weight:700;margin-bottom:7px;cursor:pointer;display:block}
+  .opt.ok{background:#D1FAE5;border-color:#059669;color:#065F46}
+  .opt.err{background:#FEE2E2;border-color:#DC2626;color:#991B1B}
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>🎓 Clase Magistral Interactiva — Unidad III</h1>
+    <p>Funciones Oxigenadas y Nitrogenadas • Prof. Jesús Pulido V.</p>
+  </div>
+  <div class="wrap">
+    <div class="tabs" id="tbar"></div>
+    <div id="view"></div>
+  </div>
+  <script>
+    const TABS=['1. Jerarquía IUPAC','2. Oxigenadas 1°','3. Carbonilo y Carboxilo','4. Nitrogenadas','5. Práctica Rápida'];
+    const HIER=[['1.º','Ácido carboxílico','–COOH','ácido ...-oico','carboxi-'],['2.º','Éster','–COOR′','...-oato de ...-ilo','alcoxicarbonil-'],['3.º','Amida','–CONH₂','...-amida','carbamoil-'],['4.º','Nitrilo','–C≡N','...-nitrilo','ciano-'],['5.º','Aldehído','–CHO','...-al','formil- / oxo-'],['6.º','Cetona','–CO–','...-ona','oxo-'],['7.º','Alcohol / Fenol','–OH','...-ol','hidroxi-'],['8.º','Amina','–NH₂','...-amina','amino-'],['9.º','Éter','–O–R′','alcoxi-...','alcoxi-'],['10.º','Alqueno / Alquino','= / ≡','...-eno / -ino','—'],['11.º','Halógenos / Nitro','–X / –NO₂','(prefijo)','halo- / nitro-']];
+    const POLY=[{b:'–COOH + –CO– + –OH',f:'CH₃–CO–CH₂–CH(OH)–COOH',n:'Ácido 2-hidroxi-4-oxopentanoico',d:'Manda –COOH (1.º, C-1). Secundarios: 2-hidroxi y 4-oxo en orden alfabético.'},{b:'–CHO + –OH',f:'HO–CH₂–CH₂–CH₂–CHO',n:'4-hidroxibutanal',d:'El aldehído (5.º) supera al alcohol (7.º), fijando C-1 a la derecha.'},{b:'–CONH₂ + –NH₂',f:'H₂N–CH₂–CH₂–CONH₂',n:'3-aminopropanamida',d:'La amida (3.º) supera a la amina (8.º), que pasa a prefijo 3-amino-.'}];
+    const QUIZ=[{q:'1. Nombra según IUPAC: CH₃–CH₂–CO–N(CH₂CH₃)(CH₃)',o:['N-etil-N-metilpropanamida','N-metil-N-etilpropanamida','Propanamina'],a:0,e:'Sustituyentes sobre el nitrógeno en orden alfabético con locante N-.'},{q:'2. ¿Qué función tiene mayor prioridad IUPAC en CH₃–CO–CH₂–COOH?',o:['Cetona (–CO–)','Ácido carboxílico (–COOH)','Ambos por igual'],a:1,e:'El ácido carboxílico ocupa el 1.º orden absoluto en la jerarquía IUPAC.'},{q:'3. El producto de esterificación entre ácido etanoico y metanol es:',o:['Etanoato de metilo + H₂O','Metanoato de etilo + H₂O','Propanona + H₂O'],a:0,e:'CH₃COOH + CH₃OH ⇌ CH₃COOCH₃ (etanoato de metilo) + H₂O.'}];
+    let tab=0,pIdx=0,ac=1,al=0,ans={};
+    function r(){
+      document.getElementById('tbar').innerHTML=TABS.map((t,i)=>'<button class="tab '+(tab===i?'act':'')+'" onclick="tab='+i+';r()">'+t+'</button>').join('');
+      const v=document.getElementById('view');
+      if(tab===0){
+        const p=POLY[pIdx];
+        v.innerHTML='<div class="card"><h3>Tabla Maestra de Jerarquía IUPAC (11 Órdenes)</h3><div style="overflow-x:auto"><table><tr><th>Orden</th><th>Función</th><th>Grupo</th><th>Sufijo</th><th>Prefijo</th></tr>'+HIER.map(x=>'<tr><td><b>'+x[0]+'</b></td><td><b>'+x[1]+'</b></td><td><code>'+x[2]+'</code></td><td>'+x[3]+'</td><td><code>'+x[4]+'</code></td></tr>').join('')+'</table></div></div><div class="card"><h3>Analizador Polifuncional</h3><div class="chips">'+POLY.map((x,i)=>'<button class="chip '+(pIdx===i?'act':'')+'" onclick="pIdx='+i+';r()">'+x.b+'</button>').join('')+'</div><div class="chem">'+p.f+'</div><div class="note"><b>'+p.n+'</b><br>'+p.d+'</div></div>';
+      }else if(tab===1){
+        v.innerHTML='<div class="card"><h3>Funciones Oxigenadas de Enlace Simple (C–O) y Halógenos</h3><div class="grid"><div class="box"><b>Alcoholes (R–OH)</b><div class="chem">1°, 2° y 3°</div><small>Sufijo: -ol | Prefijo: hidroxi-<br>Forman puentes de hidrógeno.</small></div><div class="box"><b>Fenoles (Ar–OH)</b><div class="chem">C₆H₅–OH</div><small>–OH unido al anillo bencénico (C-1). Acidez débil.</small></div><div class="box"><b>Éteres (R–O–R′)</b><div class="chem">CH₃–O–CH₂CH₃</div><small>Metoxietano. Isómero de función del propan-1-ol.</small></div><div class="box"><b>Halogenuros (R–X)</b><div class="chem">–F, –Cl, –Br, –I</div><small>Siempre se nombran como prefijos halo-.</small></div></div></div>';
+      }else if(tab===2){
+        const acids=[['Ácido metanoico','H–COO','Metanoato'],['Ácido etanoico','CH₃–COO','Etanoato'],['Ácido propanoico','CH₃CH₂–COO','Propanoato']];
+        const alcs=[['Metanol','CH₃','metilo'],['Etanol','CH₂CH₃','etilo']];
+        v.innerHTML='<div class="card"><h3>Reactor Interactivo de Esterificación de Fischer</h3><div class="chips">'+acids.map((x,i)=>'<button class="chip '+(ac===i?'act':'')+'" onclick="ac='+i+';r()">'+x[0]+'</button>').join('')+'</div><div class="chips">'+alcs.map((x,i)=>'<button class="chip '+(al===i?'act':'')+'" onclick="al='+i+';r()">+ '+x[0]+'</button>').join('')+'</div><div class="chem">'+acids[ac][1]+'H + HO–'+alcs[al][1]+' ⇌ '+acids[ac][1]+'–'+alcs[al][1]+' + H₂O</div><div class="note"><b>Éster formado: '+acids[ac][2]+' de '+alcs[al][2]+' + Agua</b></div></div>';
+      }else if(tab===3){
+        v.innerHTML='<div class="card"><h3>Funciones Nitrogenadas: Aminas, Amidas y Nitrilos</h3><div class="grid"><div class="box"><b>Aminas (1°, 2°, 3°)</b><div class="chem">R–NH₂ / R₂NH / R₃N</div><small>Locantes N- y N,N- para sustituyentes en el nitrógeno.</small></div><div class="box"><b>Amidas (R–CONH₂)</b><div class="chem">CH₃–CO–NH–CH₃</div><small>N-metiletanamida. Prioridad 3.º en IUPAC.</small></div><div class="box"><b>Nitrilos (R–C≡N)</b><div class="chem">CH₃–CH₂–C≡N</div><small>Propanonitrilo. El carbono –C≡N es C-1 (hibridación sp).</small></div></div></div>';
+      }else{
+        v.innerHTML='<div class="card"><h3>Comprobación Rápida</h3>'+QUIZ.map((q,qi)=>'<div style="margin-bottom:12px"><b>'+q.q+'</b><div style="margin-top:6px">'+q.o.map((op,oi)=>{let c='opt';if(ans[qi]!==undefined){if(oi===q.a)c+=' ok';else if(ans[qi]===oi)c+=' err';}return '<button class="'+c+'" onclick="ans['+qi+']='+oi+';r()">'+op+'</button>';}).join('')+(ans[qi]!==undefined?'<div class="note">'+q.e+'</div>':'')+'</div></div>').join('')+'</div>';
+      }
+    }
+    r();
+  <\/script>
+</body>
+</html>`;
+      root.innerHTML = `
+        <div class="viewer-fullscreen">
+          <div class="viewer-bar">
+            <button class="btn btn-primary" onclick="closeResourceViewer()">← Volver a Unidad III</button>
+            <div class="viewer-title">🎓 Clase Magistral Interactiva — Unidad III</div>
+          </div>
+          <iframe class="viewer-frame" id="mcFrame"></iframe>
+        </div>
+      `;
+      const frame = document.getElementById('mcFrame');
+      if (frame) frame.srcdoc = masterHtml;
+    }
+
     function openModal(html) {
       document.getElementById('modalRoot').innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal-box">${html}</div></div>`;
     }
@@ -960,7 +1065,7 @@
               ` : state.student ? `
                 <div class="identity-text">
                   <strong>🎓 ${state.student.nombre} (${state.student.codigo})</strong><br>
-                  Sincronizado con Unidades I y II.
+                  ${state.student.institucion || 'QuimLab'} • ${state.student.anio || '5.º Año'} (${state.student.seccion || 'A'}) — Sincronizado.
                 </div>
                 <div class="identity-actions">
                   <button class="btn btn-soft" onclick="state.student=null;safeStorage.remove('quimlab_student_v1');renderApp()">Salir</button>
@@ -980,12 +1085,12 @@
 
           <!-- Botón negro "⬅️ Ir a Unidades I y II" justo encima de los selectores de módulos -->
           <div class="nav-return-row">
-            <a href="index.html" class="btn-back-u12">⬅️ Ir a Unidades I y II</a>
+            <button type="button" class="btn-back-u12" style="border:none;cursor:pointer;" onclick="navigateToUnits12()">⬅️ Ir a Unidades I y II</button>
           </div>
 
           <!-- Fila de Módulos: Clase Magistral al principio + M-III.A, M-III.B, M-III.C + Autoevaluación -->
           <nav class="tabs-scroll" aria-label="Módulos Unidad III">
-            <button class="tab-pill masterclass-pill" onclick="openResourceViewer('Clase Magistral Interactiva — Unidad III', '${CLASE_MAGISTRAL_URL}')">
+            <button type="button" class="tab-pill masterclass-pill" onclick="openMasterclassViewer()">
               <span>🎓 Clase Magistral</span>
             </button>
 
@@ -1007,8 +1112,8 @@
             <div class="module-header-card">
               <span class="unit-tag">GESTIÓN DOCENTE • UNIDAD III</span>
               <h2 class="module-title">📂 Banco de Recursos — Unidad III</h2>
-              <p class="module-desc">Gestiona los simuladores y guías de Unidad III o regresa a <a href="index.html">Unidades I y II</a> para el directorio completo de estudiantes.</p>
-              <button class="btn btn-primary" onclick="openResourceViewer('Clase Magistral Interactiva — Unidad III', '${CLASE_MAGISTRAL_URL}')">🎓 Abrir Clase Magistral Unidad III</button>
+              <p class="module-desc">Gestiona los simuladores y guías de Unidad III o regresa a Unidades I y II para el directorio completo de estudiantes.</p>
+              <button type="button" class="btn btn-primary" onclick="openMasterclassViewer()">🎓 Abrir Clase Magistral Unidad III</button>
             </div>
           ` : `
             <section class="module-header-card">
