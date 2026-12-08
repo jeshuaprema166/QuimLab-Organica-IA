@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QuimLab: Flashcards con Recurrencia Espaciada</title>
+  <style>
+    :root {
+      --bg-pastel: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 52%, #F5F3FF 100%);
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #CBD5E1;
+      --accent: #2563EB;
+      --accent-dark: #1E40AF;
+      --accent-soft: #DBEAFE;
+      --mint-soft: #D1FAE5;
+      --mint-dark: #065F46;
+      --lavender-soft: #EDE9FE;
+      --lavender-dark: #5B21B6;
+      --amber-soft: #FEF3C7;
+      --amber-dark: #92400E;
+      --danger-soft: #FEE2E2;
+      --danger-dark: #991B1B;
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 12px 10px 36px;
+      font-family: var(--font-sans);
+      background: var(--bg-pastel);
+      min-height: 100vh;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Cabecera Pastel */
+    .header-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 12px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: clamp(1.12rem, 4.3vw, 1.5rem);
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Barra de Progreso Espaciado */
+    .stats-bar {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10B981, #3B82F6, #8B5CF6);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Controles y Filtros */
+    .controls-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .filters-grid { grid-template-columns: 1fr; }
+    }
+
+    select.filter-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-soft { background: #F1F5F9; color: #1E293B; border: 1px solid #CBD5E1; }
+    .btn-mint { background: var(--mint-soft); color: var(--mint-dark); border: 1px solid #6EE7B7; }
+    .btn-amber { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid #FCD34D; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger-dark); border: 1px solid #FCA5A5; }
+
+    /* Escenario 3D de Flashcard */
+    .flashcard-stage {
+    /* Escenario 3D de Flashcard (Auto-ajustable en altura mediante CSS Grid) */
+    .flashcard-stage {
+      perspective: 1200px;
+      margin-bottom: 14px;
+    }
+
+    .flashcard-inner {
+      display: grid;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      grid-area: 1 / 1;
+      width: 100%;
+      min-height: 310px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      border: 2px solid #CBD5E1;
+    }
+
+    /* Cara Frontal (Pregunta) */
+    .face-front {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F0F9FF 100%);
+    }
+
+    /* Cara Trasera (Respuesta + Explicación) */
+    .face-back {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F5F3FF 100%);
+      border-color: #C4B5FD;
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+
+    .card-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pill-cat { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-diff-basica { background: var(--mint-soft); color: var(--mint-dark); }
+    .pill-diff-intermedia { background: var(--amber-soft); color: var(--amber-dark); }
+    .pill-diff-avanzada { background: var(--lavender-soft); color: var(--lavender-dark); }
+
+    .card-center-text {
+      text-align: center;
+      padding: 14px 6px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .question-text {
+      font-size: clamp(1.05rem, 3.8vw, 1.32rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .answer-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lavender-dark);
+      margin-bottom: 4px;
+    }
+
+    .answer-text {
+      font-size: clamp(1.02rem, 3.6vw, 1.24rem);
+      font-weight: 900;
+      color: #065F46;
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 0 0 10px;
+    }
+
+    .explanation-box {
+      background: #FFFFFF;
+      border-left: 4px solid #7C3AED;
+      border-radius: 11px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: rgba(219, 234, 254, 0.55);
+      padding: 7px;
+      border-radius: 10px;
+    }
+
+    /* Botones de Recurrencia Espaciada */
+    .srs-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Navegación Inferior */
+    .nav-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .counter-badge {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .status-footer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+      <a href="index.html" class="btn" style="background:#0F172A;color:#FFFFFF;border-radius:999px;text-decoration:none;">⬅️ Ir a Unidades I y II</a>
+      <a href="unidad3.html" class="btn" style="background:#047857;color:#FFFFFF;border-radius:999px;text-decoration:none;">🧪 Ir a Unidad III ➡️</a>
+    </div>
+
+    <header class="header-card">
+      <div class="badge-top">🧠 Memoria Activa • Recurrencia Espaciada</div>
+      <h1>🗂️ QuimLab: Flashcards de Química Orgánica</h1>
+      <p class="subtitle">Producciones e Inversiones Sathya • Prof. Jesús Pulido V.</p>
+
+      <div class="stats-bar">
+        <span id="statMastered">✅ Dominadas: 0 / 0</span>
+        <span id="statDue">🔁 Pendientes de repaso: 0</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-card">
+      <div class="filters-grid">
+        <select id="filterCategoria" class="filter-select" aria-label="Filtrar por categoría">
+          <option value="ALL">📚 Todas las Categorías</option>
+        </select>
+        <select id="filterDificultad" class="filter-select" aria-label="Filtrar por dificultad">
+          <option value="ALL">🎯 Todas las Dificultades</option>
+          <option value="Básica">🟢 Dificultad: Básica</option>
+          <option value="Intermedia">🟡 Dificultad: Intermedia</option>
+          <option value="Avanzada">🟣 Dificultad: Avanzada</option>
+        </select>
+      </div>
+
+      <div class="toolbar-row">
+        <button type="button" class="btn btn-primary" id="btnModeToggle">🧠 Modo: Repaso Espaciado</button>
+        <button type="button" class="btn btn-soft" id="btnShuffle">🔀 Mezclar</button>
+        <label class="btn btn-mint" style="cursor:pointer;">
+          📂 Cargar .json
+          <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn btn-danger" id="btnResetSrs">🔄 Reiniciar</button>
+      </div>
+    </section>
+
+    <main class="flashcard-stage" id="cardStage">
+      <div class="flashcard-inner" id="flashcardInner">
+        <!-- Anverso -->
+        <div class="flashcard-face face-front" id="faceFront">
+          <div class="card-meta-top">
+            <span class="pill pill-cat" id="categoria-label">Cargando...</span>
+            <span class="pill pill-diff-basica" id="dificultad-label">Básica</span>
+          </div>
+          <div class="card-center-text">
+            <p class="question-text" id="pregunta-txt">Cargando tarjeta...</p>
+          </div>
+          <div class="flip-hint" id="srs-status-label">👆 Toca la tarjeta para voltear y ver la respuesta</div>
+        </div>
+
+        <!-- Reverso -->
+        <div class="flashcard-face face-back" id="faceBack">
+          <div class="card-meta-top">
+            <span class="pill pill-cat" id="categoria-back-label">Categoría</span>
+            <button type="button" class="btn btn-soft" style="padding:4px 10px;font-size:0.74rem;" id="btnFlipBack">↩️ Ver pregunta</button>
+          </div>
+          <div class="card-center-text">
+            <div class="answer-label">Respuesta Correcta</div>
+            <div class="answer-text" id="respuesta-txt">—</div>
+            <div class="explanation-box">
+              <strong>💡 Explicación:</strong> <span id="explicacion-txt">—</span>
+            </div>
+          </div>
+          <div class="srs-actions" onclick="event.stopPropagation()">
+            <button type="button" class="btn btn-amber" id="btnNeedsReview">🔁 Debo repasar</button>
+            <button type="button" class="btn btn-mint" id="btnKnowIt">✅ ¡Lo sé! (Dominada)</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="nav-bar">
+      <button type="button" class="btn btn-soft" id="btnPrev">⬅️ Anterior</button>
+      <div class="counter-badge" id="counterBadge">1 / 1</div>
+      <button type="button" class="btn btn-primary" id="btnNext">Siguiente ➡️</button>
+    </nav>
+
+    <div class="status-footer" id="deckSourceInfo">Fuente del mazo: Inicializando...</div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Mazo base integrado (se usa automáticamente si aún no existe ./tarjetas.json en el servidor) */
+      const DEFAULT_DECK = [
+        {
+          id: 'fc-01',
+          categoria: 'M0: Carbono e Hibridación',
+          pregunta: '¿Qué hibridación, geometría y ángulo de enlace posee un carbono con 4 enlaces simples (C–C)?',
+          respuesta: 'Hibridación sp³ • Tetraédrica • 109,5°',
+          explicacion: 'El carbono combina su orbital 2s con los tres orbitales 2p formando 4 orbitales híbridos equivalentes dirigidos hacia los vértices de un tetraedro.',
+          dificultad: 'Básica'
+        },
+        {
+          id: 'fc-02',
+          categoria: 'M0: Carbono e Hibridación',
+          pregunta: '¿Cuántos enlaces sigma (σ) y pi (π) conforman un enlace triple (C≡C)?',
+          respuesta: '1 enlace sigma (σ) y 2 enlaces pi (π)',
+          explicacion: 'El primer enlace es frontal (σ) y los dos enlaces adicionales se forman por solapamiento lateral de orbitales p puros (2 π).',
+          dificultad: 'Básica'
+        },
+        {
+          id: 'fc-03',
+          categoria: 'M1: Cadenas e Isomería',
+          pregunta: '¿Qué tipo de isomería presentan el etanol (CH₃–CH₂–OH) y el metoximetano (CH₃–O–CH₃)?',
+          respuesta: 'Isomería constitucional de función',
+          explicacion: 'Ambos compuestos comparten la misma fórmula molecular (C₂H₆O), pero poseen grupos funcionales distintos (alcohol vs. éter).',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-04',
+          categoria: 'M2: Alcanos y Radicales',
+          pregunta: 'Al ordenar alfabéticamente sustituyentes en IUPAC, ¿qué prefijos se ignoran y cuáles sí se toman en cuenta?',
+          respuesta: 'Se ignoran: di-, tri-, tetra-, sec-, ter- • Se toman en cuenta: iso-, neo-, ciclo-',
+          explicacion: 'Por ejemplo, 4-etil-2,3-dimetilheptano coloca "etil" antes que "dimetil" porque se compara la E con la M.',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-05',
+          categoria: 'M3: Alquenos y Alquinos',
+          pregunta: 'En un enino donde el doble enlace (=) y el triple enlace (≡) tienen los mismos localizadores desde ambos extremos, ¿cuál tiene prioridad para recibir el número 1?',
+          respuesta: 'El doble enlace (=) tiene prioridad sobre el triple enlace (≡).',
+          explicacion: 'Por ejemplo, CH₂=CH–CH₂–C≡CH se numera desde el doble enlace: pent-1-en-4-ino.',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-06',
+          categoria: 'M4: Hidrocarburos Cíclicos',
+          pregunta: '¿Cómo se numeran obligatoriamente los carbonos 1 y 2 en todo cicloalqueno sustituido?',
+          respuesta: 'Los carbonos 1 y 2 deben atravesar el doble enlace (C1=C2).',
+          explicacion: 'Se elige el sentido de giro (horario o antihorario) que otorgue el localizador más bajo al primer sustituyente.',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-07',
+          categoria: 'M5: Aromáticos y Benceno',
+          pregunta: '¿A qué posiciones numéricas en un anillo bencénico disustituido corresponden los prefijos orto- (o-), meta- (m-) y para- (p-)?',
+          respuesta: 'orto: 1,2 • meta: 1,3 • para: 1,4',
+          explicacion: 'Por ejemplo, el 1,4-dimetilbenceno se denomina comúnmente para-xileno (p-xileno).',
+          dificultad: 'Básica'
+        },
+        {
+          id: 'fc-08',
+          categoria: 'M-III.A: Oxigenadas de Enlace Simple',
+          pregunta: '¿Por qué el etanol (P.eb. 78,4 °C) tiene un punto de ebullición mucho más alto que su isómero metoximetano (−24 °C)?',
+          respuesta: 'Porque el grupo –OH del alcohol forma enlaces por puente de hidrógeno intermoleculares.',
+          explicacion: 'Los éteres carecen de átomos de hidrógeno unidos directamente al oxígeno, por lo que sus fuerzas intermoleculares son mucho más débiles.',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-09',
+          categoria: 'M-III.B: Carbonilo y Carboxilo',
+          pregunta: '¿Cuál es el nombre IUPAC del éster formado al reaccionar ácido propanoico con metanol?',
+          respuesta: 'Propanoato de metilo (CH₃–CH₂–COO–CH₃)',
+          explicacion: 'La porción proveniente del ácido carboxílico recibe la terminación -oato (propanoato) y el radical del alcohol la terminación -ilo (metilo).',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-10',
+          categoria: 'M-III.C: Funciones Nitrogenadas',
+          pregunta: 'En la jerarquía IUPAC completa, ¿qué prefijo recibe un grupo nitrilo (–C≡N) cuando está subordinado a un ácido carboxílico (–COOH)?',
+          respuesta: 'Prefijo: ciano-',
+          explicacion: 'El ácido carboxílico (1.º orden) tiene prioridad sobre el nitrilo (4.º orden). Ej: N≡C–CH₂–CH₂–COOH es ácido 3-cianopropanoico.',
+          dificultad: 'Avanzada'
+        },
+        {
+          id: 'fc-11',
+          categoria: 'M0: Carbono e Hibridación',
+          pregunta: '¿Qué hibridación presenta el carbono central del propadieno (CH₂=C=CH₂)?',
+          respuesta: 'Hibridación sp (geometría lineal, 180°)',
+          explicacion: 'Al formar dos enlaces dobles (2 enlaces π distintos), el carbono central utiliza dos orbitales p puros y combina solo 1s + 1p (sp).',
+          dificultad: 'Avanzada'
+        },
+        {
+          id: 'fc-12',
+          categoria: 'M3: Alquenos y Alquinos',
+          pregunta: '¿Qué establece la regla de Markovnikov en la adición de H–X a un alqueno asimétrico?',
+          respuesta: 'El hidrógeno (H⁺) se une al carbono del doble enlace que ya tiene mayor número de hidrógenos.',
+          explicacion: 'Esta adición forma el carbocatión intermediario más sustituido y estable (3° > 2° > 1°).',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-13',
+          categoria: 'M5: Aromáticos y Benceno',
+          pregunta: '¿Qué diferencia estructural existe entre los radicales fenil y bencil?',
+          respuesta: 'Fenil: –C₆H₅ (unión directa al anillo) • Bencil: –CH₂–C₆H₅ (unión a través de –CH₂–)',
+          explicacion: 'El fenil deriva del benceno (C₆H₆) y el bencil deriva del tolueno (C₆H₅–CH₃).',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-14',
+          categoria: 'M-III.B: Carbonilo y Carboxilo',
+          pregunta: '¿Qué reactivo permite diferenciar un aldehído de una cetona formando un espejo de plata metálica?',
+          respuesta: 'Reactivo de Tollens ([Ag(NH₃)₂]⁺)',
+          explicacion: 'Los aldehídos se oxidan a ácidos carboxílicos reduciendo Ag⁺ a plata metálica; las cetonas no reaccionan.',
+          dificultad: 'Intermedia'
+        },
+        {
+          id: 'fc-15',
+          categoria: 'M-III.C: Funciones Nitrogenadas',
+          pregunta: '¿Cómo se nombran los sustituyentes alquílicos unidos directamente al átomo de nitrógeno en aminas y amidas?',
+          respuesta: 'Con el localizador en cursiva N- (o N,N- si hay dos sustituyentes)',
+          explicacion: 'Ejemplo: CH₃–CH₂–CO–NH–CH₃ se denomina N-metilpropanamida.',
+          dificultad: 'Básica'
+        }
+      ];
+
+      const STORAGE_KEY = 'quimlab_flashcards_srs_v1';
+      const memoryFallback = {};
+
+      function loadSrsState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (e) {
+          return memoryFallback[STORAGE_KEY] || {};
+        }
+      }
+
+      function saveSrsState(obj) {
+        memoryFallback[STORAGE_KEY] = obj;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      const appState = {
+        allCards: [],
+        filteredCards: [],
+        currentIndex: 0,
+        isFlipped: false,
+        spacedMode: true,
+        catFilter: 'ALL',
+        diffFilter: 'ALL',
+        srs: loadSrsState() // { [cardId]: { level: 0|1|2, lastSeen: timestamp } }
+      };
+
+      function getCardLevel(id) {
+        return appState.srs[id] ? Number(appState.srs[id].level || 0) : 0;
+      }
+
+      function populateCategoryFilter() {
+        const select = document.getElementById('filterCategoria');
+        const cats = Array.from(new Set(appState.allCards.map((c) => c.categoria)));
+        select.innerHTML = '<option value="ALL">📚 Todas las Categorías (' + appState.allCards.length + ')</option>' +
+          cats.map((cat) => `<option value="${cat}">${cat}</option>`).join('');
+      }
+
+      function applyFiltersAndOrder() {
+        let list = appState.allCards.filter((c) => {
+          const okCat = appState.catFilter === 'ALL' || c.categoria === appState.catFilter;
+          const okDiff = appState.diffFilter === 'ALL' || c.dificultad === appState.diffFilter;
+          return okCat && okDiff;
+        });
+
+        if (appState.spacedMode) {
+          // Orden de recurrencia espaciada: primero nivel 1 (debo repasar), luego 0 (nuevas), al final 2 (dominadas)
+          const priority = { 1: 0, 0: 1, 2: 2 };
+          list = [...list].sort((a, b) => {
+            const pa = priority[getCardLevel(a.id)] ?? 1;
+            const pb = priority[getCardLevel(b.id)] ?? 1;
+            if (pa !== pb) return pa - pb;
+            const ta = appState.srs[a.id]?.lastSeen || 0;
+            const tb = appState.srs[b.id]?.lastSeen || 0;
+            return ta - tb;
+          });
+        }
+
+        appState.filteredCards = list;
+        if (appState.currentIndex >= list.length) {
+          appState.currentIndex = 0;
+        }
+        appState.isFlipped = false;
+        renderCard();
+        updateStats();
+      }
+
+      function updateStats() {
+        const total = appState.allCards.length;
+        const mastered = appState.allCards.filter((c) => getCardLevel(c.id) === 2).length;
+        const due = total - mastered;
+        const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+        document.getElementById('statMastered').textContent = `✅ Dominadas: ${mastered} / ${total} (${pct}%)`;
+        document.getElementById('statDue').textContent = `🔁 Pendientes de repaso: ${due}`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+      }
+
+      function renderCard() {
+        const inner = document.getElementById('flashcardInner');
+        inner.classList.toggle('is-flipped', appState.isFlipped);
+
+        const total = appState.filteredCards.length;
+        if (!total) {
+          document.getElementById('categoria-label').textContent = 'Sin resultados';
+          document.getElementById('pregunta-txt').textContent = 'No hay tarjetas que coincidan con este filtro.';
+          document.getElementById('counterBadge').textContent = '0 / 0';
+          return;
+        }
+
+        const tarjeta = appState.filteredCards[appState.currentIndex];
+        const lvl = getCardLevel(tarjeta.id);
+
+        document.getElementById('categoria-label').textContent = tarjeta.categoria;
+        document.getElementById('categoria-back-label').textContent = tarjeta.categoria;
+
+        const diffBadge = document.getElementById('dificultad-label');
+        diffBadge.textContent = tarjeta.dificultad || 'General';
+        diffBadge.className = 'pill ' + (
+          tarjeta.dificultad === 'Avanzada' ? 'pill-diff-avanzada' :
+          tarjeta.dificultad === 'Intermedia' ? 'pill-diff-intermedia' : 'pill-diff-basica'
+        );
+
+        document.getElementById('pregunta-txt').textContent = tarjeta.pregunta;
+        document.getElementById('respuesta-txt').textContent = tarjeta.respuesta;
+        document.getElementById('explicacion-txt').textContent = tarjeta.explicacion || 'Repasa este concepto clave en tus bases teóricas.';
+
+        const statusMap = {
+          0: '🆕 Tarjeta nueva • Toca para voltear',
+          1: '🔁 Marcada para repaso espaciado • Toca para voltear',
+          2: '✅ Tarjeta dominada • Toca para repasar de nuevo'
+        };
+        document.getElementById('srs-status-label').textContent = statusMap[lvl] || statusMap[0];
+        document.getElementById('counterBadge').textContent = `${appState.currentIndex + 1} / ${total}`;
+      }
+
+      function markCard(level) {
+        const tarjeta = appState.filteredCards[appState.currentIndex];
+        if (!tarjeta) return;
+        appState.srs[tarjeta.id] = { level, lastSeen: Date.now() };
+        saveSrsState(appState.srs);
+
+        appState.isFlipped = false;
+        setTimeout(() => {
+          if (appState.spacedMode) {
+            applyFiltersAndOrder();
+          } else {
+            appState.currentIndex = (appState.currentIndex + 1) % appState.filteredCards.length;
+            renderCard();
+            updateStats();
+          }
+        }, 220);
+      }
+
+      async function cargarTarjetas() {
+        const params = new URLSearchParams(window.location.search);
+        const deckFile = params.get('mazo') || './tarjetas.json';
+        try {
+          const response = await fetch(deckFile);
+          if (!response.ok) throw new Error('JSON externo no encontrado');
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            appState.allCards = data;
+            document.getElementById('deckSourceInfo').textContent = `📦 Mazo cargado desde: ${deckFile} (${data.length} tarjetas)`;
+          } else {
+            throw new Error('Formato vacío');
+          }
+        } catch (err) {
+          appState.allCards = DEFAULT_DECK;
+          document.getElementById('deckSourceInfo').textContent = '✨ Mazo inicial integrado activo (sube tarjetas.json o usa "📂 Cargar .json")';
+        }
+        populateCategoryFilter();
+        applyFiltersAndOrder();
+      }
+
+      // Eventos de interacción
+      document.getElementById('flashcardInner').addEventListener('click', () => {
+        appState.isFlipped = !appState.isFlipped;
+        renderCard();
+      });
+
+      document.getElementById('btnFlipBack').addEventListener('click', (e) => {
+        e.stopPropagation();
+        appState.isFlipped = false;
+        renderCard();
+      });
+
+      document.getElementById('btnNeedsReview').addEventListener('click', () => markCard(1));
+      document.getElementById('btnKnowIt').addEventListener('click', () => markCard(2));
+
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        if (!appState.filteredCards.length) return;
+        appState.isFlipped = false;
+        appState.currentIndex = (appState.currentIndex - 1 + appState.filteredCards.length) % appState.filteredCards.length;
+        renderCard();
+      });
+
+      document.getElementById('btnNext').addEventListener('click', () => {
+        if (!appState.filteredCards.length) return;
+        appState.isFlipped = false;
+        appState.currentIndex = (appState.currentIndex + 1) % appState.filteredCards.length;
+        renderCard();
+      });
+
+      document.getElementById('btnShuffle').addEventListener('click', () => {
+        for (let i = appState.filteredCards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [appState.filteredCards[i], appState.filteredCards[j]] = [appState.filteredCards[j], appState.filteredCards[i]];
+        }
+        appState.currentIndex = 0;
+        appState.isFlipped = false;
+        renderCard();
+      });
+
+      document.getElementById('btnModeToggle').addEventListener('click', (e) => {
+        appState.spacedMode = !appState.spacedMode;
+        e.target.textContent = appState.spacedMode ? '🧠 Modo: Repaso Espaciado' : '📋 Modo: Orden Secuencial';
+        applyFiltersAndOrder();
+      });
+
+      document.getElementById('filterCategoria').addEventListener('change', (e) => {
+        appState.catFilter = e.target.value;
+        appState.currentIndex = 0;
+        applyFiltersAndOrder();
+      });
+
+      document.getElementById('filterDificultad').addEventListener('change', (e) => {
+        appState.diffFilter = e.target.value;
+        appState.currentIndex = 0;
+        applyFiltersAndOrder();
+      });
+
+      document.getElementById('btnResetSrs').addEventListener('click', () => {
+        appState.srs = {};
+        saveSrsState({});
+        applyFiltersAndOrder();
+      });
+
+      document.getElementById('jsonFileInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              appState.allCards = parsed;
+              appState.catFilter = 'ALL';
+              appState.diffFilter = 'ALL';
+              appState.currentIndex = 0;
+              populateCategoryFilter();
+              applyFiltersAndOrder();
+              document.getElementById('deckSourceInfo').textContent = `📂 Mazo cargado desde archivo: ${file.name} (${parsed.length} tarjetas)`;
+            }
+          } catch (err) {
+            alert('El archivo seleccionado no tiene un formato JSON válido.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      window.addEventListener('DOMContentLoaded', cargarTarjetas);
+    })();
+  </script>
+</body>
+</html>
