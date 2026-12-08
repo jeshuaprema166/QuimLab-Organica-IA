@@ -1619,25 +1619,22 @@
     function buildContextPrompt(userQuestion) {
       const mod = MODULES_DATA.find(m => m.id === state.activeTab) || MODULES_DATA[0];
       const isPractice = state.stage === 'trainer' || mod.isExam;
-      let contextDetail = '';
+      let exerciseDetail = '';
 
-      if (state.stage === 'lab' && mod.labExamples) {
-        const ex = mod.labExamples[state.labIndex[mod.id] || 0];
-        if (ex) contextDetail = ` Además, estoy observando el ejemplo "${ex.title}" (${ex.formula}).`;
-      } else if (isPractice) {
+      if (isPractice) {
         const filteredQ = getFilteredQuestions(mod);
         const curQ = filteredQ[state.trainerIndex[mod.id] || 0];
-        if (curQ) contextDetail = ` Estoy resolviendo este ejercicio: "${curQ.q}".`;
+        if (curQ) exerciseDetail = ` Ejercicio actual: "${curQ.q}".`;
       }
 
       const roleIntro = isPractice
-        ? `Actúa como tutor socrático de Química Orgánica (5.º año de bachillerato). Estoy practicando "${mod.title}".${contextDetail} No me des la respuesta directa; guíame paso a paso con pistas sobre la regla IUPAC o hibridación correspondiente para que yo la deduzca.`
-        : `Actúa como profesor didáctico de Química Orgánica (5.º año de bachillerato). Estoy estudiando "${mod.title}" (${mod.desc}).${contextDetail} Explícame de forma clara, estructurada y con ejemplos resueltos paso a paso la siguiente duda:`;
+        ? `Actúa como tutor socrático de Química Orgánica (5.º año de bachillerato).${exerciseDetail} No me des la respuesta directa; guíame paso a paso con pistas sobre la regla IUPAC o hibridación correspondiente para que yo la deduzca.`
+        : `Actúa como profesor didáctico de Química Orgánica (5.º año de bachillerato). Explícame de forma clara, estructurada y con ejemplos resueltos paso a paso la siguiente Consulta del estudiante:`;
 
       const cleanQ = String(userQuestion || '').trim();
       return cleanQ
-        ? `${roleIntro}\n\nConsulta del estudiante: ${cleanQ}`
-        : `${roleIntro}\n\nConsulta del estudiante: Necesito una explicación clara de los conceptos y reglas clave de este tema.`;
+        ? `${roleIntro} ${cleanQ}`
+        : `${roleIntro} ¿Cómo diferencio un sec-butil de un ter-butil?`;
     }
 
     function openGeminiBridgeModal() {
@@ -1654,7 +1651,7 @@
         </p>
 
         <label style="font-size:0.8rem;font-weight:800;color:#0F172A;display:block;margin-bottom:4px;">1. Escribe tu consulta de Química Orgánica:</label>
-        <textarea id="geminiUserQuery" class="text-input" rows="3" placeholder="Ej: ¿Cómo diferencio los radicales sec-butil, isobutil y ter-butil?"></textarea>
+        <textarea id="geminiUserQuery" class="text-input" rows="3" placeholder="Ej: ¿Cómo diferencio un sec-butil de un ter-butil?"></textarea>
 
         <button id="btnStep1Generate" class="btn btn-primary" style="width:100%;margin-bottom:10px;" onclick="generatePersonalizedPromptStep()">
           ⚡ Paso 1: Generar Prompt con mi consulta
@@ -1663,10 +1660,7 @@
         <div id="geminiGeneratedArea" style="display:none;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:12px;">
           <div style="font-size:0.78rem;font-weight:800;color:#059669;margin-bottom:6px;">✅ Prompt personalizado listo y copiado al portapapeles:</div>
           <textarea id="geminiFinalPromptBox" class="text-input" rows="5" style="font-size:0.78rem;background:#FFFFFF;margin-bottom:8px;"></textarea>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button class="btn btn-success" onclick="launchGeminiInAppWindow()">🪟 Paso 2A: Abrir aquí en la App</button>
-            <button class="btn btn-primary" onclick="launchGeminiExternalTab()">↗ Paso 2B: Abrir en Gemini Web</button>
-          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="launchGeminiExternalTab()">↗ Paso 2: Abrir en Gemini Web</button>
           <div id="geminiCopyStatus" style="font-size:0.76rem;color:#1D4ED8;font-weight:700;margin-top:8px;"></div>
         </div>
       `);
@@ -1684,37 +1678,7 @@
       if (area) area.style.display = 'block';
       try { navigator.clipboard.writeText(finalPrompt); } catch (e) {}
       if (btn1) btn1.textContent = '🔄 Actualizar Prompt con mi consulta';
-      if (st) st.textContent = '📋 ¡Copiado! Ahora pulsa Paso 2A (dentro de la App) o Paso 2B (pestaña externa) y pega el texto en Gemini.';
-    }
-
-    function launchGeminiInAppWindow() {
-      const box = document.getElementById('geminiFinalPromptBox');
-      const promptText = box ? box.value : buildContextPrompt(document.getElementById('geminiUserQuery')?.value || '');
-      try { navigator.clipboard.writeText(promptText); } catch (e) {}
-
-      const root = document.getElementById('viewerRoot');
-      const encoded = encodeURIComponent(promptText);
-      const geminiUrl = `https://gemini.google.com/app?q=${encoded}`;
-
-      root.innerHTML = `
-        <div class="viewer-fullscreen">
-          <div class="viewer-bar">
-            <button class="btn btn-primary" onclick="closeResourceViewer()">← Volver a QuimLab</button>
-            <div class="viewer-title">✨ Tutor IA Gemini (Consulta Copiada)</div>
-            <a class="btn btn-soft" href="${geminiUrl}" target="_blank" rel="noopener">↗ Pestaña nueva</a>
-          </div>
-          <div style="background:#EFF6FF;color:#1E3A8A;padding:8px 14px;font-size:0.78rem;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #BFDBFE;flex-wrap:wrap;">
-            <span>📋 <strong>Tu consulta ya está copiada.</strong> Si el chat interno aparece en blanco por políticas de seguridad de Google, ábrelo en pestaña nueva y pega (<code>Ctrl+V</code> / <code>Pegar</code>).</span>
-            <button class="btn btn-primary" style="padding:5px 10px;font-size:0.74rem;" onclick="try{navigator.clipboard.writeText(decodeURIComponent('${encoded}'))}catch(e){}">📋 Volver a copiar</button>
-          </div>
-          <iframe
-            class="viewer-frame"
-            src="${geminiUrl}"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="clipboard-read; clipboard-write; microphone">
-          </iframe>
-        </div>
-      `;
+      if (st) st.textContent = '📋 ¡Copiado! Ahora pulsa Paso 2 y pega el texto en el cuadro de chat de Gemini.';
     }
 
     function launchGeminiExternalTab() {
