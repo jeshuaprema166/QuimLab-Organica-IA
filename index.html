@@ -223,6 +223,12 @@
       border-color: #065F46;
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
     }
+    .tab-pill.flashcards-pill {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #FFFFFF;
+      border-color: #5B21B6;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+    }
 
     /* Tarjeta Encabezado del Módulo Activo */
     .module-header-card {
@@ -1482,6 +1488,31 @@
       document.getElementById('viewerRoot').innerHTML = '';
     }
 
+    const FLASHCARDS_APP_URL = 'QuimLab_Flashcards.html';
+
+    function openFlashcardsApp(customMazoUrl) {
+      const target = customMazoUrl
+        ? (customMazoUrl.startsWith(FLASHCARDS_APP_URL) ? customMazoUrl : `${FLASHCARDS_APP_URL}?mazo=${encodeURIComponent(customMazoUrl)}`)
+        : FLASHCARDS_APP_URL;
+
+      const isHostedWeb = /^https?:$/i.test(window.location.protocol) && window.origin !== 'null';
+      if (isHostedWeb) {
+        openResourceViewer('🧠 QuimLab: Flashcards con Recurrencia Espaciada', target, 'app_html');
+        return;
+      }
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">🧠 QuimLab: Flashcards 3D</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <div class="theory-block">
+          <h4>Módulo de Memoria Activa y Recurrencia Espaciada</h4>
+          <p>En <strong>GitHub Pages</strong>, este botón abre directamente <code>QuimLab_Flashcards.html</code> (o el mazo <code>.json</code> asignado al módulo).</p>
+          <p>En la vista previa de Gemini Canvas, selecciona el archivo <strong>«QuimLab: Flashcards con Recurrencia Espaciada»</strong> en el menú superior para probarlo.</p>
+        </div>
+      `);
+    }
+
     function navigateToUnit3() {
       const isHostedWeb = /^https?:$/i.test(window.location.protocol) && window.origin !== 'null';
       if (isHostedWeb) {
@@ -2153,16 +2184,27 @@
     }
 
     function renderModuleResources(modId) {
-      const list = state.resources.filter(r => Number(r.modulo) === Number(modId));
-      if (!list.length) return '';
+      const list = state.resources.filter(r => Number(r.modulo) === Number(modId) && r.id !== 'rec-fc-01');
+      const totalItems = list.length + 1;
       return `
         <div class="content-card">
           <div class="content-banner">
             <span>📂 Recursos Complementarios del Módulo</span>
-            <span class="sub">${list.length} disponibles</span>
+            <span class="sub">${totalItems} disponibles</span>
           </div>
           <div class="content-body">
             <div class="res-grid">
+              <div class="res-item" style="border-color:#C4B5FD;background:linear-gradient(135deg,#FFFFFF,#F5F3FF);">
+                <div class="res-meta">
+                  <span class="res-pill" style="background:#EDE9FE;color:#5B21B6;">🧠 App Interactiva • Leitner 3D</span>
+                  <span class="res-pill">👤 Prof. Jesús Pulido V.</span>
+                </div>
+                <div style="font-weight:800;font-size:0.9rem;">Flashcards 3D — Repaso Espaciado (Módulo ${modId})</div>
+                <div style="font-size:0.8rem;color:#475569;">Mazo interactivo de memoria activa con algoritmo de recurrencia espaciada para dominar conceptos, estructuras y nomenclatura.</div>
+                <div>
+                  <button class="btn btn-primary" style="background:linear-gradient(135deg,#2563EB,#7C3AED);" onclick="openFlashcardsApp()">▶ Abrir Flashcards 3D</button>
+                </div>
+              </div>
               ${list.map(r => `
                 <div class="res-item">
                   <div class="res-meta">
@@ -2408,6 +2450,7 @@
             `).join('')}
 
             <button type="button" class="tab-pill unit3-link" onclick="navigateToUnit3()">🧪 Ir a Unidad III ➡️</button>
+            <button type="button" class="tab-pill flashcards-pill" onclick="openFlashcardsApp()">🧠 Flashcards 3D</button>
 
             <button class="tab-pill ${state.activeTab === 6 ? 'active' : ''}" onclick="state.activeTab=6;renderApp()">
               <span>🏆 Autoevaluación</span>
