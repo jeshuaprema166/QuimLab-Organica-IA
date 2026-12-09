@@ -40,7 +40,6 @@
       padding: 12px 10px 28px;
     }
 
-    /* Portada Pastel Unidad III */
     .hero-card {
       background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 52%, #F5F3FF 100%);
       border: 1.5px solid #CBD5E1;
@@ -58,7 +57,6 @@
       color: #0F172A;
       letter-spacing: -0.02em;
       line-height: 1.2;
-      white-space: nowrap;
     }
     .hero-title-sub {
       display: block;
@@ -67,7 +65,6 @@
       font-weight: 800;
       color: #065F46;
       line-height: 1.25;
-      white-space: nowrap;
     }
 
     .hero-credits {
@@ -86,11 +83,12 @@
       padding: 9px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
     }
-    .progress-info { flex: 1; text-align: left; }
+    .progress-info { flex: 1; min-width: 170px; text-align: left; }
     .progress-top {
       display: flex;
       justify-content: space-between;
@@ -149,11 +147,11 @@
     .btn-soft { background: #F1F5F9; color: #1E293B; border: 1px solid #CBD5E1; }
     .btn-tutor { background: #FEFCE8; color: #854D0E; border: 1px solid #FDE047; }
 
-    /* Fila Superior Justo Encima de los Selectores de Módulos */
     .nav-return-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       margin: 4px 0 8px;
     }
@@ -169,9 +167,25 @@
       align-items: center;
       gap: 6px;
       box-shadow: var(--shadow-sm);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-flashcards-top {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      border: none;
+      cursor: pointer;
     }
 
-    /* Selector Horizontal de Módulos (Clase Magistral al principio + M-III A, B, C) */
     .tabs-scroll {
       display: flex;
       gap: 8px;
@@ -329,15 +343,61 @@
       overflow-x: auto;
     }
 
-    .lab-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .resource-shelf {
+      margin-top: 14px;
+      border-top: 1.5px dashed #CBD5E1;
+      padding-top: 12px;
+    }
+    .resource-shelf h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: #0F172A;
+    }
+    .res-item {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .res-meta { flex: 1; min-width: 190px; }
+    .res-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+
+    .lab-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--accent);
+      background: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .lab-chip {
       border: 1.5px solid #CBD5E1;
       background: #F8FAFC;
       color: #1E293B;
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
     }
     .lab-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
@@ -348,6 +408,7 @@
       padding: 14px;
     }
 
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .quiz-card {
       background: #FFFFFF;
       border: 1.5px solid #E2E8F0;
@@ -390,18 +451,19 @@
       color: var(--accent-dark);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
     }
-    .text-input {
+    .text-input, .select-input {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid #CBD5E1;
       border-radius: 11px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-family: inherit;
       margin-bottom: 8px;
+      background: #FFFFFF;
     }
     .feedback-box {
       margin-top: 8px;
@@ -511,6 +573,7 @@
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz_G_UFRmMipQeZct-Q3yz8z0J3dFf-Ud9wSLCuoXpqf8NSiMXf_vdPl_8jPxk5Y2do/exec';
     const CLASE_MAGISTRAL_URL = 'https://jeshuaprema166.github.io/QuimLab-Organica-IA/Clase_Magistral_Unidad_III.html';
+    const FLASHCARDS_APP_URL = 'QuimLab_Flashcards.html';
 
     const memoryStore = {};
     const safeStorage = {
@@ -535,6 +598,230 @@
       'bank': { bg: '#F0FDF4', accent: '#15803D', dark: '#166534', soft: '#DCFCE7' }
     };
 
+    const CHEM_KEYS = ['CH₃', 'CH₂', 'CH', 'C', 'CHO', 'CO', 'COOH', 'COO', 'OH', 'O', 'NH₂', 'NH', 'N', 'CONH₂', 'C≡N', 'C₆H₅', 'Cl', 'Br', 'F', 'I', '(', ')', '–'];
+
+    function normalizeChemFormula(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/[—−–]/g, '-')
+        .replace(/₃/g, '3')
+        .replace(/₂/g, '2')
+        .replace(/₆/g, '6')
+        .replace(/₅/g, '5')
+        .replace(/≡/g, '#')
+        .replace(/=/g, '=');
+    }
+
+    function normalizeResourceUrl(rawUrl, tipo) {
+      const u = String(rawUrl || '').trim();
+      if (!u) return '';
+      if (tipo === 'flashcards_json' || u.endsWith('.json') || u.startsWith('data:application/json')) {
+        if (u.startsWith(FLASHCARDS_APP_URL)) return u;
+        return `${FLASHCARDS_APP_URL}?mazo=${encodeURIComponent(u)}`;
+      }
+      const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      const gdMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (gdMatch) return `https://drive.google.com/file/d/${gdMatch[1]}/preview`;
+      return u;
+    }
+
+    const LAB_DATA = {
+      IIIA: [
+        { key: 'a1', label: '1. Etanol (Alcohol 1°)', prop: 'CH₃–CH₂–OH  |  Fórmula: C₂H₆O', detail: 'Carbono carbinol unido a 1 carbono. Forma puentes de hidrógeno (P.eb. 78,4 °C) y se oxida a etanal y luego a ácido etanoico.' },
+        { key: 'a2', label: '2. Propan-2-ol (Alcohol 2°)', prop: 'CH₃–CH(OH)–CH₃  |  Fórmula: C₃H₈O', detail: 'Carbono carbinol unido a 2 carbonos. Al oxidarse suavemente produce propanona (cetona).' },
+        { key: 'a3', label: '3. 2-metilpropan-2-ol (Alcohol 3°)', prop: '(CH₃)₃C–OH  |  Fórmula: C₄H₁₀O', detail: 'Carbono carbinol terciario (sin H directos); resiste oxidantes suaves y deshidrata fácilmente formando 2-metilpropeno.' },
+        { key: 'a4', label: '4. Butan-1-ol (Alcohol 1° lineal)', prop: 'CH₃–CH₂–CH₂–CH₂–OH  |  Fórmula: C₄H₁₀O', detail: 'Isómero de cadena y posición del 2-metilpropan-2-ol e isómero de función del etoxietano.' },
+        { key: 'a5', label: '5. Etano-1,2-diol (Glicol / Diol)', prop: 'HO–CH₂–CH₂–OH  |  Fórmula: C₂H₆O₂', detail: 'Polialcohol con dos grupos –OH en carbonos vecinales. Muy soluble en agua; empleado como anticongelante.' },
+        { key: 'a6', label: '6. Propano-1,2,3-triol (Glicerol)', prop: 'HO–CH₂–CH(OH)–CH₂–OH  |  Fórmula: C₃H₈O₃', detail: 'Triol de alta viscosidad y punto de ebullición (290 °C) por su triple red de puentes de hidrógeno.' },
+        { key: 'a7', label: '7. Fenol (Hidroxibenceno)', prop: 'C₆H₅–OH  |  Fórmula: C₆H₆O', detail: 'El grupo –OH está unido directamente al anillo bencénico (sp²). Presenta carácter ácido débil (reacciona con NaOH).' },
+        { key: 'a8', label: '8. 4-metilfenol (p-cresol)', prop: 'CH₃–C₆H₄–OH  |  Fórmula: C₇H₈O', detail: 'El grupo –OH fija la posición C-1 del anillo aromático; el metilo queda en posición 4 (para).' },
+        { key: 'a9', label: '9. Metoxietano (Éter asimétrico)', prop: 'CH₃–O–CH₂–CH₃  |  Fórmula: C₃H₈O', detail: 'El radical más corto (–OCH₃) se nombra como sustituyente metoxi sobre el etano. Isómero de función del propan-1-ol.' },
+        { key: 'a10', label: '10. Etoxietano (Éter dietílico)', prop: 'CH₃–CH₂–O–CH₂–CH₃  |  Fórmula: C₄H₁₀O', detail: 'Éter simétrico muy volátil (P.eb. 34,6 °C) por carecer de enlaces O–H.' },
+        { key: 'a11', label: '11. 2-clorobutano (Halogenuro 2°)', prop: 'CH₃–CH(Cl)–CH₂–CH₃  |  Fórmula: C₄H₉Cl', detail: 'Los halógenos nunca modifican el sufijo; actúan como prefijos con el menor localizador posible.' },
+        { key: 'a12', label: '12. 3-bromoprop-1-eno (Halogenuro insaturado)', prop: 'CH₂=CH–CH₂–Br  |  Fórmula: C₃H₅Br', detail: 'El doble enlace (=, orden 10) tiene prioridad de numeración sobre el halógeno (orden 11).' }
+      ],
+      IIIB: [
+        { key: 'b1', label: '1. Etanal (Acetaldehído)', prop: 'CH₃–CHO  |  Fórmula: C₂H₄O', detail: 'Aldehído de 2 carbonos con grupo carbonilo terminal (C-1). Da positivo con el reactivo de Tollens.' },
+        { key: 'b2', label: '2. 3-metilbutanal (Aldehído ramificado)', prop: 'CH₃–CH(CH₃)–CH₂–CHO  |  Fórmula: C₅H₁₀O', detail: 'El grupo –CHO siempre recibe el localizador 1 sin necesidad de escribir 1-al.' },
+        { key: 'b3', label: '3. Propanona (Acetona)', prop: 'CH₃–CO–CH₃  |  Fórmula: C₃H₆O', detail: 'Cetona más sencilla; el carbonilo está en C-2. Isómero de función del propanal.' },
+        { key: 'b4', label: '4. Pentan-2-ona (Cetona lineal)', prop: 'CH₃–CO–CH₂–CH₂–CH₃  |  Fórmula: C₅H₁₀O', detail: 'Se numera desde el extremo izquierdo para asignar el menor localizador al carbonilo (C-2).' },
+        { key: 'b5', label: '5. Ciclohexanona (Cetona cíclica)', prop: 'C₆H₁₀O  |  Anillo de 6 C con C=O', detail: 'En ciclos, el carbono carbonílico asume automáticamente la posición C-1.' },
+        { key: 'b6', label: '6. Ácido etanoico (Ácido acético)', prop: 'CH₃–COOH  |  Fórmula: C₂H₄O₂', detail: 'Máxima prioridad IUPAC (1.º orden). Forma dímeros estables mediante doble puente de hidrógeno.' },
+        { key: 'b7', label: '7. Ácido 3-hidroxibutanoico (Polifuncional)', prop: 'CH₃–CH(OH)–CH₂–COOH  |  Fórmula: C₄H₈O₃', detail: 'El –COOH manda (C-1, sufijo -oico) y el –OH pasa a prefijo 3-hidroxi-.' },
+        { key: 'b8', label: '8. Ácido 2-hidroxi-4-oxopentanoico', prop: 'CH₃–CO–CH₂–CH(OH)–COOH  |  Fórmula: C₅H₈O₄', detail: 'Jerarquía: –COOH (C-1) > –CO– (4-oxo) > –OH (2-hidroxi), ordenados alfabéticamente.' },
+        { key: 'b9', label: '9. Etanoato de metilo (Éster)', prop: 'CH₃–COO–CH₃  |  Fórmula: C₃H₆O₂', detail: 'Proviene del ácido etanoico (etanoato) y metanol (de metilo). Aroma frutal.' },
+        { key: 'b10', label: '10. Butanoato de etilo (Aroma a piña)', prop: 'CH₃–CH₂–CH₂–COO–CH₂–CH₃  |  Fórmula: C₆H₁₂O₂', detail: 'Porción ácida de 4 C (butanoato) unida a radical etilo (2 C).' },
+        { key: 'b11', label: '11. 4-oxopentanal (Aldehído + Cetona)', prop: 'CH₃–CO–CH₂–CH₂–CHO  |  Fórmula: C₅H₈O₂', detail: 'El aldehído (5.º orden) supera a la cetona (6.º orden), convirtiendo el C=O de C-4 en prefijo oxo-.' },
+        { key: 'b12', label: '12. Ácido benzoico (Carboxílico aromático)', prop: 'C₆H₅–COOH  |  Fórmula: C₇H₆O₂', detail: 'Grupo carboxilo unido directamente al anillo bencénico (C-1).' }
+      ],
+      IIIC: [
+        { key: 'c1', label: '1. Etanamina (Amina 1°)', prop: 'CH₃–CH₂–NH₂  |  Fórmula: C₂H₇N', detail: 'Amina primaria: un radical alquilo unido al nitrógeno y dos hidrógenos libres.' },
+        { key: 'c2', label: '2. N-metilpropan-1-amina (Amina 2°)', prop: 'CH₃–CH₂–CH₂–NH–CH₃  |  Fórmula: C₄H₁₁N', detail: 'Amina secundaria asimétrica: cadena principal propano (3 C) y metilo sobre el nitrógeno (N-metil).' },
+        { key: 'c3', label: '3. N-etil-N-metilpropan-1-amina (Amina 3°)', prop: 'CH₃–CH₂–CH₂–N(CH₃)–CH₂–CH₃  |  Fórmula: C₆H₁₅N', detail: 'Amina terciaria: sustituyentes sobre N ordenados alfabéticamente (N-etil antes que N-metil).' },
+        { key: 'c4', label: '4. Fenilamina (Anilina)', prop: 'C₆H₅–NH₂  |  Fórmula: C₆H₇N', detail: 'Amina aromática primaria. Menos básica que las aminas alifáticas por deslocalización del par libre en el anillo.' },
+        { key: 'c5', label: '5. Propanamida (Amida 1°)', prop: 'CH₃–CH₂–CONH₂  |  Fórmula: C₃H₇NO', detail: 'El carbono carbonílico –CONH₂ siempre es C-1 y ocupa el 3.º lugar en prioridad IUPAC.' },
+        { key: 'c6', label: '6. N-metiletanamida (Amida 2°)', prop: 'CH₃–CO–NH–CH₃  |  Fórmula: C₃H₇NO', detail: 'Un hidrógeno del grupo –NH₂ fue sustituido por un metilo (locante N-metil).' },
+        { key: 'c7', label: '7. 4-cloro-N,N-dimetilbutanamida (Amida 3°)', prop: 'CH₃–CH(Cl)–CH₂–CO–N(CH₃)₂  |  Fórmula: C₆H₁₂ClNO', detail: 'Dos metilos en el nitrógeno se indican como N,N-dimetil; el cloro en C-4 de la cadena principal.' },
+        { key: 'c8', label: '8. Propanonitrilo (Nitrilo)', prop: 'CH₃–CH₂–C≡N  |  Fórmula: C₃H₅N', detail: 'El carbono del grupo ciano (–C≡N) se cuenta dentro de la cadena principal como C-1 (hibridación sp).' },
+        { key: 'c9', label: '9. 3-metilbutanonitrilo (Nitrilo ramificado)', prop: 'CH₃–CH(CH₃)–CH₂–C≡N  |  Fórmula: C₅H₉N', detail: 'Cadena de 4 carbonos numerada desde –C≡N (C-1), con metilo en C-3.' },
+        { key: 'c10', label: '10. Ácido 3-cianopropanoico (Ácido + Nitrilo)', prop: 'N≡C–CH₂–CH₂–COOH  |  Fórmula: C₄H₅NO₂', detail: 'El ácido carboxílico (1.º) vence al nitrilo (4.º), por lo que –C≡N se nombra como prefijo 3-ciano-.' },
+        { key: 'c11', label: '11. 4-aminobutan-2-ona (Cetona + Amina)', prop: 'H₂N–CH₂–CH₂–CO–CH₃  |  Fórmula: C₄H₉NO', detail: 'La cetona (6.º) supera a la amina (8.º), por lo que –NH₂ pasa a prefijo 4-amino-.' },
+        { key: 'c12', label: '12. Ácido 2-aminopropanoico (Alanina)', prop: 'CH₃–CH(NH₂)–COOH  |  Fórmula: C₃H₇NO₂', detail: 'Aminoácido esencial: función principal ácido propanoico (C-1) y grupo amino en C-2.' }
+      ]
+    };
+
+    const QUESTIONS_BANK = {
+      IIIA: [
+        // 12 Sentido A
+        { id: 'u3a_a1', cat: 'A', dir: 'Sentido A • Estructura → Clasificación', type: 'mcq', pts: 0.6, q: '¿Cómo se clasifica el alcohol CH₃–CH(OH)–CH₂–CH₃ (butan-2-ol)?', opts: ['Alcohol primario (1°)', 'Alcohol secundario (2°)', 'Alcohol terciario (3°)', 'Fenol'], ans: 1, exp: 'El carbono unido al –OH está enlazado a dos carbonos vecinos, por lo que es un alcohol secundario (2°).' },
+        { id: 'u3a_a2', cat: 'A', dir: 'Sentido A • Nomenclatura de Éteres', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC sustitutivo para CH₃–O–CH₂–CH₂–CH₃?', opts: ['Propoximetano', '1-metoxipropano', 'Butan-1-ol', 'Metil propil alcohol'], ans: 1, exp: 'El radical más pequeño (–OCH₃) se nombra como sustituyente metoxi en el carbono 1 del propano.' },
+        { id: 'u3a_a3', cat: 'A', dir: 'Sentido A • Propiedades Físicas', type: 'mcq', pts: 0.6, q: '¿Por qué el etanol (78,4 °C) hierve a mucha mayor temperatura que el metoximetano (−24 °C)?', opts: ['Tiene mayor masa molar', 'Forma puentes de hidrógeno intermoleculares (O–H)', 'Posee enlaces triples', 'Es un compuesto iónico'], ans: 1, exp: 'Ambos tienen masa molar 46 g/mol (C₂H₆O), pero el etanol forma puentes de hidrógeno entre grupos –OH.' },
+        { id: 'u3a_a4', cat: 'A', dir: 'Sentido A • Jerarquía Alqueno vs Alcohol', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC correcto para CH₂=CH–CH₂–CH₂–OH?', opts: ['But-1-en-4-ol', 'But-3-en-1-ol', '4-hidroxibut-1-eno', 'Butan-1-ol'], ans: 1, exp: 'El grupo alcohol (–OH, orden 7) tiene prioridad sobre el doble enlace (=, orden 10), fijando C-1 en el –OH.' },
+        { id: 'u3a_a5', cat: 'A', dir: 'Sentido A • Fenoles', type: 'mcq', pts: 0.6, q: '¿Qué diferencia estructural y química distingue al fenol (C₆H₅OH) de un alcohol alifático?', opts: ['No contiene oxígeno', 'El –OH está unido directamente a un anillo bencénico y tiene carácter ácido débil', 'Es un gas insoluble', 'Tiene hibridación sp³ en todos sus carbonos'], ans: 1, exp: 'La resonancia del anillo bencénico estabiliza el ion fenóxido, otorgando acidez débil al fenol.' },
+        { id: 'u3a_a6', cat: 'A', dir: 'Sentido A • Halogenuros', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de CH₃–CH(Br)–CH(Cl)–CH₃?', opts: ['2-bromo-3-clorobutano', '3-bromo-2-clorobutano', '2-cloro-3-bromobutano', '1-bromo-2-clorobutano'], ans: 0, exp: 'Como los localizadores son simétricos (2,3), se asigna el número menor por orden alfabético: bromo (C-2) antes que cloro (C-3).' },
+        { id: 'u3a_a7', cat: 'A', dir: 'Sentido A • Polialcoholes', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de la glicerina: HO–CH₂–CH(OH)–CH₂–OH?', opts: ['Propanotriol', 'Propano-1,2,3-triol', '1,2,3-trihidroxipropano', 'Etano-1,2-diol'], ans: 1, exp: 'Se conserva la -o final del alcano base antes del multiplicador -triol: propano-1,2,3-triol.' },
+        { id: 'u3a_a8', cat: 'A', dir: 'Sentido A • Alcoholes Terciarios', type: 'mcq', pts: 0.6, q: '¿Cómo se clasifica el 2-metilbutan-2-ol?', opts: ['Alcohol primario', 'Alcohol secundario', 'Alcohol terciario', 'Éter'], ans: 2, exp: 'El C-2 soporta el –OH, dos metilos y un etilo (3 carbonos unidos al carbono carbinol): alcohol 3°.' },
+        { id: 'u3a_a9', cat: 'A', dir: 'Sentido A • Fenoles Sustituidos', type: 'mcq', pts: 0.6, q: 'En el 3-clorofenol, ¿qué carbono ocupa el grupo –OH?', opts: ['Carbono 3', 'Carbono 1', 'Carbono 2', 'Carbono 4'], ans: 1, exp: 'En los fenoles sustituidos, el carbono unido al grupo –OH es siempre el C-1.' },
+        { id: 'u3a_a10', cat: 'A', dir: 'Sentido A • Éteres Cíclicos / Aromáticos', type: 'mcq', pts: 0.6, q: '¿Cómo se nombra por IUPAC el anisol (C₆H₅–O–CH₃)?', opts: ['Fenoximetano', 'Metoxibenceno', 'Metilfenol', 'Bencil metil éter'], ans: 1, exp: 'El grupo –OCH₃ actúa como sustituyente metoxi sobre el anillo bencénico: metoxibenceno.' },
+        { id: 'u3a_a11', cat: 'A', dir: 'Sentido A • Halogenuros Insaturados', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC correcto para Cl–CH₂–C≡CH?', opts: ['1-cloroprop-2-ino', '3-cloroprop-1-ino', 'Cloropropino', '2-cloroprop-1-ino'], ans: 1, exp: 'El triple enlace (orden 10) tiene prioridad sobre el halógeno (orden 11), por lo que C-1 está en el extremo del alquino.' },
+        { id: 'u3a_a12', cat: 'A', dir: 'Sentido A • Reactividad de Alcoholes', type: 'mcq', pts: 0.6, q: '¿Qué producto principal se obtiene al deshidratar etanol con H₂SO₄ concentrado a 170 °C?', opts: ['Etano', 'Eteno + H₂O', 'Etanal', 'Metano'], ans: 1, exp: 'La deshidratación intramolecular de un alcohol produce un alqueno (eteno) y agua.' },
+
+        // 12 Sentido B
+        { id: 'u3a_b1', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del 2-bromopropano:', answerNorm: 'ch3-ch(br)-ch3', placeholder: 'Ej: CH₃–CH(Br)–CH₃', exp: 'Cadena de 3 carbonos con bromo en C-2: CH₃–CH(Br)–CH₃.' },
+        { id: 'u3a_b2', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del etanol:', answerNorm: 'ch3-ch2-oh', placeholder: 'Ej: CH₃–CH₂–OH', exp: 'Alcohol primario de 2 carbonos: CH₃–CH₂–OH.' },
+        { id: 'u3a_b3', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del metoxietano:', answerNorm: 'ch3-o-ch2-ch3', placeholder: 'Ej: CH₃–O–CH₂–CH₃', exp: 'Oxígeno enlazado a un grupo metilo y a un grupo etilo: CH₃–O–CH₂–CH₃.' },
+        { id: 'u3a_b4', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del propan-2-ol:', answerNorm: 'ch3-ch(oh)-ch3', placeholder: 'Ej: CH₃–CH(OH)–CH₃', exp: 'Alcohol secundario de 3 carbonos: CH₃–CH(OH)–CH₃.' },
+        { id: 'u3a_b5', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del etoxietano:', answerNorm: 'ch3-ch2-o-ch2-ch3', placeholder: 'Ej: CH₃–CH₂–O–CH₂–CH₃', exp: 'Éter dietílico con dos radicales etilo unidos al oxígeno: CH₃–CH₂–O–CH₂–CH₃.' },
+        { id: 'u3a_b6', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del butan-1-ol:', answerNorm: 'ch3-ch2-ch2-ch2-oh', placeholder: 'Ej: CH₃–CH₂–CH₂–CH₂–OH', exp: 'Cadena lineal de 4 carbonos con el –OH en el carbono terminal: CH₃–CH₂–CH₂–CH₂–OH.' },
+        { id: 'u3a_b7', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del 2-clorobutano:', answerNorm: 'ch3-ch(cl)-ch2-ch3', placeholder: 'Ej: CH₃–CH(Cl)–CH₂–CH₃', exp: 'Cadena de 4 carbonos con sustituyente cloro en C-2: CH₃–CH(Cl)–CH₂–CH₃.' },
+        { id: 'u3a_b8', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del etano-1,2-diol:', answerNorm: 'oh-ch2-ch2-oh', placeholder: 'Ej: OH–CH₂–CH₂–OH', exp: 'Diol vecinal de 2 carbonos: OH–CH₂–CH₂–OH.' },
+        { id: 'u3a_b9', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del metoximetano:', answerNorm: 'ch3-o-ch3', placeholder: 'Ej: CH₃–O–CH₃', exp: 'Éter dimetílico: CH₃–O–CH₃.' },
+        { id: 'u3a_b10', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del fenol usando C₆H₅:', answerNorm: 'c6h5-oh', placeholder: 'Ej: C₆H₅–OH', exp: 'Grupo fenilo unido directamente al hidroxilo: C₆H₅–OH.' },
+        { id: 'u3a_b11', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del 1-yodopropano:', answerNorm: 'ch3-ch2-ch2-i', placeholder: 'Ej: CH₃–CH₂–CH₂–I', exp: 'Cadena de 3 carbonos con yodo en C-1: CH₃–CH₂–CH₂–I.' },
+        { id: 'u3a_b12', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del pentan-3-ol:', answerNorm: 'ch3-ch2-ch(oh)-ch2-ch3', placeholder: 'Ej: CH₃–CH₂–CH(OH)–CH₂–CH₃', exp: 'Cadena de 5 carbonos con –OH en el carbono central C-3: CH₃–CH₂–CH(OH)–CH₂–CH₃.' },
+
+        // 18 Mixtos
+        { id: 'u3a_m1', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Diagnostica el error en el nombre "3-butanol" para CH₃–CH₂–CH(OH)–CH₃:', opts: ['Debe numerarse desde el extremo más cercano al –OH: butan-2-ol', 'Es un aldehído, no un alcohol', 'Debe llamarse butan-1-ol', 'El prefijo debe ser hidroxi-'], ans: 0, exp: 'Numerando desde la derecha el grupo –OH recibe el localizador 2 (butan-2-ol) en lugar de 3.' },
+        { id: 'u3a_m2', cat: 'M', dir: 'Mixto • Isomería Constitucional', type: 'mcq', pts: 0.62, q: '¿Qué par de compuestos son isómeros de función entre sí?', opts: ['Butan-1-ol y etoxietano', 'Butan-1-ol y butan-2-ol', 'Etanol y propan-1-ol', 'Fenol y benceno'], ans: 0, exp: 'Ambos poseen la fórmula molecular C₄H₁₀O, pero pertenecen a familias distintas (alcohol vs. éter).' },
+        { id: 'u3a_m3', cat: 'M', dir: 'Mixto • Conteo de Enlaces σ y π', type: 'mcq', pts: 0.62, q: '¿Cuántos enlaces sigma (σ) y pi (π) hay en el fenol (C₆H₅–OH)?', opts: ['13 σ y 3 π', '12 σ y 3 π', '10 σ y 3 π', '13 σ y 0 π'], ans: 0, exp: '6 enlaces C–C (σ) + 5 C–H (σ) + 1 C–O (σ) + 1 O–H (σ) = 13 enlaces σ y 3 enlaces π en el anillo.' },
+        { id: 'u3a_m4', cat: 'M', dir: 'Mixto • Reacciones de Oxidación', type: 'mcq', pts: 0.62, q: 'Al oxidar propan-2-ol con K₂Cr₂O₇/H⁺, ¿qué función orgánica se obtiene?', opts: ['Un aldehído (propanal)', 'Una cetona (propanona)', 'Un éter', 'No reacciona'], ans: 1, exp: 'Los alcoholes secundarios (2°) se oxidan a cetonas.' },
+        { id: 'u3a_m5', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: '¿Por qué es incorrecto llamar "etoximetano" al compuesto CH₃–O–CH₂–CH₃?', opts: ['Porque la cadena principal debe ser la más larga (etano), por lo que es metoxietano', 'Porque es un éster', 'Porque debe llevar locante 2-', 'Porque el metilo no existe'], ans: 0, exp: 'En éteres IUPAC, el radical más corto es el sustituyente alcoxi (metoxi-) y la cadena más larga es el alcano base (etano).' },
+        { id: 'u3a_m6', cat: 'M', dir: 'Mixto • Conteo Atómico', type: 'mcq', pts: 0.62, q: '¿Cuál es la fórmula molecular del 2-metilpropan-2-ol?', opts: ['C₄H₁₀O', 'C₄H₈O', 'C₃H₈O', 'C₅H₁₂O'], ans: 0, exp: 'Alcohol saturado acíclico de 4 carbonos: CₙH₂ₙ₊₂O → C₄H₁₀O.' },
+        { id: 'u3a_m7', cat: 'M', dir: 'Mixto • Isomería de Posición', type: 'mcq', pts: 0.62, q: '¿Qué relación de isomería existe entre el 1-cloropropano y el 2-cloropropano?', opts: ['Isomería de posición', 'Isomería de función', 'Isomería geométrica cis-trans', 'No son isómeros'], ans: 0, exp: 'Comparten esqueleto carbonado (propano) y grupo sustituyente (–Cl), variando solo su posición.' },
+        { id: 'u3a_m8', cat: 'M', dir: 'Mixto • Reacciones de Sustitución', type: 'mcq', pts: 0.62, q: '¿Qué producto orgánico se forma al tratar bromoetano con KOH acuoso diluido?', opts: ['Etanol', 'Eteno', 'Etano', 'Metoxietano'], ans: 0, exp: 'La sustitución nucleofílica con OH⁻ acuoso reemplaza el halógeno por un grupo –OH formando etanol.' },
+        { id: 'u3a_m9', cat: 'M', dir: 'Mixto • Síntesis de Williamson', type: 'mcq', pts: 0.62, q: '¿Qué familia orgánica se sintetiza al hacer reaccionar un alcóxido (R–O⁻Na⁺) con un halogenuro primario (R′–X)?', opts: ['Éteres (R–O–R′)', 'Ácidos carboxílicos', 'Aminas', 'Aldehídos'], ans: 0, exp: 'La síntesis de Williamson es el método clásico para obtener éteres simétricos o asimétricos.' },
+        { id: 'u3a_m10', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Un estudiante nombró CH₂=CH–CH₂–OH como "prop-1-en-3-ol". ¿Cuál fue su fallo?', opts: ['Dio prioridad al alqueno en vez del alcohol; debe ser prop-2-en-1-ol', 'Contó 4 carbonos', 'Es un éter', 'Faltó el prefijo hidroxi-'], ans: 0, exp: 'El grupo –OH tiene prioridad de numeración sobre el doble enlace: prop-2-en-1-ol.' },
+        { id: 'u3a_m11', cat: 'M', dir: 'Mixto • Isomería Total', type: 'mcq', pts: 0.62, q: '¿Cuántos alcoholes isómeros constitucionales existen con fórmula molecular C₃H₈O?', opts: ['1', '2 (propan-1-ol y propan-2-ol)', '3', '4'], ans: 1, exp: 'Con 3 carbonos solo existen dos posiciones posibles para el –OH: C-1 y C-2 (el tercer isómero de C₃H₈O es el metoxietano, un éter).' },
+        { id: 'u3a_m12', cat: 'M', dir: 'Mixto • Hibridación', type: 'mcq', pts: 0.62, q: '¿Qué hibridación tiene el átomo de oxígeno en los alcoholes y éteres?', opts: ['sp³ (geometría angular ~105°–110°)', 'sp (lineal)', 'sp² (trigonal plana)', 'No presenta hibridación'], ans: 0, exp: 'El oxígeno posee 2 pares enlazantes y 2 pares solitarios (4 dominios electrónicos), adoptando hibridación sp³.' },
+        { id: 'u3a_m13', cat: 'M', dir: 'Mixto • Prueba de Lucas', type: 'mcq', pts: 0.62, q: '¿Qué tipo de alcohol reacciona instantáneamente a temperatura ambiente con el reactivo de Lucas (HCl/ZnCl₂)?', opts: ['Alcohol terciario (3°)', 'Alcohol primario (1°)', 'Metanol', 'Fenol'], ans: 0, exp: 'Los alcoholes terciarios forman carbocationes 3° muy estables de inmediato, enturbiando la solución.' },
+        { id: 'u3a_m14', cat: 'M', dir: 'Mixto • Conteo de Hidrógenos', type: 'mcq', pts: 0.62, q: '¿Cuántos átomos de hidrógeno posee el ciclohexanol?', opts: ['12 (C₆H₁₂O)', '10 (C₆H₁₀O)', '6 (C₆H₆O)', '14 (C₆H₁₄O)'], ans: 0, exp: 'Un ciclo saturado con 1 grupo –OH tiene fórmula general CₙH₂ₙO → C₆H₁₂O.' },
+        { id: 'u3a_m15', cat: 'M', dir: 'Mixto • Acidez Comparada', type: 'mcq', pts: 0.62, q: 'Ordena de MAYOR a MENOR acidez: Fenol, Etanol, Agua:', opts: ['Fenol > Agua > Etanol', 'Etanol > Agua > Fenol', 'Agua > Etanol > Fenol', 'Todos tienen igual acidez'], ans: 0, exp: 'El fenol (pKa ~10) es mucho más ácido que el agua (pKa 15,7) y el etanol (pKa ~16).' },
+        { id: 'u3a_m16', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Corrige el nombre "2-etilbutan-1-ol":', opts: ['La cadena más larga tiene 5 C: 2-metilpentan-1-ol', 'Es un alcohol terciario', 'Debe ser 3-etilbutan-1-ol', 'El nombre es correcto'], ans: 0, exp: 'Al elegir la cadena más larga que contiene el –OH se obtienen 5 carbonos (pentanol) con un metilo en C-2.' },
+        { id: 'u3a_m17', cat: 'M', dir: 'Mixto • Reacciones de Eliminación', type: 'mcq', pts: 0.62, q: '¿Qué producto mayoritario se forma al tratar 2-bromobutano con KOH alcohólico en caliente (regla de Saytzeff)?', opts: ['But-2-eno', 'But-1-eno', 'Butan-2-ol', 'Butano'], ans: 0, exp: 'La deshidrohalogenación produce el alqueno más sustituido y estable: but-2-eno.' },
+        { id: 'u3a_m18', cat: 'M', dir: 'Mixto • Solubilidad', type: 'mcq', pts: 0.62, q: '¿Por qué el butan-1-ol es mucho más soluble en agua que el 1-clorobutano?', opts: ['Porque puede formar puentes de hidrógeno con las moléculas de agua', 'Porque tiene menor masa molecular', 'Porque es un gas', 'Porque ioniza completamente'], ans: 0, exp: 'El grupo –OH actúa como donador y aceptor de puentes de hidrógeno frente al agua.' }
+      ],
+      IIIB: [
+        // 12 Sentido A
+        { id: 'u3b_a1', cat: 'A', dir: 'Sentido A • Jerarquía Polifuncional', type: 'mcq', pts: 0.6, q: 'En el compuesto CH₃–CO–CH₂–COOH, ¿qué función es principal y cómo se nombra el otro grupo?', opts: ['Ácido carboxílico principal; –CO– como 3-oxo-', 'Cetona principal; –COOH como carboxi-', 'Aldehído principal; –CO– como formil-', 'Éster principal'], ans: 0, exp: 'El ácido carboxílico (1.º orden) fija C-1 y el carbonilo en C-3 pasa a prefijo 3-oxo- (ácido 3-oxobutanoico).' },
+        { id: 'u3b_a2', cat: 'A', dir: 'Sentido A • Nomenclatura de Ésteres', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC del éster CH₃–CH₂–COO–CH₃?', opts: ['Propanoato de metilo', 'Metanoato de propilo', 'Butanoato de metilo', 'Ácido propanoico'], ans: 0, exp: 'Parte ácida de 3 C (propanoato) y radical alquilo unido al oxígeno (metilo).' },
+        { id: 'u3b_a3', cat: 'A', dir: 'Sentido A • Aldehídos vs Cetonas', type: 'mcq', pts: 0.6, q: '¿Por qué no es necesario indicar el localizador "1" en el nombre propanal?', opts: ['Porque el grupo –CHO de un aldehído siempre ocupa un carbono terminal (C-1)', 'Porque solo tiene 1 carbono', 'Porque es una cetona', 'Porque está en el medio'], ans: 0, exp: 'Un grupo aldehído (–CHO) tiene 3 enlaces ocupados con C y O, por lo que solo puede situarse en un extremo.' },
+        { id: 'u3b_a4', cat: 'A', dir: 'Sentido A • Polifuncionales', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de HO–CH₂–CH₂–CH₂–CHO?', opts: ['4-hidroxibutanal', '1-hidroxibutan-4-al', 'Ácido 4-hidroxibutanoico', '4-oxobutan-1-ol'], ans: 0, exp: 'El aldehído (5.º orden) supera al alcohol (7.º orden), fijando C-1 en el grupo –CHO.' },
+        { id: 'u3b_a5', cat: 'A', dir: 'Sentido A • Ácidos Carboxílicos', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC del ácido fórmico (H–COOH)?', opts: ['Ácido metanoico', 'Ácido etanoico', 'Metanal', 'Metanoato'], ans: 0, exp: 'Ácido carboxílico de 1 solo carbono: ácido metanoico.' },
+        { id: 'u3b_a6', cat: 'A', dir: 'Sentido A • Cetonas Ramificadas', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de CH₃–CH(CH₃)–CO–CH₃?', opts: ['3-metilbutan-2-ona', '2-metilbutan-3-ona', 'Pentan-2-ona', '3-metilbutanal'], ans: 0, exp: 'Se numera desde la derecha para dar al carbonilo el localizador 2; el metilo queda en C-3.' },
+        { id: 'u3b_a7', cat: 'A', dir: 'Sentido A • Aldehído + Cetona', type: 'mcq', pts: 0.6, q: '¿Cómo se nombra por IUPAC el compuesto CH₃–CO–CH₂–CHO?', opts: ['3-oxobutanal', '1-oxobutan-3-ona', 'Butanodiona', '3-formilpropanona'], ans: 0, exp: 'El aldehído (5.º) tiene prioridad sobre la cetona (6.º), por lo que la cetona en C-3 usa el prefijo oxo-.' },
+        { id: 'u3b_a8', cat: 'A', dir: 'Sentido A • Ésteres Ramificados', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de CH₃–COO–CH₂–CH₃?', opts: ['Etanoato de etilo', 'Propanoato de metilo', 'Metanoato de propilo', 'Dietil éter'], ans: 0, exp: 'Dos carbonos en la cadena ácida (etanoato) y dos en el radical del alcohol (etilo).' },
+        { id: 'u3b_a9', cat: 'A', dir: 'Sentido A • Ácidos Dicarboxílicos', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC del ácido oxálico (HOOC–COOH)?', opts: ['Ácido etanodioico', 'Ácido metanodioico', 'Ácido propanoico', 'Etanodial'], ans: 0, exp: 'Dos grupos carboxilo en una cadena de 2 carbonos: ácido etanodioico.' },
+        { id: 'u3b_a10', cat: 'A', dir: 'Sentido A • Propiedades de Ácidos', type: 'mcq', pts: 0.6, q: '¿Por qué los ácidos carboxílicos tienen puntos de ebullición aún mayores que los alcoholes de masa similar?', opts: ['Forman dímeros cíclicos unidos por dos puentes de hidrógeno simultáneos', 'Son compuestos metálicos', 'No tienen enlaces covalentes', 'Carecen de oxígeno'], ans: 0, exp: 'Cada par de moléculas de ácido carboxílico se asocia mediante un doble puente de hidrógeno.' },
+        { id: 'u3b_a11', cat: 'A', dir: 'Sentido A • Ensayo de Tollens', type: 'mcq', pts: 0.6, q: '¿Qué compuesto da un resultado POSITIVO (espejo de plata) con el reactivo de Tollens?', opts: ['Propanal', 'Propanona', 'Etanoato de metilo', 'Etoxietano'], ans: 0, exp: 'Los aldehídos (propanal) se oxidan fácilmente con Ag⁺; las cetonas y ésteres no reaccionan.' },
+        { id: 'u3b_a12', cat: 'A', dir: 'Sentido A • Cetonas Aromáticas', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de la acetofenona (C₆H₅–CO–CH₃)?', opts: ['1-feniletanona', 'Fenilpropanona', 'Benzoato de metilo', 'Benzaldehído'], ans: 0, exp: 'Cadena principal etanona con un sustituyente fenilo en C-1: 1-feniletanona.' },
+
+        // 12 Sentido B
+        { id: 'u3b_b1', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la butanona (butan-2-ona):', answerNorm: 'ch3-co-ch2-ch3', placeholder: 'Ej: CH₃–CO–CH₂–CH₃', exp: 'Cetona de 4 carbonos con carbonilo en C-2: CH₃–CO–CH₂–CH₃.' },
+        { id: 'u3b_b2', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del propanal:', answerNorm: 'ch3-ch2-cho', placeholder: 'Ej: CH₃–CH₂–CHO', exp: 'Aldehído de 3 carbonos: CH₃–CH₂–CHO.' },
+        { id: 'u3b_b3', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del ácido etanoico:', answerNorm: 'ch3-cooh', placeholder: 'Ej: CH₃–COOH', exp: 'Ácido carboxílico de 2 carbonos: CH₃–COOH.' },
+        { id: 'u3b_b4', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del etanoato de metilo:', answerNorm: 'ch3-coo-ch3', placeholder: 'Ej: CH₃–COO–CH₃', exp: 'Éster formado por ácido etanoico y metanol: CH₃–COO–CH₃.' },
+        { id: 'u3b_b5', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la propanona:', answerNorm: 'ch3-co-ch3', placeholder: 'Ej: CH₃–CO–CH₃', exp: 'Cetona de 3 carbonos: CH₃–CO–CH₃.' },
+        { id: 'u3b_b6', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del ácido propanoico:', answerNorm: 'ch3-ch2-cooh', placeholder: 'Ej: CH₃–CH₂–COOH', exp: 'Ácido carboxílico de 3 carbonos: CH₃–CH₂–COOH.' },
+        { id: 'u3b_b7', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del propanoato de metilo:', answerNorm: 'ch3-ch2-coo-ch3', placeholder: 'Ej: CH₃–CH₂–COO–CH₃', exp: 'Porción propanoato (3 C) unida a metilo: CH₃–CH₂–COO–CH₃.' },
+        { id: 'u3b_b8', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del ácido 3-oxobutanoico:', answerNorm: 'ch3-co-ch2-cooh', placeholder: 'Ej: CH₃–CO–CH₂–COOH', exp: 'Ácido butanoico con grupo oxo en C-3: CH₃–CO–CH₂–COOH.' },
+        { id: 'u3b_b9', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del etanal:', answerNorm: 'ch3-cho', placeholder: 'Ej: CH₃–CHO', exp: 'Aldehído de 2 carbonos: CH₃–CHO.' },
+        { id: 'u3b_b10', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del etanoato de etilo:', answerNorm: 'ch3-coo-ch2-ch3', placeholder: 'Ej: CH₃–COO–CH₂–CH₃', exp: 'Éster de ácido etanoico y etanol: CH₃–COO–CH₂–CH₃.' },
+        { id: 'u3b_b11', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del ácido benzoico usando C₆H₅:', answerNorm: 'c6h5-cooh', placeholder: 'Ej: C₆H₅–COOH', exp: 'Anillo fenilo unido al grupo carboxilo: C₆H₅–COOH.' },
+        { id: 'u3b_b12', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la pentan-3-ona:', answerNorm: 'ch3-ch2-co-ch2-ch3', placeholder: 'Ej: CH₃–CH₂–CO–CH₂–CH₃', exp: 'Cetona simétrica de 5 carbonos con carbonilo en C-3: CH₃–CH₂–CO–CH₂–CH₃.' },
+
+        // 18 Mixtos
+        { id: 'u3b_m1', cat: 'M', dir: 'Mixto • Esterificación de Fischer', type: 'mcq', pts: 0.62, q: '¿Qué reactivos producen propanoato de etilo + agua?', opts: ['Ácido propanoico + etanol', 'Ácido etanoico + propan-1-ol', 'Propanal + etanol', 'Ácido butanoico + metanol'], ans: 0, exp: 'El ácido propanoico aporta el grupo propanoato (3 C) y el etanol aporta el grupo etilo (2 C).' },
+        { id: 'u3b_m2', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Diagnostica el error en "butan-3-ona" para CH₃–CH₂–CO–CH₃:', opts: ['Debe numerarse desde el extremo más cercano al carbonilo: butan-2-ona', 'Es un aldehído', 'Tiene 5 carbonos', 'Debe llamarse ácido butanoico'], ans: 0, exp: 'El grupo C=O recibe el localizador 2 numerando desde la derecha.' },
+        { id: 'u3b_m3', cat: 'M', dir: 'Mixto • Isomería de Función', type: 'mcq', pts: 0.62, q: '¿Qué pareja de compuestos son isómeros constitucionales de función (C₃H₆O₂)?', opts: ['Ácido propanoico y etanoato de metilo', 'Propanal y propan-1-ol', 'Ácido etanoico y etanol', 'Propanona y propano'], ans: 0, exp: 'Ambos tienen fórmula C₃H₆O₂, pero uno es ácido carboxílico y el otro un éster.' },
+        { id: 'u3b_m4', cat: 'M', dir: 'Mixto • Conteo de Enlaces π', type: 'mcq', pts: 0.62, q: '¿Cuántos enlaces pi (π) contiene una molécula de ácido but-2-enoico (CH₃–CH=CH–COOH)?', opts: ['2 enlaces π (uno en C=C y otro en C=O)', '1 enlace π', '3 enlaces π', '0 enlaces π'], ans: 0, exp: 'Hay un doble enlace carbono-carbono (1 π) y un doble enlace carbonilo C=O (1 π).' },
+        { id: 'u3b_m5', cat: 'M', dir: 'Mixto • Reacción de Saponificación', type: 'mcq', pts: 0.62, q: 'La hidrólisis alcalina (con NaOH) de un éster o triglicérido se denomina:', opts: ['Saponificación (produce jabón + alcohol)', 'Esterificación', 'Hidrogenación', 'Polimerización por adición'], ans: 0, exp: 'La saponificación rompe el enlace éster formando la sal sódica del ácido carboxílico (jabón) y un alcohol.' },
+        { id: 'u3b_m6', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: '¿Qué está mal en el nombre "1-hidroxibutan-4-ona" para HO–CH₂–CH₂–CO–CH₃?', opts: ['La cetona (6.º) tiene prioridad sobre el alcohol (7.º); es 4-hidroxibutan-2-ona', 'El alcohol tiene prioridad sobre la cetona', 'Es un aldehído', 'Tiene 3 carbonos'], ans: 0, exp: 'Se numera desde la derecha para dar localizador 2 a la cetona y 4 al sustituyente hidroxi.' },
+        { id: 'u3b_m7', cat: 'M', dir: 'Mixto • Hibridación del Carbonilo', type: 'mcq', pts: 0.62, q: '¿Qué hibridación y geometría posee el carbono del grupo carbonilo (C=O) en aldehídos y cetonas?', opts: ['sp² • Trigonal plana (~120°)', 'sp³ • Tetraédrica', 'sp • Lineal', 'sp³d • Bipiramidal'], ans: 0, exp: 'El carbono carbonílico forma 3 enlaces σ y 1 enlace π, adoptando geometría trigonal plana sp².' },
+        { id: 'u3b_m8', cat: 'M', dir: 'Mixto • Reducción de Carbonilos', type: 'mcq', pts: 0.62, q: '¿Qué producto se obtiene al reducir una cetona (como la propanona) con NaBH₄ o LiAlH₄?', opts: ['Un alcohol secundario (propan-2-ol)', 'Un alcohol primario', 'Un ácido carboxílico', 'Un alcano'], ans: 0, exp: 'La reducción del grupo carbonilo intermedio convierte el C=O en un grupo carbinol secundario –CH(OH)–.' },
+        { id: 'u3b_m9', cat: 'M', dir: 'Mixto • Isomería Aldehído-Cetona', type: 'mcq', pts: 0.62, q: '¿Cuántos aldehídos y cetonas isómeros tienen fórmula molecular C₃H₆O?', opts: ['2 (propanal y propanona)', '1', '3', '4'], ans: 0, exp: 'Con 3 carbonos solo existen el propanal (aldehído) y la propanona (cetona).' },
+        { id: 'u3b_m10', cat: 'M', dir: 'Mixto • Conteo Atómico', type: 'mcq', pts: 0.62, q: '¿Cuál es la fórmula molecular del butanoato de etilo?', opts: ['C₆H₁₂O₂', 'C₆H₁₄O₂', 'C₅H₁₀O₂', 'C₆H₁₀O₂'], ans: 0, exp: 'Éster saturado acíclico de 6 carbonos totales: CₙH₂ₙO₂ → C₆H₁₂O₂.' },
+        { id: 'u3b_m11', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Un alumno escribió "ácido 4-formilbutanoico" para OHC–CH₂–CH₂–COOH. ¿Cuál es el nombre correcto?', opts: ['Ácido 4-oxobutanoico', 'Ácido pentanoico', '4-carboxibutanal', 'Ácido 3-oxobutanoico'], ans: 0, exp: 'Cuando el carbono del grupo aldehído forma parte de la cadena principal numerada (C-4), se usa el prefijo oxo-.' },
+        { id: 'u3b_m12', cat: 'M', dir: 'Mixto • Acidez Orgánica', type: 'mcq', pts: 0.62, q: '¿Por qué los ácidos carboxílicos reaccionan con bicarbonato de sodio (NaHCO₃) liberando CO₂?', opts: ['Porque son más ácidos que el ácido carbónico (H₂CO₃)', 'Porque son bases fuertes', 'Porque no tienen protones ácidos', 'Porque son ésteres'], ans: 0, exp: 'Esta reacción con efervescencia permite distinguir ácidos carboxílicos de fenoles y alcoholes.' },
+        { id: 'u3b_m13', cat: 'M', dir: 'Mixto • Polaridad', type: 'mcq', pts: 0.62, q: '¿Por qué el grupo carbonilo (C=O) es fuertemente polar?', opts: ['Por la alta electronegatividad del oxígeno frente al carbono (δ⁺C=Oδ⁻)', 'Porque el carbono es más electronegativo', 'Porque es un enlace iónico', 'Porque tiene geometría tetraédrica'], ans: 0, exp: 'El oxígeno atrae la densidad electrónica tanto del enlace σ como del enlace π.' },
+        { id: 'u3b_m14', cat: 'M', dir: 'Mixto • Isomería de Ésteres', type: 'mcq', pts: 0.62, q: '¿Cuál de los siguientes compuestos es isómero del ácido butanoico (C₄H₈O₂)?', opts: ['Etanoato de etilo', 'Butan-1-ol', 'Butanona', 'Butanal'], ans: 0, exp: 'El etanoato de etilo tiene 4 carbonos, 8 hidrógenos y 2 oxígenos (C₄H₈O₂).' },
+        { id: 'u3b_m15', cat: 'M', dir: 'Mixto • Reacciones de Aldehídos', type: 'mcq', pts: 0.62, q: '¿Qué se obtiene al oxidar vigorosamente el butanal con KMnO₄?', opts: ['Ácido butanoico', 'Butan-1-ol', 'Butanona', 'Butano'], ans: 0, exp: 'Los aldehídos se oxidan fácilmente al ácido carboxílico con el mismo número de carbonos.' },
+        { id: 'u3b_m16', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Corrige el nombre "2-metilpropanal" vs "2-metilpropan-1-al":', opts: ['Se omite el "1": 2-metilpropanal', 'Debe llevar el "1" obligatorio', 'Es una cetona', 'Debe ser butanal'], ans: 0, exp: 'Según recomendaciones IUPAC, el localizador 1 se omite cuando el grupo –CHO está en el extremo de la cadena principal.' },
+        { id: 'u3b_m17', cat: 'M', dir: 'Mixto • Conteo de Carbonos sp²', type: 'mcq', pts: 0.62, q: '¿Cuántos carbonos con hibridación sp² hay en el ácido benzoico (C₆H₅–COOH)?', opts: ['7 (los 6 del anillo bencénico + el carbono carboxílico)', '6', '1', '0'], ans: 0, exp: 'Tanto los 6 carbonos aromáticos como el carbono del grupo –COOH tienen hibridación sp².' },
+        { id: 'u3b_m18', cat: 'M', dir: 'Mixto • Catalizador de Esterificación', type: 'mcq', pts: 0.62, q: '¿Qué función cumple el H₂SO₄ concentrado en la esterificación de Fischer?', opts: ['Catalizador ácido que protona el carbonilo y desplaza el equilibrio absorbiendo agua', 'Reactivo que aporta carbonos', 'Indicador de color', 'Base neutralizante'], ans: 0, exp: 'Acelera el ataque nucleofílico del alcohol sobre el ácido carboxílico.' }
+      ],
+      IIIC: [
+        // 12 Sentido A
+        { id: 'u3c_a1', cat: 'A', dir: 'Sentido A • Locantes sobre el Nitrógeno', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC correcto para CH₃–CH₂–CO–NH–CH₃?', opts: ['N-metilpropanamida', 'N-etilacetamida', 'Butanamida', '1-metilpropanamina'], ans: 0, exp: 'Cadena principal de 3 carbonos con grupo amida (propanamida) y un grupo metilo unido al nitrógeno (N-metil).' },
+        { id: 'u3c_a2', cat: 'A', dir: 'Sentido A • Prioridad entre Nitrogenadas', type: 'mcq', pts: 0.6, q: 'En el compuesto H₂N–CH₂–CH₂–CH(CH₃)–C≡N, ¿qué función tiene mayor prioridad IUPAC?', opts: ['El nitrilo (–C≡N)', 'La amina (–NH₂)', 'Ambos tienen igual prioridad', 'Ninguno es grupo funcional'], ans: 0, exp: 'El nitrilo (4.º orden) vence a la amina (8.º orden): 4-amino-2-metilbutanonitrilo.' },
+        { id: 'u3c_a3', cat: 'A', dir: 'Sentido A • Clasificación de Aminas', type: 'mcq', pts: 0.6, q: '¿Cómo se clasifica la amina (CH₃–CH₂)₂NH (dietilamina)?', opts: ['Amina secundaria (2°)', 'Amina primaria (1°)', 'Amina terciaria (3°)', 'Amida secundaria'], ans: 0, exp: 'El nitrógeno está unido a dos grupos alquilo y conserva un hidrógeno: amina secundaria (2°).' },
+        { id: 'u3c_a4', cat: 'A', dir: 'Sentido A • Nomenclatura de Nitrilos', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de CH₃–CH₂–CH₂–C≡N?', opts: ['Butanonitrilo', 'Propanonitrilo', '1-cianopropano', 'Butanamida'], ans: 0, exp: 'El carbono del grupo –C≡N forma parte de la cadena principal de 4 carbonos: butanonitrilo.' },
+        { id: 'u3c_a5', cat: 'A', dir: 'Sentido A • Amidas Terciarias', type: 'mcq', pts: 0.6, q: '¿Cómo se nombra por IUPAC el compuesto H–CO–N(CH₃)₂ (DMF)?', opts: ['N,N-dimetilmetanamida', 'Trimetilamina', 'N-metiletanamida', 'Propanamida'], ans: 0, exp: 'Cadena principal de 1 carbono (metanamida) con dos sustituyentes metilo en el nitrógeno (N,N-dimetil).' },
+        { id: 'u3c_a6', cat: 'A', dir: 'Sentido A • Jerarquía Amida vs Alcohol', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de HO–CH₂–CH₂–CONH₂?', opts: ['3-hidroxipropanamida', '1-aminopropan-3-ol', '3-carbamoilpropan-1-ol', 'Propanamida'], ans: 0, exp: 'La amida (3.º orden) tiene prioridad sobre el alcohol (7.º orden), fijando C-1 en –CONH₂.' },
+        { id: 'u3c_a7', cat: 'A', dir: 'Sentido A • Aminas Aromáticas', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC sistemático de la anilina (C₆H₅–NH₂)?', opts: ['Fenilamina (o bencenamina)', 'Benzamida', 'Benzonitrilo', 'Nitrobenceno'], ans: 0, exp: 'La IUPAC acepta fenilamina, bencenamina y anilina como nombre retenido.' },
+        { id: 'u3c_a8', cat: 'A', dir: 'Sentido A • Jerarquía Completa', type: 'mcq', pts: 0.6, q: '¿Cuál de las siguientes funciones ocupa el 2.º lugar en la tabla de jerarquía IUPAC (justo debajo de los ácidos)?', opts: ['Ésteres (–COOR′)', 'Amidas (–CONH₂)', 'Nitrilos (–C≡N)', 'Aldehídos (–CHO)'], ans: 0, exp: 'Orden jerárquico: 1.º Ácido > 2.º Éster > 3.º Amida > 4.º Nitrilo > 5.º Aldehído.' },
+        { id: 'u3c_a9', cat: 'A', dir: 'Sentido A • Prefijos Secundarios', type: 'mcq', pts: 0.6, q: '¿Qué prefijo recibe un grupo –C≡N cuando está subordinado a un ácido carboxílico?', opts: ['ciano-', 'amino-', 'carbamoil-', 'oxo-'], ans: 0, exp: 'El grupo –C≡N subordinado se nombra con el prefijo ciano-.' },
+        { id: 'u3c_a10', cat: 'A', dir: 'Sentido A • Basicidad de Aminas', type: 'mcq', pts: 0.6, q: '¿A qué se debe el carácter básico de las aminas?', opts: ['Al par de electrones no enlazantes del átomo de nitrógeno capaz de aceptar protones (H⁺)', 'A la presencia de oxígeno', 'A su enlace triple', 'A que liberan OH⁻ directamente de su estructura'], ans: 0, exp: 'Según Brønsted-Lowry y Lewis, el par solitario del nitrógeno actúa como base.' },
+        { id: 'u3c_a11', cat: 'A', dir: 'Sentido A • Aminas Polifuncionales', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de CH₃–CO–CH₂–CH₂–NH₂?', opts: ['4-aminobutan-2-ona', '1-aminobutan-3-ona', '4-oxobutan-1-amina', 'Butanamida'], ans: 0, exp: 'La cetona (6.º orden) supera a la amina (8.º orden), fijando el localizador 2 para el carbonilo y 4-amino-.' },
+        { id: 'u3c_a12', cat: 'A', dir: 'Sentido A • Nitrilos Aromáticos', type: 'mcq', pts: 0.6, q: '¿Cuál es el nombre IUPAC de C₆H₅–C≡N?', opts: ['Benzonitrilo', 'Fenilamina', 'Benzamida', 'Cianometano'], ans: 0, exp: 'El anillo bencénico unido directamente al grupo –C≡N se denomina benzonitrilo.' },
+
+        // 12 Sentido B
+        { id: 'u3c_b1', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del propanonitrilo:', answerNorm: 'ch3-ch2-c#n', placeholder: 'Ej: CH₃–CH₂–C≡N', exp: 'Cadena de 3 carbonos terminada en triple enlace C≡N: CH₃–CH₂–C≡N.' },
+        { id: 'u3c_b2', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la etanamida:', answerNorm: 'ch3-conh2', placeholder: 'Ej: CH₃–CONH₂', exp: 'Amida primaria de 2 carbonos: CH₃–CONH₂.' },
+        { id: 'u3c_b3', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la etanamina:', answerNorm: 'ch3-ch2-nh2', placeholder: 'Ej: CH₃–CH₂–NH₂', exp: 'Amina primaria de 2 carbonos: CH₃–CH₂–NH₂.' },
+        { id: 'u3c_b4', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la N-metiletanamida:', answerNorm: 'ch3-co-nh-ch3', placeholder: 'Ej: CH₃–CO–NH–CH₃', exp: 'Grupo acetilo unido a –NH–CH₃: CH₃–CO–NH–CH₃.' },
+        { id: 'u3c_b5', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del etanonitrilo (acetonitrilo):', answerNorm: 'ch3-c#n', placeholder: 'Ej: CH₃–C≡N', exp: 'Nitrilo de 2 carbonos: CH₃–C≡N.' },
+        { id: 'u3c_b6', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la propanamida:', answerNorm: 'ch3-ch2-conh2', placeholder: 'Ej: CH₃–CH₂–CONH₂', exp: 'Amida primaria de 3 carbonos: CH₃–CH₂–CONH₂.' },
+        { id: 'u3c_b7', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la N-metilmetanamina (dimetilamina):', answerNorm: 'ch3-nh-ch3', placeholder: 'Ej: CH₃–NH–CH₃', exp: 'Amina secundaria con dos grupos metilo: CH₃–NH–CH₃.' },
+        { id: 'u3c_b8', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del butanonitrilo:', answerNorm: 'ch3-ch2-ch2-c#n', placeholder: 'Ej: CH₃–CH₂–CH₂–C≡N', exp: 'Cadena lineal de 4 carbonos terminada en –C≡N: CH₃–CH₂–CH₂–C≡N.' },
+        { id: 'u3c_b9', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la fenilamina (anilina) usando C₆H₅:', answerNorm: 'c6h5-nh2', placeholder: 'Ej: C₆H₅–NH₂', exp: 'Anillo fenilo unido al grupo amino: C₆H₅–NH₂.' },
+        { id: 'u3c_b10', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada del ácido 2-aminoetanoico (glicina):', answerNorm: 'nh2-ch2-cooh', placeholder: 'Ej: NH₂–CH₂–COOH', exp: 'Aminoácido más sencillo: NH₂–CH₂–COOH.' },
+        { id: 'u3c_b11', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la propan-1-amina:', answerNorm: 'ch3-ch2-ch2-nh2', placeholder: 'Ej: CH₃–CH₂–CH₂–NH₂', exp: 'Amina primaria de 3 carbonos en C-1: CH₃–CH₂–CH₂–NH₂.' },
+        { id: 'u3c_b12', cat: 'B', dir: 'Sentido B • Construcción Estructural', type: 'build', pts: 0.8, q: 'Construye la fórmula semidesarrollada de la N-metilpropanamida:', answerNorm: 'ch3-ch2-co-nh-ch3', placeholder: 'Ej: CH₃–CH₂–CO–NH–CH₃', exp: 'Propanamida sustituida con un metilo en el nitrógeno: CH₃–CH₂–CO–NH–CH₃.' },
+
+        // 18 Mixtos
+        { id: 'u3c_m1', cat: 'M', dir: 'Mixto • Hibridación del Nitrilo', type: 'mcq', pts: 0.62, q: '¿Qué hibridación presentan tanto el carbono como el nitrógeno del grupo ciano (–C≡N)?', opts: ['Ambos tienen hibridación sp (geometría lineal, 180°)', 'Ambos tienen hibridación sp³', 'Carbono sp² y nitrógeno sp³', 'Carbono sp³ y nitrógeno sp'], ans: 0, exp: 'El triple enlace (1 σ + 2 π) requiere hibridación sp en ambos átomos.' },
+        { id: 'u3c_m2', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Diagnostica el error en "1-metilpropanamida" para CH₃–CH₂–CO–NH–CH₃:', opts: ['El metilo está unido al nitrógeno, no al carbono 1: debe ser N-metilpropanamida', 'La cadena tiene 4 carbonos', 'Es una amina', 'El nombre es correcto'], ans: 0, exp: 'Los sustituyentes unidos al átomo de nitrógeno se indican siempre con el locante N- en cursiva.' },
+        { id: 'u3c_m3', cat: 'M', dir: 'Mixto • Conteo de Enlaces σ y π', type: 'mcq', pts: 0.62, q: '¿Cuántos enlaces sigma (σ) y pi (π) hay en el propanonitrilo (CH₃–CH₂–C≡N)?', opts: ['8 σ y 2 π', '7 σ y 3 π', '9 σ y 1 π', '6 σ y 2 π'], ans: 0, exp: '5 C–H (σ) + 2 C–C (σ) + 1 C–N (σ) = 8 enlaces σ, más 2 enlaces π en el triple enlace C≡N.' },
+        { id: 'u3c_m4', cat: 'M', dir: 'Mixto • Hidrólisis de Nitrilos', type: 'mcq', pts: 0.62, q: '¿Qué función orgánica se obtiene al hidrolizar completamente un nitrilo (R–C≡N) en medio ácido con calor?', opts: ['Un ácido carboxílico (R–COOH) + NH₄⁺', 'Un alcohol primario', 'Un éter', 'Un alcano'], ans: 0, exp: 'La hidrólisis completa de nitrilos pasa por la amida intermedia hasta formar el ácido carboxílico.' },
+        { id: 'u3c_m5', cat: 'M', dir: 'Mixto • Isomería de Aminas', type: 'mcq', pts: 0.62, q: '¿Qué relación de isomería existe entre propan-1-amina, N-metiletanamina y N,N-dimetilmetanamina?', opts: ['Isomería constitucional (fórmula C₃H₉N) cambiando el grado de sustitución en N', 'Isomería geométrica', 'No son isómeros', 'Isomería óptica'], ans: 0, exp: 'Las tres comparten la fórmula molecular C₃H₉N (amina 1°, 2° y 3° respectivamente).' },
+        { id: 'u3c_m6', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Un estudiante nombró CH₃–CH₂–C≡N como "etanonitrilo" porque vio dos grupos CH₃–CH₂–. ¿Cuál es el error?', opts: ['Olvidó contar el carbono del grupo –C≡N en la cadena principal: es propanonitrilo (3 C)', 'Es un ácido', 'Debe ser butanonitrilo', 'Faltó el prefijo amino-'], ans: 0, exp: 'El carbono del grupo funcional –C≡N siempre se incluye como C-1 de la cadena principal.' },
+        { id: 'u3c_m7', cat: 'M', dir: 'Mixto • Puentes de Hidrógeno', type: 'mcq', pts: 0.62, q: '¿Por qué la trimetilamina (CH₃)₃N tiene un punto de ebullición mucho menor (3 °C) que su isómero propan-1-amina (48 °C)?', opts: ['Porque la amina terciaria carece de enlaces N–H y no puede formar puentes de hidrógeno entre sí', 'Porque tiene menor masa molar', 'Porque es iónica', 'Porque es un gas noble'], ans: 0, exp: 'Al no tener hidrógenos unidos al nitrógeno, las aminas terciarias no forman puentes de hidrógeno intermoleculares.' },
+        { id: 'u3c_m8', cat: 'M', dir: 'Mixto • Neutralidad de Amidas', type: 'mcq', pts: 0.62, q: 'A diferencia de las aminas, ¿por qué las amidas (R–CONH₂) son prácticamente neutras en agua?', opts: ['Porque el par solitario del nitrógeno está deslocalizado por resonancia con el grupo carbonilo (C=O)', 'Porque no tienen nitrógeno', 'Porque son ácidos fuertes', 'Porque son insolubles'], ans: 0, exp: 'La resonancia hacia el oxígeno carbonílico reduce la disponibilidad del par electrónico del nitrógeno.' },
+        { id: 'u3c_m9', cat: 'M', dir: 'Mixto • Reducción de Nitrilos', type: 'mcq', pts: 0.62, q: '¿Qué compuesto se obtiene al reducir el etanonitrilo (CH₃–C≡N) con H₂/Ni o LiAlH₄?', opts: ['Etanamina (CH₃–CH₂–NH₂)', 'Etanol', 'Ácido etanoico', 'Etano'], ans: 0, exp: 'La reducción del triple enlace C≡N produce una amina primaria con el mismo número de carbonos.' },
+        { id: 'u3c_m10', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Ordena correctamente los sustituyentes en N para CH₃–CH₂–N(CH₃)–CH₂–CH₂–CH₃:', opts: ['N-etil-N-metilpropan-1-amina', 'N-metil-N-etilpropan-1-amina', 'Etilmetilpropilamina', 'N,N-etilmetilpropanamina'], ans: 0, exp: 'Cadena más larga: propan-1-amina; sobre el N se ordenan alfabéticamente: N-etil antes que N-metil.' },
+        { id: 'u3c_m11', cat: 'M', dir: 'Mixto • Conteo Atómico', type: 'mcq', pts: 0.62, q: '¿Cuál es la fórmula molecular de la propanamida?', opts: ['C₃H₇NO', 'C₃H₉N', 'C₃H₅N', 'C₃H₆O₂'], ans: 0, exp: 'CH₃–CH₂–CONH₂ contiene 3 C, 7 H, 1 N y 1 O.' },
+        { id: 'u3c_m12', cat: 'M', dir: 'Mixto • Síntesis de Amidas', type: 'mcq', pts: 0.62, q: '¿Qué enlace une a los aminoácidos para formar péptidos y proteínas?', opts: ['El enlace peptídico (un enlace tipo amida –CO–NH–)', 'Un enlace éter', 'Un enlace éster', 'Un triple enlace'], ans: 0, exp: 'La condensación entre el grupo –COOH de un aminoácido y el –NH₂ de otro forma un enlace amida.' },
+        { id: 'u3c_m13', cat: 'M', dir: 'Mixto • Jerarquía Polifuncional', type: 'mcq', pts: 0.62, q: 'En el compuesto CH₃–O–CH₂–CONH₂, ¿cuál es el nombre IUPAC?', opts: ['2-metoxietanamida', 'Metoxiacetamida', 'N-metoxietanamida', '2-carbamoilmetoxietano'], ans: 0, exp: 'La amida (3.º) vence al éter (9.º); el sustituyente metoxi está en el C-2 de la etanamida.' },
+        { id: 'u3c_m14', cat: 'M', dir: 'Mixto • Isomería Amina-Amida', type: 'mcq', pts: 0.62, q: '¿Son isómeros la etanamida (C₂H₅NO) y el nitroetano (C₂H₅NO₂)?', opts: ['No, difieren en el número de átomos de oxígeno (1 vs 2)', 'Sí, son isómeros de función', 'Sí, son isómeros de posición', 'Sí, son tautómeros'], ans: 0, exp: 'Para ser isómeros deben tener exactamente la misma fórmula molecular.' },
+        { id: 'u3c_m15', cat: 'M', dir: 'Mixto • Reacción Ácido-Base de Aminas', type: 'mcq', pts: 0.62, q: '¿Qué se forma al hacer reaccionar etanamina (CH₃CH₂NH₂) con ácido clorhídrico (HCl)?', opts: ['Cloruro de etilamonio (CH₃CH₂NH₃⁺Cl⁻, una sal soluble en agua)', 'Cloroetano + NH₃', 'Etanamida', 'No reaccionan'], ans: 0, exp: 'Las aminas son bases orgánicas que forman sales de amonio cuaternarias o protonadas con ácidos minerales.' },
+        { id: 'u3c_m16', cat: 'M', dir: 'Mixto • Diagnóstico de Error IUPAC', type: 'mcq', pts: 0.62, q: 'Corrige el nombre "4-cianobutanoico" para N≡C–CH₂–CH₂–CH₂–COOH:', opts: ['Ácido 4-cianobutanoico (faltaba la palabra inicial "Ácido")', '4-carboxibutanonitrilo', 'Ácido pentanodioico', '4-aminobutanoico'], ans: 0, exp: 'Todo ácido carboxílico principal en IUPAC debe comenzar con la palabra "Ácido".' },
+        { id: 'u3c_m17', cat: 'M', dir: 'Mixto • Conteo de Electrones Solitarios', type: 'mcq', pts: 0.62, q: '¿Cuántos pares de electrones no enlazantes posee el nitrógeno en una amina neutra (R–NH₂)?', opts: ['1 par solitario', '2 pares solitarios', '3 pares solitarios', '0 pares solitarios'], ans: 0, exp: 'El nitrógeno (grupo 15, 5 e⁻ de valencia) forma 3 enlaces covalentes y conserva 1 par libre.' },
+        { id: 'u3c_m18', cat: 'M', dir: 'Mixto • Hibridación en Aminas', type: 'mcq', pts: 0.62, q: '¿Qué hibridación y geometría adopta el átomo de nitrógeno en las aminas alifáticas (como la metanamina)?', opts: ['sp³ • Piramidal trigonal (~107°)', 'sp² • Trigonal plana', 'sp • Lineal', 'Cuadrada plana'], ans: 0, exp: 'Los 3 enlaces σ más el par solitario generan una geometría piramidal trigonal con hibridación sp³.' }
+      ]
+    };
+
     const U3_MODULES = [
       {
         id: 'IIIA',
@@ -554,27 +841,15 @@
               <li><strong>Alcohol Primario (1°):</strong> El grupo <code>–OH</code> se une a un carbono primario (<code>R–CH₂–OH</code>). Ej: <em>etanol</em>.</li>
               <li><strong>Alcohol Secundario (2°):</strong> El grupo <code>–OH</code> se une a un carbono secundario (<code>R₂CH–OH</code>). Ej: <em>propan-2-ol</em>.</li>
               <li><strong>Alcohol Terciario (3°):</strong> El grupo <code>–OH</code> se une a un carbono terciario (<code>R₃C–OH</code>). Ej: <em>2-metilpropan-2-ol</em>.</li>
-              <li><strong>Fenoles:</strong> El <code>–OH</code> está unido directamente a un anillo bencénico (<code>C₆H₅–OH</code>), otorgándole acidez débil frente a bases fuertes.</li>
+              <li><strong>Fenoles:</strong> El <code>–OH</code> está unido directamente a un anillo bencénico (<code>C₆H₅–OH</code>), otorgándole acidez débil frente a bases fuertes (NaOH).</li>
             </ul>
           </div>
           <div class="theory-block">
-            <h4>3. Éteres (R–O–R′) y Nomenclatura IUPAC</h4>
-            <p>El radical más corto unido al oxígeno se nombra como sustituyente <strong>alcoxi-</strong> (ej. <em>metoxi-, etoxi-</em>) sobre el alcano principal: <code>CH₃–O–CH₂–CH₃</code> = <strong>metoxietano</strong> (o <em>etil metil éter</em>).</p>
+            <h4>3. Éteres (R–O–R′) y Nomenclatura Sustitutiva</h4>
+            <p>El radical más corto unido al oxígeno se nombra como sustituyente <strong>alcoxi-</strong> (ej. <em>metoxi-, etoxi-</em>) sobre el alcano principal: <code>CH₃–O–CH₂–CH₃</code> = <strong>metoxietano</strong> (isómero funcional del propan-1-ol).</p>
           </div>
         `,
-        labConfig: {
-          options: [
-            { key: 'alc1', label: 'Butan-1-ol (Alcohol 1°)', prop: 'CH₃–CH₂–CH₂–CH₂–OH', detail: 'Carbono carbinol unido a 1 solo carbono. Forma puentes de hidrógeno (alto punto de ebullición).' },
-            { key: 'alc3', label: '2-metilpropan-2-ol (Alcohol 3°)', prop: '(CH₃)₃C–OH', detail: 'Carbono carbinol terciario; resiste la oxidación suave y deshidrata fácilmente formando alquenos.' },
-            { key: 'eter', label: 'Etoxietano (Éter simétrico)', prop: 'CH₃–CH₂–O–CH₂–CH₃', detail: 'Isómero de función del butan-1-ol (C₄H₁₀O). Carece de enlaces O–H, por lo que es muy volátil.' },
-            { key: 'halo', label: '2-clorobutano (Halogenuro 2°)', prop: 'CH₃–CH(Cl)–CH₂–CH₃', detail: 'Los halógenos nunca cambian el sufijo de la cadena; se nombran con el prefijo cloro-.' }
-          ]
-        },
-        questions: [
-          { id: 'u3aq1', dir: 'Sentido A • Estructura → Clasificación', type: 'mcq', pts: 9, q: '¿Cómo se clasifica el alcohol CH₃–CH(OH)–CH₂–CH₃ (butan-2-ol)?', opts: ['Alcohol primario (1°)', 'Alcohol secundario (2°)', 'Alcohol terciario (3°)', 'Fenol'], ans: 1, exp: 'El carbono que porta el grupo –OH está enlazado a dos carbonos vecinos, por lo que es un alcohol secundario (2°).' },
-          { id: 'u3aq2', dir: 'Sentido A • Reglas IUPAC Sustitutivas', type: 'mcq', pts: 9, q: '¿Cuál es el nombre IUPAC sustitutivo correcto para el éter CH₃–O–CH₂–CH₂–CH₃?', opts: ['Propoximetano', '1-metoxipropano', 'Metil propil alcohol', 'Butan-1-ol'], ans: 1, exp: 'El grupo más pequeño (–OCH₃) se nombra como sustituyente metoxi en el carbono 1 del propano: 1-metoxipropano.' },
-          { id: 'u3aq3', dir: 'Sentido B • Nombre → Fórmula Semidesarrollada', type: 'build', pts: 10, q: 'Construye la fórmula semidesarrollada del 2-bromopropano:', keys: ['CH₃', 'CH', '(', 'Br', ')', '–'], answerNorm: 'ch3-ch(br)-ch3', placeholder: 'Ej: CH₃–CH(Br)–CH₃', exp: 'Cadena de 3 carbonos con el sustituyente bromo en el carbono 2: CH₃–CH(Br)–CH₃.' }
-        ]
+        questions: QUESTIONS_BANK.IIIA
       },
       {
         id: 'IIIB',
@@ -600,18 +875,7 @@
             <div class="formula-box">Ácido Carboxílico + Alcohol ⇄ Éster + Agua<br>Nombre IUPAC: [Alcanoato de alquilo] → Ej: Etanoato de metilo (CH₃–COO–CH₃)</div>
           </div>
         `,
-        labConfig: {
-          options: [
-            { key: 'ester1', label: 'Reactor: Ácido Etanoico + Metanol', prop: 'CH₃–COOH + CH₃–OH ⇄ CH₃–COO–CH₃ + H₂O', detail: 'Producto: Etanoato de metilo (acetato de metilo) + Agua. Reacción reversible catalizada por H₂SO₄.' },
-            { key: 'ester2', label: 'Reactor: Ácido Butanoico + Etanol', prop: 'CH₃CH₂CH₂–COOH + CH₃CH₂–OH ⇄ CH₃CH₂CH₂–COOCH₂CH₃ + H₂O', detail: 'Producto: Butanoato de etilo (aroma característico a piña).' },
-            { key: 'poli', label: 'Polifuncional: Ácido 2-hidroxi-4-oxopentanoico', prop: 'CH₃–CO–CH₂–CH(OH)–COOH', detail: 'Prioridad: –COOH (C1, sufijo -oico) > –CO– (C4, prefijo oxo-) > –OH (C2, prefijo hidroxi-).' }
-          ]
-        },
-        questions: [
-          { id: 'u3bq1', dir: 'Sentido A • Jerarquía Polifuncional', type: 'mcq', pts: 9, q: 'En el compuesto CH₃–CO–CH₂–COOH, ¿qué función es principal y cómo se nombra el otro grupo?', opts: ['Cetona principal; –COOH como carboxi-', 'Ácido carboxílico principal; –CO– como 3-oxo-', 'Aldehído principal; –CO– como formil-', 'Éster principal; –OH como hidroxi-'], ans: 1, exp: 'El ácido carboxílico (C1) tiene máxima jerarquía (ácido ...-butanoico) y el carbonilo en C3 se nombra con el prefijo 3-oxo- (ácido 3-oxobutanoico).' },
-          { id: 'u3bq2', dir: 'Sentido A • Nomenclatura de Ésteres', type: 'mcq', pts: 9, q: '¿Cuál es el nombre IUPAC del éster CH₃–CH₂–COO–CH₃?', opts: ['Metanoato de propilo', 'Propanoato de metilo', 'Butanoato de metilo', 'Ácido propanoico'], ans: 1, exp: 'La parte ácida tiene 3 carbonos (propanoato) y el radical unido al oxígeno es metilo: propanoato de metilo.' },
-          { id: 'u3bq3', dir: 'Sentido B • Nombre → Fórmula Semidesarrollada', type: 'build', pts: 10, q: 'Escribe la fórmula semidesarrollada de la butanona (butan-2-ona):', keys: ['CH₃', 'CO', 'CH₂', '–'], answerNorm: 'ch3-co-ch2-ch3', placeholder: 'Ej: CH₃–CO–CH₂–CH₃', exp: 'Cetona de 4 carbonos con el grupo carbonilo en el carbono 2: CH₃–CO–CH₂–CH₃.' }
-        ]
+        questions: QUESTIONS_BANK.IIIB
       },
       {
         id: 'IIIC',
@@ -637,18 +901,7 @@
             <div class="formula-box">1° Ácido (-oico) &gt; 2° Éster (-oato) &gt; 3° Amida (-amida) &gt; 4° Nitrilo (-nitrilo) &gt; 5° Aldehído (-al) &gt; 6° Cetona (-ona) &gt; 7° Alcohol (-ol) &gt; 8° Amina (-amina) &gt; 9° Éter &gt; 10° = / ≡ &gt; 11° Halógenos</div>
           </div>
         `,
-        labConfig: {
-          options: [
-            { key: 'amina3', label: 'N-etil-N-metilpropan-1-amina', prop: 'CH₃–CH₂–CH₂–N(CH₃)–CH₂–CH₃', detail: 'Amina terciaria (3°). Cadena principal: propan-1-amina; sustituyentes sobre N: N-etil y N-metil.' },
-            { key: 'amida', label: '4-cloro-N,N-dimetilbutanamida', prop: 'CH₃–CH(Cl)–CH₂–CO–N(CH₃)₂', detail: 'Amida terciaria con C-1 en el grupo –CO–N– y dos metilos en el nitrógeno (N,N-dimetil).' },
-            { key: 'ciano', label: 'Ácido 3-cianopropanoico', prop: 'N≡C–CH₂–CH₂–COOH', detail: 'El ácido carboxílico (1°) vence al nitrilo (4°), por lo que el grupo –C≡N pasa a prefijo 3-ciano-.' }
-          ]
-        },
-        questions: [
-          { id: 'u3cq1', dir: 'Sentido A • Locantes sobre el Nitrógeno', type: 'mcq', pts: 9, q: '¿Cuál es el nombre IUPAC correcto para CH₃–CH₂–CO–NH–CH₃?', opts: ['N-metilpropanamida', 'N-etilacetamida', 'Butanamida', '1-metilpropanamina'], ans: 0, exp: 'Cadena principal de 3 carbonos con grupo amida (propanamida) y un grupo metilo unido al nitrógeno (N-metil).' },
-          { id: 'u3cq2', dir: 'Sentido A • Prioridad entre Nitrogenadas', type: 'mcq', pts: 9, q: 'En el compuesto H₂N–CH₂–CH₂–CH(CH₃)–C≡N, ¿qué función tiene mayor prioridad IUPAC?', opts: ['La amina (–NH₂)', 'El nitrilo (–C≡N)', 'Ambos tienen igual prioridad', 'Ninguno es grupo funcional'], ans: 1, exp: 'El nitrilo (4.º orden) tiene prioridad sobre la amina (8.º orden), nombrándose 4-amino-2-metilbutanonitrilo.' },
-          { id: 'u3cq3', dir: 'Sentido B • Nombre → Fórmula Semidesarrollada', type: 'build', pts: 10, q: 'Construye la fórmula semidesarrollada del propanonitrilo:', keys: ['CH₃', 'CH₂', 'C≡N', '–'], answerNorm: 'ch3-ch2-c≡n', placeholder: 'Ej: CH₃–CH₂–C≡N', exp: 'Cadena de 3 carbonos donde el carbono 1 forma el triple enlace con el nitrógeno: CH₃–CH₂–C≡N.' }
-        ]
+        questions: QUESTIONS_BANK.IIIC
       },
       {
         id: 'EXAM',
@@ -659,31 +912,40 @@
         maxPts: 16,
         isExam: true,
         questions: [
-          { id: 'u3e1', dir: 'Integradora U-III • Bloque A', type: 'mcq', pts: 4, q: '¿Qué prefijo se utiliza cuando el grupo –OH actúa como función secundaria frente a un ácido carboxílico?', opts: ['oxo-', 'formil-', 'hidroxi-', 'alcoxi-'], ans: 2, exp: 'Cuando hay un grupo de mayor jerarquía, el –OH se nombra como sustituyente hidroxi-.' },
-          { id: 'u3e2', dir: 'Integradora U-III • Bloque B', type: 'mcq', pts: 4, q: '¿Qué reactivos producen el éster etanoato de etilo mediante esterificación de Fischer?', opts: ['Ácido metanoico + etanol', 'Ácido etanoico + etanol', 'Etanal + metanol', 'Propanona + agua'], ans: 1, exp: 'El ácido etanoico (2 C) y el etanol (2 C) condensan formando etanoato de etilo y agua.' },
-          { id: 'u3e3', dir: 'Integradora U-III • Bloque C', type: 'mcq', pts: 4, q: 'En la jerarquía IUPAC, ¿cuál de los siguientes grupos funcionales tiene MAYOR prioridad?', opts: ['Cetona (–CO–)', 'Alcohol (–OH)', 'Amida (–CONH₂)', 'Amina (–NH₂)'], ans: 2, exp: 'Las amidas (3.º) superan a aldehídos, cetonas (6.º), alcoholes (7.º) y aminas (8.º).' },
-          { id: 'u3e4', dir: 'Integradora U-III • Bloque C', type: 'mcq', pts: 4, q: '¿Cómo se clasifica la amina (CH₃)₃N (trimetilamina)?', opts: ['Amina primaria (1°)', 'Amina secundaria (2°)', 'Amina terciaria (3°)', 'Amida primaria'], ans: 2, exp: 'El átomo de nitrógeno está unido a 3 radicales metilo y carece de hidrógenos, por lo que es una amina terciaria (3°).' }
+          { id: 'u3e1', cat: 'E', dir: 'Integradora U-III • Bloque A', type: 'mcq', pts: 4, q: '¿Qué prefijo se utiliza cuando el grupo –OH actúa como función secundaria frente a un ácido carboxílico?', opts: ['oxo-', 'formil-', 'hidroxi-', 'alcoxi-'], ans: 2, exp: 'Cuando hay un grupo de mayor jerarquía, el –OH se nombra como sustituyente hidroxi-.' },
+          { id: 'u3e2', cat: 'E', dir: 'Integradora U-III • Bloque B', type: 'mcq', pts: 4, q: '¿Qué reactivos producen el éster etanoato de etilo mediante esterificación de Fischer?', opts: ['Ácido metanoico + etanol', 'Ácido etanoico + etanol', 'Etanal + metanol', 'Propanona + agua'], ans: 1, exp: 'El ácido etanoico (2 C) y el etanol (2 C) condensan formando etanoato de etilo y agua.' },
+          { id: 'u3e3', cat: 'E', dir: 'Integradora U-III • Bloque C', type: 'mcq', pts: 4, q: 'En la jerarquía IUPAC, ¿cuál de los siguientes grupos funcionales tiene MAYOR prioridad?', opts: ['Cetona (–CO–)', 'Alcohol (–OH)', 'Amida (–CONH₂)', 'Amina (–NH₂)'], ans: 2, exp: 'Las amidas (3.º) superan a aldehídos, cetonas (6.º), alcoholes (7.º) y aminas (8.º).' },
+          { id: 'u3e4', cat: 'E', dir: 'Integradora U-III • Bloque C', type: 'mcq', pts: 4, q: '¿Cómo se clasifica la amina (CH₃)₃N (trimetilamina)?', opts: ['Amina primaria (1°)', 'Amina secundaria (2°)', 'Amina terciaria (3°)', 'Amida primaria'], ans: 2, exp: 'El átomo de nitrógeno está unido a 3 radicales metilo y carece de hidrógenos, por lo que es una amina terciaria (3°).' }
         ]
       }
+    ];
+
+    const DEFAULT_RESOURCES = [
+      { id: 'u3-cm-01', modulo: 'IIIA', titulo: 'Clase Magistral Interactiva — Unidad III', subtitulo: 'Visualizador completo con 5 pestañas interactivas: Jerarquía IUPAC, Oxigenadas, Reactor de Esterificación y Nitrogenadas.', tipo: 'app_html', url: CLASE_MAGISTRAL_URL },
+      { id: 'u3-fc-01', modulo: 'IIIA', titulo: 'Flashcards 3D — Repaso Espaciado (Unidad III)', subtitulo: 'Tarjetas interactivas con recurrencia espaciada para reforzar nomenclatura, propiedades y jerarquía IUPAC.', tipo: 'flashcards_json', url: FLASHCARDS_APP_URL }
     ];
 
     const state = {
       activeTab: 'IIIA',
       stage: 'theory',
-      labChoice: { IIIA: 'alc1', IIIB: 'ester1', IIIC: 'amina3' },
-      answers: JSON.parse(safeStorage.get('quimlab_u3_answers_v1') || '{}'),
+      trainerFilter: 'ALL',
+      labIndex: { IIIA: 0, IIIB: 0, IIIC: 0 },
+      fischerAcid: 1,
+      fischerAlc: 0,
+      answers: JSON.parse(safeStorage.get('quimlab_u3_answers_v2') || '{}'),
       student: JSON.parse(safeStorage.get('quimlab_student_v1') || 'null'),
       tutor: JSON.parse(safeStorage.get('quimlab_tutor_v1') || 'null'),
       gasUrl: safeStorage.get('quimlab_gas_url_v1') || DEFAULT_GAS_URL,
-      resources: [
-        { id: 'u3-cm-01', modulo: 'IIIA', titulo: 'Clase Magistral Interactiva — Unidad III', subtitulo: 'Visualizador completo con 6 pestañas interactivas: Jerarquía IUPAC, Oxigenadas, Reactor de Esterificación y Nitrogenadas.', tipo: 'app_html', url: CLASE_MAGISTRAL_URL, autor: 'Prof. Jesús Pulido V.' }
-      ],
-      cloudStudents: [],
+      resources: JSON.parse(safeStorage.get('quimlab_u3_resources_v2') || 'null') || DEFAULT_RESOURCES,
       statusMsg: ''
     };
 
     function saveLocalProgress() {
-      safeStorage.set('quimlab_u3_answers_v1', JSON.stringify(state.answers));
+      safeStorage.set('quimlab_u3_answers_v2', JSON.stringify(state.answers));
+    }
+
+    function saveLocalResources() {
+      safeStorage.set('quimlab_u3_resources_v2', JSON.stringify(state.resources));
     }
 
     function generateCodeFromCedula(rawCedula) {
@@ -701,13 +963,13 @@
       mod.questions.forEach(q => {
         if (state.answers[q.id] && state.answers[q.id].ok) pts += q.pts;
       });
-      return Math.min(pts, mod.maxPts);
+      return Math.min(mod.maxPts, Math.round(pts * 10) / 10);
     }
 
     function getTotalScore() {
       let total = 0;
       U3_MODULES.forEach(m => { total += getModuleScore(m.id); });
-      return Math.min(100, total);
+      return Math.min(100, Math.round(total));
     }
 
     function applyTheme() {
@@ -733,7 +995,119 @@
       } catch (e) {}
     }
 
+    async function syncResourcesFromCloud() {
+      if (!state.gasUrl) return;
+      state.statusMsg = '⏳ Sincronizando recursos con Google Sheets...';
+      renderApp();
+      try {
+        const res = await fetch(`${state.gasUrl}?action=getResources&unit=U3`);
+        const data = await res.json();
+        if (Array.isArray(data.resources) && data.resources.length) {
+          state.resources = data.resources;
+          saveLocalResources();
+        }
+        state.statusMsg = '✅ Recursos sincronizados con Google Sheets.';
+      } catch (e) {
+        state.statusMsg = 'ℹ️ Recursos locales activos.';
+      }
+      renderApp();
+    }
+
+    function handleJsonDeckUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            state.statusMsg = '⚠️ El archivo .json debe contener un arreglo de tarjetas.';
+            renderApp();
+            return;
+          }
+          const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(parsed));
+          const urlInput = document.getElementById('resUrlInput');
+          const titleInput = document.getElementById('resTitleInput');
+          const descInput = document.getElementById('resDescInput');
+          if (urlInput) urlInput.value = dataUri;
+          if (titleInput && !titleInput.value.trim()) titleInput.value = `Flashcards NotebookLM: ${file.name.replace(/\.json$/i, '')}`;
+          if (descInput && !descInput.value.trim()) descInput.value = `Mazo interactivo de ${parsed.length} tarjetas generado con NotebookLM.`;
+          state.statusMsg = `✅ Mazo "${file.name}" cargado (${parsed.length} tarjetas). Pulsa "Publicar en Vivo".`;
+          renderApp();
+        } catch (err) {
+          state.statusMsg = '❌ El archivo seleccionado no es un JSON válido.';
+          renderApp();
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function publishResource() {
+      const modulo = document.getElementById('resModSelect')?.value || 'IIIA';
+      const tipo = document.getElementById('resTypeSelect')?.value || 'pdf_drive';
+      const titulo = (document.getElementById('resTitleInput')?.value || '').trim();
+      const subtitulo = (document.getElementById('resDescInput')?.value || '').trim();
+      const rawUrl = (document.getElementById('resUrlInput')?.value || '').trim();
+      if (!titulo || !rawUrl) {
+        state.statusMsg = '⚠️ Completa el título y el enlace o archivo .json del recurso.';
+        renderApp();
+        return;
+      }
+      const normUrl = normalizeResourceUrl(rawUrl, tipo);
+      const newItem = { id: 'u3-' + Date.now(), modulo, titulo, subtitulo: subtitulo || 'Material complementario de Unidad III.', tipo, url: normUrl };
+      state.resources.unshift(newItem);
+      saveLocalResources();
+
+      if (state.gasUrl && !normUrl.startsWith('data:')) {
+        try {
+          await fetch(state.gasUrl, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'addResource', unit: 'U3', resource: newItem })
+          });
+          state.statusMsg = '✅ Publicado en vivo en Google Sheets para todos los estudiantes.';
+        } catch (e) {
+          state.statusMsg = '✅ Guardado en este dispositivo (sin conexión a Google Sheets).';
+        }
+      } else {
+        state.statusMsg = '✅ Mazo/Recurso publicado en el bloque seleccionado.';
+      }
+      renderApp();
+    }
+
+    function deleteResource(id) {
+      state.resources = state.resources.filter(r => r.id !== id);
+      saveLocalResources();
+      renderApp();
+    }
+
+    function openFlashcardsApp(customMazoUrl) {
+      const target = customMazoUrl
+        ? (customMazoUrl.startsWith(FLASHCARDS_APP_URL) ? customMazoUrl : `${FLASHCARDS_APP_URL}?mazo=${encodeURIComponent(customMazoUrl)}`)
+        : FLASHCARDS_APP_URL;
+
+      const isHostedWeb = /^https?:$/i.test(window.location.protocol) && window.origin !== 'null';
+      if (isHostedWeb) {
+        openResourceViewer('🧠 QuimLab: Flashcards con Recurrencia Espaciada', target);
+        return;
+      }
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">🧠 QuimLab: Flashcards 3D</h3>
+          <button class="btn btn-soft" onclick="closeModal()">✕</button>
+        </div>
+        <div class="theory-block">
+          <h4>Módulo de Memoria Activa y Recurrencia Espaciada</h4>
+          <p>En <strong>GitHub Pages</strong>, este botón abre directamente <code>QuimLab_Flashcards.html</code> (o el mazo <code>.json</code> asignado al bloque).</p>
+          <p>En la vista previa de Gemini Canvas, cambia al archivo <strong>«QuimLab: Flashcards con Recurrencia Espaciada»</strong> en el menú superior para probarlo.</p>
+        </div>
+      `);
+    }
+
     function openResourceViewer(title, url) {
+      if (url === CLASE_MAGISTRAL_URL || String(title).includes('Clase Magistral')) {
+        openMasterclassViewer();
+        return;
+      }
       const root = document.getElementById('viewerRoot');
       root.innerHTML = `
         <div class="viewer-fullscreen">
@@ -764,11 +1138,7 @@
         </div>
         <div class="theory-block">
           <h4>Estás en la Vista Previa de Gemini Canvas</h4>
-          <p>En el visor previo de Gemini cada archivo se ejecuta por separado.</p>
-          <ul>
-            <li><strong>Para volver aquí ahora:</strong> elige <strong>«QuimLab Unidades I y II»</strong> en el selector superior de archivos de Canvas.</li>
-            <li><strong>En tu sitio web GitHub Pages:</strong> al tener <code>index.html</code> y <code>unidad3.html</code> en tu repositorio <code>QuimLab-Organica-IA</code>, este botón regresará directamente a las Unidades I y II conservando tu progreso.</li>
-          </ul>
+          <p>En tu sitio web GitHub Pages (<code>QuimLab-Organica-IA</code>), este botón abre <code>index.html</code> conservando tu progreso.</p>
         </div>
       `);
     }
@@ -871,12 +1241,12 @@
           <button class="btn btn-soft" onclick="closeModal()">✕</button>
         </div>
         <div class="theory-block">
-          <h4>1. Clase Magistral y Bloques III.A, III.B, III.C</h4>
-          <p>Comienza explorando <strong>🎓 Clase Magistral</strong> al inicio de la barra de módulos para obtener una visión interactiva panorámica, y luego avanza por los bloques <strong>M-III.A</strong>, <strong>M-III.B</strong>, <strong>M-III.C</strong> y la <strong>Autoevaluación U-III</strong>.</p>
+          <h4>1. Estructura Pedagógica de 5.º Año</h4>
+          <p>Cada módulo (<strong>M-III.A</strong>, <strong>M-III.B</strong>, <strong>M-III.C</strong>) integra <strong>Bases Conceptuales</strong>, <strong>Laboratorio Interactivo (12 casos)</strong> y <strong>Entrenador Direccional (42 ejercicios)</strong>, además de <strong>🧠 Flashcards 3D</strong> y <strong>🎓 Clase Magistral</strong>.</p>
         </div>
         <div class="theory-block">
-          <h4>2. Código Único con Unidades I y II</h4>
-          <p>Tu mismo código estudiantil generado por <strong>Cédula</strong> (<code>QL-CÉDULA-DÍGITO</code>) sincroniza automáticamente tu calificación de Unidad III con tu docente.</p>
+          <h4>2. Sincronización por Cédula</h4>
+          <p>Usa tu mismo código <code>QL-CÉDULA-DÍGITO</code> de Unidades I y II para registrar tu dominio de Unidad III en Google Sheets.</p>
         </div>
       `);
     }
@@ -912,11 +1282,11 @@
           <button class="btn btn-soft" onclick="closeModal()">✕</button>
         </div>
         <div class="theory-block">
-          <h4>Pasos Clave para Compuestos Polifuncionales</h4>
+          <h4>Estrategia de Resolución IUPAC</h4>
           <ul>
-            <li>Identifica primero el <strong>grupo funcional de mayor jerarquía</strong> (define el sufijo final y el carbono 1).</li>
-            <li>Todos los demás grupos funcionales presentes pasan automáticamente a nombrarse como <strong>prefijos secundarios</strong> en orden alfabético.</li>
-            <li>En aminas y amidas sustituidas en el nitrógeno, usa siempre los locantes <strong>N-</strong> o <strong>N,N-</strong>.</li>
+            <li>Identifica el <strong>grupo funcional principal</strong> según la tabla de 11 órdenes; este define el sufijo y el carbono 1.</li>
+            <li>Los grupos funcionales secundarios se escriben como <strong>prefijos en orden alfabético</strong>.</li>
+            <li>En aminas y amidas sustituidas en el nitrógeno, emplea siempre <strong>N-</strong> o <strong>N,N-</strong>.</li>
           </ul>
         </div>
       `);
@@ -924,11 +1294,7 @@
 
     function openGeminiBridgeModal() {
       const mod = U3_MODULES.find(m => m.id === state.activeTab) || U3_MODULES[0];
-      const isPractice = state.stage === 'trainer' || mod.isExam;
-      const basePrompt = isPractice
-        ? `Actúa como tutor socrático de Química Orgánica (Unidad III, 5.º año). Estoy practicando "${mod.title}". Guíame con pistas sobre la jerarquía IUPAC sin darme la respuesta directa. Mi duda es: `
-        : `Actúa como profesor de Química Orgánica (Unidad III, 5.º año). Estoy estudiando "${mod.title}" (${mod.desc}). Explícame con claridad y un ejemplo paso a paso: `;
-
+      const basePrompt = `Actúa como tutor socrático de Química Orgánica (Unidad III, 5.º año). Estoy trabajando en "${mod.title}". Guíame paso a paso con pistas claras sin darme la respuesta directa. Mi duda es: `;
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <h3 style="margin:0;">✨ Asistente Puente con Gemini</h3>
@@ -941,7 +1307,7 @@
 
     function copyAndOpenGemini(prefix) {
       const q = (document.getElementById('geminiU3Query')?.value || '').trim();
-      try { navigator.clipboard.writeText(prefix + (q || 'Explica los conceptos principales de este bloque.')); } catch (e) {}
+      try { navigator.clipboard.writeText(prefix + (q || 'Explica los conceptos clave de este bloque.')); } catch (e) {}
       window.open('https://gemini.google.com/app', '_blank', 'noopener');
     }
 
@@ -951,7 +1317,7 @@
           <h3 style="margin:0;">👤 Ingresar con Cédula</h3>
           <button class="btn btn-soft" onclick="closeModal()">✕</button>
         </div>
-        <p style="font-size:0.82rem;color:#475569;">Ingresa tu <strong>Cédula</strong> para usar tu mismo código <code>QL-...</code> de Unidades I y II y sincronizar tu nota de Unidad III.</p>
+        <p style="font-size:0.82rem;color:#475569;">Ingresa tu <strong>Cédula</strong> para usar tu mismo código <code>QL-...</code> de Unidades I y II.</p>
         <input id="u3CedulaInput" class="text-input" placeholder="Número de Cédula (ej. 31456789)" />
         <button class="btn btn-primary" style="width:100%;" onclick="u3StudentLogin()">🔓 Ingresar</button>
       `);
@@ -999,16 +1365,25 @@
     function insertChemKey(inputId, token) {
       const el = document.getElementById(inputId);
       if (!el) return;
-      el.value += token;
+      if (token === '⌫') el.value = el.value.slice(0, -1);
+      else if (token === 'Limpiar') el.value = '';
+      else el.value += token;
       el.focus();
     }
 
     function checkBuildAnswer(qId, expectedNorm) {
       const el = document.getElementById('input_' + qId);
       if (!el) return;
-      const clean = el.value.toLowerCase().replace(/\s+/g, '').replace(/—|−/g, '-');
-      const ok = clean === expectedNorm.toLowerCase().replace(/\s+/g, '').replace(/—|−/g, '-');
-      state.answers[qId] = { ok, text: el.value };
+      const userNorm = normalizeChemFormula(el.value);
+      const expNorm = normalizeChemFormula(expectedNorm);
+      const ok = userNorm === expNorm;
+      let hint = '';
+      if (!ok) {
+        if (!userNorm) hint = 'Usa el teclado químico táctil para construir la fórmula.';
+        else if (userNorm.replace(/-/g, '') === expNorm.replace(/-/g, '')) hint = 'Revisa los guiones de enlace entre grupos (–).';
+        else hint = 'Verifica el número de carbonos y la ubicación del grupo funcional.';
+      }
+      state.answers[qId] = { ok, text: el.value, hint };
       saveLocalProgress();
       syncU3ScoreToCloud();
       renderApp();
@@ -1026,10 +1401,10 @@
       const totalPts = getTotalScore();
       const isTutor = Boolean(state.tutor);
       const activeMod = U3_MODULES.find(m => m.id === state.activeTab) || U3_MODULES[0];
+      const modResources = state.resources.filter(r => r.modulo === activeMod.id);
 
       document.getElementById('app').innerHTML = `
         <div class="container">
-          <!-- Portada Pastel Unidad III (sin texto superior y título en dos líneas) -->
           <header class="hero-card">
             <h1 class="hero-title-main">⚗️ QuimLab: Unidad III</h1>
             <span class="hero-title-sub">Funciones Oxigenadas y Nitrogenadas</span>
@@ -1057,7 +1432,7 @@
               ${isTutor ? `
                 <div class="identity-text">
                   <strong>👩‍🏫 Sesión Docente: ${state.tutor.nombre}</strong><br>
-                  Gestión de Recursos Unidad III activa.
+                  Oficina Docente en Vivo y publicación de mazos NotebookLM activa.
                 </div>
                 <div class="identity-actions">
                   <button class="btn btn-soft" onclick="state.tutor=null;safeStorage.remove('quimlab_tutor_v1');state.activeTab='IIIA';renderApp()">Cerrar sesión</button>
@@ -1065,7 +1440,7 @@
               ` : state.student ? `
                 <div class="identity-text">
                   <strong>🎓 ${state.student.nombre} (${state.student.codigo})</strong><br>
-                  ${state.student.institucion || 'QuimLab'} • ${state.student.anio || '5.º Año'} (${state.student.seccion || 'A'}) — Sincronizado.
+                  Sincronizado con Unidades I y II.
                 </div>
                 <div class="identity-actions">
                   <button class="btn btn-soft" onclick="state.student=null;safeStorage.remove('quimlab_student_v1');renderApp()">Salir</button>
@@ -1083,19 +1458,20 @@
             </div>
           </header>
 
-          <!-- Botón negro "⬅️ Ir a Unidades I y II" justo encima de los selectores de módulos -->
+          <!-- Fila Superior: Regreso a U-I/II + Acceso directo a Flashcards 3D -->
           <div class="nav-return-row">
-            <button type="button" class="btn-back-u12" style="border:none;cursor:pointer;" onclick="navigateToUnits12()">⬅️ Ir a Unidades I y II</button>
+            <button type="button" class="btn-back-u12" onclick="navigateToUnits12()">⬅️ Ir a Unidades I y II</button>
+            <button type="button" class="btn-flashcards-top" onclick="openFlashcardsApp()">🧠 Flashcards 3D</button>
           </div>
 
-          <!-- Fila de Módulos: Clase Magistral al principio + M-III.A, M-III.B, M-III.C + Autoevaluación -->
+          <!-- Fila de Módulos -->
           <nav class="tabs-scroll" aria-label="Módulos Unidad III">
             <button type="button" class="tab-pill masterclass-pill" onclick="openMasterclassViewer()">
               <span>🎓 Clase Magistral</span>
             </button>
 
             ${U3_MODULES.map(m => `
-              <button class="tab-pill ${state.activeTab === m.id ? 'active' : ''}" onclick="state.activeTab='${m.id}';renderApp()">
+              <button class="tab-pill ${state.activeTab === m.id ? 'active' : ''}" onclick="state.activeTab='${m.id}';state.trainerFilter='ALL';renderApp()">
                 <span>${m.shortTitle}</span>
                 <span class="badge-pts">${getModuleScore(m.id)}/${m.maxPts}</span>
               </button>
@@ -1110,10 +1486,59 @@
 
           ${state.activeTab === 'bank' && isTutor ? `
             <div class="module-header-card">
-              <span class="unit-tag">GESTIÓN DOCENTE • UNIDAD III</span>
-              <h2 class="module-title">📂 Banco de Recursos — Unidad III</h2>
-              <p class="module-desc">Gestiona los simuladores y guías de Unidad III o regresa a Unidades I y II para el directorio completo de estudiantes.</p>
-              <button type="button" class="btn btn-primary" onclick="openMasterclassViewer()">🎓 Abrir Clase Magistral Unidad III</button>
+              <span class="unit-tag">OFICINA DOCENTE EN VIVO • UNIDAD III</span>
+              <h2 class="module-title">📂 Banco de Recursos y Mazos NotebookLM</h2>
+              <p class="module-desc">Publica videos de YouTube, presentaciones PDF de Google Drive, simuladores HTML o mazos de Flashcards (.json) generados por NotebookLM en M-III.A, M-III.B o M-III.C.</p>
+
+              ${state.statusMsg ? `<div class="feedback-box feedback-ok" style="margin-bottom:10px;">${state.statusMsg}</div>` : ''}
+
+              <div class="theory-block">
+                <h4>➕ Publicar Nuevo Recurso o Mazo Flashcards</h4>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <select id="resModSelect" class="select-input">
+                    <option value="IIIA">M-III.A: Halógenos y Oxigenadas 1°</option>
+                    <option value="IIIB">M-III.B: Carbonílicas y Carboxílicas</option>
+                    <option value="IIIC">M-III.C: Funciones Nitrogenadas</option>
+                  </select>
+                  <select id="resTypeSelect" class="select-input">
+                    <option value="flashcards_json">🧠 Mazo Flashcards NotebookLM (.json)</option>
+                    <option value="pdf_drive">📑 Presentación / PDF (Google Drive)</option>
+                    <option value="video_yt">🎬 Video Explicativo (YouTube)</option>
+                    <option value="app_html">🧪 Simulador / App HTML</option>
+                    <option value="web_ext">🔗 Enlace Web Externo</option>
+                  </select>
+                </div>
+                <input id="resTitleInput" class="text-input" placeholder="Título del recurso o mazo (ej. Flashcards Alcoholes y Éteres)" />
+                <input id="resDescInput" class="text-input" placeholder="Descripción breve para los estudiantes" />
+                <input id="resUrlInput" class="text-input" placeholder="Pega enlace (Drive, YouTube, ruta .json) o carga archivo abajo" />
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+                  <label class="btn btn-soft" style="cursor:pointer;">
+                    📂 Seleccionar archivo .json de NotebookLM
+                    <input type="file" accept=".json,application/json" style="display:none;" onchange="handleJsonDeckUpload(this)" />
+                  </label>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button class="btn btn-primary" onclick="publishResource()">☁️ Publicar en Vivo</button>
+                  <button class="btn btn-soft" onclick="syncResourcesFromCloud()">🔄 Sincronizar</button>
+                </div>
+              </div>
+
+              <h4 style="margin:14px 0 8px;">📚 Recursos Activos en Unidad III (${state.resources.length})</h4>
+              ${state.resources.map(r => `
+                <div class="res-item">
+                  <div class="res-meta">
+                    <span class="res-badge">${r.modulo} • ${r.tipo.toUpperCase()}</span>
+                    <div style="font-weight:800;font-size:0.88rem;">${r.titulo}</div>
+                    <div style="font-size:0.78rem;color:#475569;">${r.subtitulo}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn btn-primary" onclick="openResourceViewer('${r.titulo.replace(/'/g, '')}', '${r.url}')">▶ Abrir</button>
+                    <button class="btn btn-danger-soft" onclick="deleteResource('${r.id}')">🗑️</button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           ` : `
             <section class="module-header-card">
@@ -1127,10 +1552,10 @@
                     <span>📚 Bases</span><span>Conceptuales</span>
                   </button>
                   <button class="stage-btn ${state.stage === 'lab' ? 'active' : ''}" onclick="state.stage='lab';renderApp()">
-                    <span>🔬 Laboratorio</span><span>Interactivo</span>
+                    <span>🔬 Laboratorio</span><span>(12 Casos)</span>
                   </button>
                   <button class="stage-btn ${state.stage === 'trainer' ? 'active' : ''}" onclick="state.stage='trainer';renderApp()">
-                    <span>🎯 Entrenador</span><span>Bidireccional</span>
+                    <span>🎯 Entrenador</span><span>(42 Ejercicios)</span>
                   </button>
                 </div>
               ` : ''}
@@ -1139,72 +1564,137 @@
             ${(!activeMod.isExam && state.stage === 'theory') ? `
               <div class="content-card">
                 <div class="content-banner">
-                  <span>📚 Bases Conceptuales • Desliza para estudiar</span>
-                  <span class="sub">Química 2 (Unidad III)</span>
+                  <span>📚 Bases Conceptuales • Química Orgánica 5.º Año</span>
+                  <span class="sub">Unidad III</span>
                 </div>
-                <div class="content-body">${activeMod.theory}</div>
+                <div class="content-body">
+                  ${activeMod.theory}
+
+                  <div class="resource-shelf">
+                    <h4>🎬 Material Audiovisual, Presentaciones y Flashcards del Bloque</h4>
+                    ${modResources.length ? modResources.map(r => `
+                      <div class="res-item">
+                        <div class="res-meta">
+                          <span class="res-badge">${r.tipo === 'flashcards_json' ? '🧠 MAZO FLASHCARDS' : '📑 RECURSO INTERACTIVO'}</span>
+                          <div style="font-weight:800;font-size:0.88rem;">${r.titulo}</div>
+                          <div style="font-size:0.78rem;color:#475569;">${r.subtitulo}</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openResourceViewer('${r.titulo.replace(/'/g, '')}', '${r.url}')">▶ Abrir Recurso</button>
+                      </div>
+                    `).join('') : `
+                      <div class="res-item">
+                        <div class="res-meta">
+                          <span class="res-badge">🧠 REPASO ESPACIADO</span>
+                          <div style="font-weight:800;font-size:0.88rem;">Flashcards 3D — ${activeMod.shortTitle}</div>
+                          <div style="font-size:0.78rem;color:#475569;">Practica tarjetas interactivas de memoria activa para este módulo.</div>
+                        </div>
+                        <button class="btn btn-primary" onclick="openFlashcardsApp()">▶ Abrir Flashcards</button>
+                      </div>
+                    `}
+                  </div>
+                </div>
               </div>
             ` : ''}
 
-            ${(!activeMod.isExam && state.stage === 'lab' && activeMod.labConfig) ? (() => {
-              const selKey = state.labChoice[activeMod.id] || activeMod.labConfig.options[0].key;
-              const item = activeMod.labConfig.options.find(o => o.key === selKey) || activeMod.labConfig.options[0];
+            ${(!activeMod.isExam && state.stage === 'lab' && LAB_DATA[activeMod.id]) ? (() => {
+              const list = LAB_DATA[activeMod.id];
+              const idx = state.labIndex[activeMod.id] || 0;
+              const item = list[idx] || list[0];
+              const acids = [['Ácido metanoico', 'H–COO', 'Metanoato'], ['Ácido etanoico', 'CH₃–COO', 'Etanoato'], ['Ácido propanoico', 'CH₃CH₂–COO', 'Propanoato']];
+              const alcs = [['Metanol', 'CH₃', 'metilo'], ['Etanol', 'CH₂CH₃', 'etilo'], ['Propan-1-ol', 'CH₂CH₂CH₃', 'propilo']];
               return `
                 <div class="content-card">
                   <div class="content-banner">
-                    <span>🔬 Laboratorio Conceptual Interactivo</span>
-                    <span class="sub">Explora cada función</span>
+                    <span>🔬 Laboratorio Interactivo (Caso ${idx + 1} de ${list.length})</span>
+                    <span class="sub">${activeMod.shortTitle}</span>
                   </div>
                   <div class="content-body">
+                    <select class="lab-select" onchange="state.labIndex['${activeMod.id}']=Number(this.value);renderApp()">
+                      ${list.map((o, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${o.label}</option>`).join('')}
+                    </select>
+
                     <div class="lab-controls">
-                      ${activeMod.labConfig.options.map(o => `
-                        <button class="lab-chip ${o.key === item.key ? 'active' : ''}" onclick="state.labChoice['${activeMod.id}']='${o.key}';renderApp()">${o.label}</button>
-                      `).join('')}
+                      ${list.map((o, i) => `<button class="lab-chip ${i === idx ? 'active' : ''}" onclick="state.labIndex['${activeMod.id}']=${i};renderApp()">#${i + 1}</button>`).join('')}
                     </div>
+
                     <div class="lab-display">
                       <h4 style="margin:0 0 8px;color:var(--accent-dark);">${item.label}</h4>
                       <div class="formula-box">${item.prop}</div>
-                      <p style="margin:6px 0 0;font-size:0.86rem;">${item.detail}</p>
+                      <p style="margin:6px 0 10px;font-size:0.86rem;">${item.detail}</p>
+                      <div style="display:flex;justify-content:space-between;gap:8px;">
+                        <button class="btn btn-soft" onclick="state.labIndex['${activeMod.id}']=${(idx - 1 + list.length) % list.length};renderApp()">⬅️ Anterior</button>
+                        <button class="btn btn-primary" onclick="state.labIndex['${activeMod.id}']=${(idx + 1) % list.length};renderApp()">Siguiente ➡️</button>
+                      </div>
                     </div>
+
+                    ${activeMod.id === 'IIIB' ? `
+                      <div class="theory-block" style="margin-top:14px;">
+                        <h4>⚗️ Reactor Interactivo de Esterificación de Fischer</h4>
+                        <div class="lab-controls">
+                          ${acids.map((a, i) => `<button class="lab-chip ${state.fischerAcid === i ? 'active' : ''}" onclick="state.fischerAcid=${i};renderApp()">${a[0]}</button>`).join('')}
+                        </div>
+                        <div class="lab-controls">
+                          ${alcs.map((a, i) => `<button class="lab-chip ${state.fischerAlc === i ? 'active' : ''}" onclick="state.fischerAlc=${i};renderApp()">+ ${a[0]}</button>`).join('')}
+                        </div>
+                        <div class="formula-box">${acids[state.fischerAcid][1]}H + HO–${alcs[state.fischerAlc][1]} ⇄ ${acids[state.fischerAcid][1]}–${alcs[state.fischerAlc][1]} + H₂O</div>
+                        <p><strong>Éster obtenido:</strong> ${acids[state.fischerAcid][2]} de ${alcs[state.fischerAlc][2]} + Agua.</p>
+                      </div>
+                    ` : ''}
                   </div>
                 </div>
               `;
             })() : ''}
 
-            ${(activeMod.isExam || state.stage === 'trainer') ? `
-              <div class="content-card">
-                <div class="content-banner">
-                  <span>${activeMod.isExam ? '🏆 Autoevaluación Unidad III (16 pts)' : `🎯 Entrenador Bidireccional (${activeMod.maxPts} pts)`}</span>
-                  <span class="sub">Puntaje: ${getModuleScore(activeMod.id)}/${activeMod.maxPts}</span>
-                </div>
-                <div class="content-body">
-                  ${activeMod.questions.map((q, idx) => {
-                    const prev = state.answers[q.id];
-                    return `
-                      <div class="quiz-card">
-                        <span class="quiz-dir">${q.dir} • ${q.pts} pts</span>
-                        <p class="quiz-q">${idx + 1}. ${q.q}</p>
-                        ${q.type === 'mcq' ? q.opts.map((opt, oIdx) => {
-                          let cls = 'opt-btn';
-                          if (prev) {
-                            if (oIdx === q.ans) cls += ' correct';
-                            else if (prev.chosen === oIdx) cls += ' wrong';
-                          }
-                          return `<button class="${cls}" onclick="selectAnswerMcq('${q.id}', ${oIdx}, ${q.ans})">${opt}</button>`;
-                        }).join('') : `
-                          <div class="chem-keyboard">
-                            ${q.keys.map(k => `<button type="button" class="key-btn" onclick="insertChemKey('input_${q.id}', '${k}')">${k}</button>`).join('')}
-                          </div>
-                          <input id="input_${q.id}" class="text-input" value="${prev ? (prev.text || '') : ''}" placeholder="${q.placeholder}" />
-                          <button class="btn btn-primary" onclick="checkBuildAnswer('${q.id}', '${q.answerNorm}')">✔️ Verificar Construcción</button>
-                        `}
-                        ${prev ? `<div class="feedback-box ${prev.ok ? 'feedback-ok' : 'feedback-err'}">${prev.ok ? '✅ ¡Correcto! ' : '❌ Revisa: '}${q.exp}</div>` : ''}
+            ${(activeMod.isExam || state.stage === 'trainer') ? (() => {
+              const filtered = activeMod.isExam || state.trainerFilter === 'ALL'
+                ? activeMod.questions
+                : activeMod.questions.filter(q => q.cat === state.trainerFilter);
+              return `
+                <div class="content-card">
+                  <div class="content-banner">
+                    <span>${activeMod.isExam ? '🏆 Autoevaluación Unidad III (16 pts)' : `🎯 Entrenador Direccional (${activeMod.maxPts} pts)`}</span>
+                    <span class="sub">Puntaje: ${getModuleScore(activeMod.id)}/${activeMod.maxPts}</span>
+                  </div>
+                  <div class="content-body">
+                    ${!activeMod.isExam ? `
+                      <div class="filter-pills">
+                        <button class="lab-chip ${state.trainerFilter === 'ALL' ? 'active' : ''}" onclick="state.trainerFilter='ALL';renderApp()">Todos (42)</button>
+                        <button class="lab-chip ${state.trainerFilter === 'A' ? 'active' : ''}" onclick="state.trainerFilter='A';renderApp()">Sentido A (12)</button>
+                        <button class="lab-chip ${state.trainerFilter === 'B' ? 'active' : ''}" onclick="state.trainerFilter='B';renderApp()">Sentido B • Teclado (12)</button>
+                        <button class="lab-chip ${state.trainerFilter === 'M' ? 'active' : ''}" onclick="state.trainerFilter='M';renderApp()">Mixtos • Errores/Reacciones (18)</button>
                       </div>
-                    `;
-                  }).join('')}
+                    ` : ''}
+
+                    ${filtered.map((q, idx) => {
+                      const prev = state.answers[q.id];
+                      return `
+                        <div class="quiz-card">
+                          <span class="quiz-dir">${q.dir}</span>
+                          <p class="quiz-q">${idx + 1}. ${q.q}</p>
+                          ${q.type === 'mcq' ? q.opts.map((opt, oIdx) => {
+                            let cls = 'opt-btn';
+                            if (prev) {
+                              if (oIdx === q.ans) cls += ' correct';
+                              else if (prev.chosen === oIdx) cls += ' wrong';
+                            }
+                            return `<button class="${cls}" onclick="selectAnswerMcq('${q.id}', ${oIdx}, ${q.ans})">${opt}</button>`;
+                          }).join('') : `
+                            <div class="chem-keyboard">
+                              ${CHEM_KEYS.map(k => `<button type="button" class="key-btn" onclick="insertChemKey('input_${q.id}', '${k}')">${k}</button>`).join('')}
+                              <button type="button" class="key-btn" onclick="insertChemKey('input_${q.id}', '⌫')">⌫</button>
+                              <button type="button" class="key-btn" onclick="insertChemKey('input_${q.id}', 'Limpiar')">Limpiar</button>
+                            </div>
+                            <input id="input_${q.id}" class="text-input" value="${prev ? (prev.text || '') : ''}" placeholder="${q.placeholder}" />
+                            <button class="btn btn-primary" onclick="checkBuildAnswer('${q.id}', '${q.answerNorm}')">✔️ Verificar Construcción</button>
+                          `}
+                          ${prev ? `<div class="feedback-box ${prev.ok ? 'feedback-ok' : 'feedback-err'}">${prev.ok ? '✅ ¡Correcto! ' : `❌ ${prev.hint || 'Revisa:'} `}${q.exp}</div>` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
                 </div>
-              </div>
-            ` : ''}
+              `;
+            })() : ''}
           `}
         </div>
 
