@@ -1,0 +1,3531 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Bloque III-C: Funciones Nitrogenadas — Aminas, Amidas y Nitrilos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Haven base) */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Soft Pastel Semantic Accents for Nitrogen Functional Groups */
+      --pastel-amine: #e6eef5;
+      --pastel-amine-ink: #27475e;
+      --pastel-amide: #efe9f4;
+      --pastel-amide-ink: #4c3663;
+      --pastel-nitrile: #e4efe8;
+      --pastel-nitrile-ink: #2b543a;
+      --pastel-amber: #f7efe2;
+      --pastel-amber-ink: #6e4516;
+      --pastel-rose: #f6e7e5;
+      --pastel-rose-ink: #7d2f27;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Semantic */
+      --positive: #2d6a45;
+      --warning: #8f5714;
+      --focus: #3c5a6e;
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Haven Typography & Treatments */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline-display {
+      font-size: var(--display-size);
+    }
+    .headline-section {
+      font-size: var(--headline-size);
+    }
+    .headline b, .headline strong {
+      font-weight: 600;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .panel-tinted-sage {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-xl);
+    }
+
+    /* Header & In-page index */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .tag-amine { background: var(--pastel-amine); color: var(--pastel-amine-ink); }
+    .tag-amide { background: var(--pastel-amide); color: var(--pastel-amide-ink); }
+    .tag-nitrile { background: var(--pastel-nitrile); color: var(--pastel-nitrile-ink); }
+    .tag-amber { background: var(--pastel-amber); color: var(--pastel-amber-ink); }
+    .tag-rose { background: var(--pastel-rose); color: var(--pastel-rose-ink); }
+
+    /* Navigation strip */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Progress tile */
+    .progress-summary {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .progress-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-figure {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Grids */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* SVG Chemistry Canvas */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 210px;
+      position: relative;
+    }
+    .svg-stage svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* Inline SVG Chemistry Styles (Token-based) */
+    .mol-bond {
+      stroke: var(--on-surface);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    .mol-bond-accent {
+      stroke: var(--primary);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+    }
+    .mol-bond-dashed {
+      stroke: var(--on-surface-variant);
+      stroke-width: 1.6;
+      stroke-dasharray: 4 3;
+      stroke-linecap: round;
+    }
+    .mol-atom-text {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+      paint-order: stroke;
+      stroke: var(--surface-container-low);
+      stroke-width: 6px;
+      stroke-linejoin: round;
+    }
+    .mol-atom-n {
+      fill: var(--pastel-amine-ink);
+    }
+    .mol-atom-o {
+      fill: var(--pastel-rose-ink);
+    }
+    .mol-atom-x {
+      fill: var(--secondary);
+    }
+    .mol-sub-text {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .mol-halo-amine { fill: var(--pastel-amine); }
+    .mol-halo-amide { fill: var(--pastel-amide); }
+    .mol-halo-nitrile { fill: var(--pastel-nitrile); }
+    .mol-halo-amber { fill: var(--pastel-amber); }
+    .mol-locant {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--primary);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .mol-locant-bg {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 1;
+    }
+    .mol-caption {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+      text-anchor: middle;
+    }
+    .mol-angle-arc {
+      fill: none;
+      stroke: var(--secondary);
+      stroke-width: 1.5;
+      stroke-dasharray: 3 2;
+    }
+
+    /* Tables (Haven: no vertical lines, no zebra, hairlines between rows) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--hairline);
+    }
+    table.haven-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.haven-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-control);
+      white-space: nowrap;
+    }
+    table.haven-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    table.haven-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.haven-table tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+    table.haven-table tr.row-highlight-amine { background-color: var(--pastel-amine); }
+    table.haven-table tr.row-highlight-amide { background-color: var(--pastel-amide); }
+    table.haven-table tr.row-highlight-nitrile { background-color: var(--pastel-nitrile); }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field select, .field input[type="text"] {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      padding-right: var(--space-xl);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .field select:focus, .field input[type="text"]:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Callouts & Feedback */
+    .callout {
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.95rem;
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-ok {
+      background: var(--pastel-nitrile);
+      border-color: var(--positive);
+      color: var(--pastel-nitrile-ink);
+    }
+    .feedback-err {
+      background: var(--pastel-rose);
+      border-color: var(--error);
+      color: var(--pastel-rose-ink);
+    }
+
+    /* Step-by-step Exercise Cards */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-item.step-done {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .step-item.step-locked {
+      opacity: 0.55;
+    }
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .option-card {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-card:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .option-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .option-card.is-correct {
+      background: var(--pastel-nitrile);
+      border-color: var(--positive);
+      color: var(--pastel-nitrile-ink);
+    }
+    .option-card.is-wrong {
+      background: var(--pastel-rose);
+      border-color: var(--error);
+      color: var(--pastel-rose-ink);
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .split-asymmetric { grid-template-columns: 1fr; }
+    }
+
+    /* Collapsible details */
+    details.inline-details {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    details.inline-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 500;
+      color: var(--primary);
+      list-style: none;
+      padding: var(--space-xs) 0;
+    }
+    details.inline-details summary::-webkit-details-marker { display: none; }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+      }
+      .hero-header {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .split-asymmetric {
+        grid-template-columns: 1fr;
+      }
+      .progress-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Header & Progress -->
+    <header class="hero-header">
+      <div>
+        <div class="kicker-row">
+          <span class="tag">Bloque III-C · Química Orgánica</span>
+          <span class="tag tag-amine">Aminas</span>
+          <span class="tag tag-amide">Amidas</span>
+          <span class="tag tag-nitrile">Nitrilos</span>
+        </div>
+        <h1 class="headline headline-display">
+          Funciones Nitrogenadas: <strong>Aminas, Amidas y Nitrilos</strong>
+        </h1>
+        <p class="caption-sage">
+          Guía interactiva de formulación, clasificación estructural y nomenclatura IUPAC — basada en la Clase Magistral del Bloque III-C.
+        </p>
+        <p class="prose" style="margin-top: var(--space-md);">
+          Las funciones nitrogenadas incorporan átomos de nitrógeno al esqueleto hidrocarbonado. Según el entorno de enlace del nitrógeno —derivado del amoniaco, unido a un grupo carbonilo o mediante triple enlace al carbono terminal— surgen propiedades, geometrías y reglas de prioridad IUPAC distintas.
+        </p>
+      </div>
+
+      <aside class="panel progress-summary" aria-label="Progreso de estudio">
+        <div>
+          <span class="label">Avance en el Bloque III-C</span>
+          <div class="progress-metrics" style="margin-top: var(--space-sm);">
+            <div>
+              <div class="metric-figure" id="stat-exercises">0 / 12</div>
+              <span class="label">Ejercicios dominados</span>
+            </div>
+            <div>
+              <div class="metric-figure" id="stat-sections">1 / 4</div>
+              <span class="label">Módulos explorados</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress-bar">
+            <div class="progress-fill" id="global-progress-fill"></div>
+          </div>
+          <span class="label" id="global-progress-text" style="margin-top: var(--space-xs);">0% completado</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            Reiniciar avance
+          </button>
+          <span class="label" id="reset-status-msg" style="color: var(--secondary);"></span>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Section Navigation -->
+    <nav class="section-nav" aria-label="Navegación de secciones">
+      <a class="nav-link" href="#sec-fundamentos">1. Fundamentos estructurales</a>
+      <a class="nav-link" href="#sec-nomenclatura">2. Clasificación y nomenclatura IUPAC</a>
+      <a class="nav-link" href="#sec-jerarquia">3. Jerarquía polifuncional completa</a>
+      <a class="nav-link" href="#sec-constructor">4. Constructor interactivo de fórmulas</a>
+      <a class="nav-link" href="#sec-ejercicios">5. Ejercicios bidireccionales paso a paso</a>
+    </nav>
+
+    <!-- SECTION 1: FUNDAMENTOS ESTRUCTURALES -->
+    <section class="section" id="sec-fundamentos">
+      <div>
+        <span class="label">Sección 1 · Arquitectura molecular y origen químico</span>
+        <h2 class="headline headline-section">
+          Tres maneras en que el <strong>nitrógeno transforma</strong> la cadena orgánica
+        </h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Seleccione cada familia y grado de sustitución para inspeccionar su geometría, ángulos de enlace, par de electrones no compartido y origen sintético en el visor vectorial.
+        </p>
+      </div>
+
+      <div class="btn-group" role="group" aria-label="Selector de familia nitrogenada">
+        <button type="button" class="btn btn-active" id="tab-fund-amina" onclick="selectFoundation('amina')">
+          Aminas (derivadas de NH₃)
+        </button>
+        <button type="button" class="btn" id="tab-fund-amida" onclick="selectFoundation('amida')">
+          Amidas (derivadas de R–COOH)
+        </button>
+        <button type="button" class="btn" id="tab-fund-nitrilo" onclick="selectFoundation('nitrilo')">
+          Nitrilos (grupo –C≡N)
+        </button>
+      </div>
+
+      <div class="split-asymmetric card-wrapper">
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="tag tag-amine" id="fund-badge">Derivada del amoniaco (NH₃)</span>
+            <div class="btn-group" id="fund-subcontrols"></div>
+          </div>
+
+          <div class="svg-stage" id="fund-svg-container" aria-live="polite">
+            <!-- Inline SVG rendered dynamically -->
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline);">
+            <div>
+              <span class="label">Fórmula general</span>
+              <span class="mono" id="fund-formula" style="font-weight: 600;">R–NH₂</span>
+            </div>
+            <div>
+              <span class="label">Geometría y ángulo</span>
+              <span id="fund-geometry" style="font-weight: 500;">Piramidal (~107°)</span>
+            </div>
+            <div>
+              <span class="label">Carácter químico</span>
+              <span id="fund-behavior" style="font-weight: 500;">Básico y nucleofílico</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="panel">
+            <h3 class="subhead" id="fund-title">Aminas: sustitución progresiva del amoniaco</h3>
+            <p class="prose" id="fund-desc" style="margin-top: var(--space-sm); font-size: 0.98rem;">
+              Resultan de reemplazar uno, dos o tres hidrógenos del amoniaco (NH₃) por radicales alquilo (R) o arilo (Ar). El átomo de nitrógeno conserva un par de electrones libres que explica su basicidad y su papel como nucleófilo.
+            </p>
+            <div class="callout" id="fund-keyrule" style="margin-top: var(--space-md);">
+              Clave estructural: Amina 1ª tiene 1 enlace C–N (R–NH₂); amina 2ª tiene 2 enlaces C–N (R–NH–R'); amina 3ª tiene 3 enlaces C–N (R–NR'R'').
+            </div>
+          </div>
+
+          <div class="panel-tinted-sage">
+            <span class="label">Relevancia biológica e industrial</span>
+            <p id="fund-context" style="margin: var(--space-xs) 0 0; font-size: 0.94rem;">
+              Presentes en aminoácidos (alanina, leucina, isoleucina), hormonas (adrenalina), alcaloides (nicotina, morfina, efedrina) y colorantes derivados de la anilina.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CLASIFICACIÓN Y NOMENCLATURA IUPAC -->
+    <section class="section" id="sec-nomenclatura">
+      <div>
+        <span class="label">Sección 2 · Reglas sistemáticas y catálogo de referencia</span>
+        <h2 class="headline headline-section">
+          Clasificación y <strong>nomenclatura IUPAC</strong> de compuestos nitrogenados
+        </h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Cada familia admite nomenclatura de sustitución (recomendada por la IUPAC para cadenas complejas) y nomenclatura funcional o común. Explore las reglas clave y filtre los ejemplos resueltos con su fórmula estructural en SVG.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel">
+          <span class="tag tag-amine">1. Aminas (–NH₂, –NH–, –N&lt;)</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Sustitución, funcional y prefijo aza-</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.2rem; font-size: 0.94rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Sustitución:</strong> nombre del hidrocarburo sin la «o» final + <strong>-amina</strong>, con el localizador más bajo (ej. <span class="mono">butan-1-amina</span>).</li>
+            <li><strong>Secundarias y terciarias:</strong> se elige el radical más complejo como cadena base; los demás radicales unidos al N llevan el localizador en cursiva <strong><em>N-</em></strong> (ej. <span class="mono"><em>N</em>-metiletanamina</span>).</li>
+            <li><strong>Funcional:</strong> radicales en orden alfabético + <strong>-amina</strong> (ej. <span class="mono">etil(metil)amina</span>, <span class="mono">dimetilamina</span>).</li>
+            <li><strong>Varios N en cadena lineal:</strong> prefijo <strong>aza-</strong> numerando carbonos y nitrógenos (ej. <span class="mono">2,4,7-triazaoctano</span>).</li>
+            <li><strong>Como sustituyente:</strong> prefijo <strong>amino-</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <span class="tag tag-amide">2. Amidas (–CONH₂, –CONHR)</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Derivadas de ácidos carboxílicos</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.2rem; font-size: 0.94rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Primarias:</strong> se cambia la terminación <em>-oico</em> o <em>-ico</em> del ácido por <strong>-amida</strong>. Grupo terminal en C1 (no se indica el localizador 1).</li>
+            <li><strong>Unidas a ciclos:</strong> se reemplaza <em>-carboxílico</em> por <strong>-carboxamida</strong> (ej. <span class="mono">ciclopentanocarboxamida</span>; <span class="mono">benzamida</span>).</li>
+            <li><strong><em>N</em>-sustituidas y <em>N,N</em>-sustituidas:</strong> los radicales sobre el nitrógeno se anteponen con <strong><em>N-</em></strong> en orden alfabético.</li>
+            <li><strong>Distinción clave:</strong> el C=O está unido directamente al N (no confundir con cetonas).</li>
+            <li><strong>Como sustituyente:</strong> prefijo <strong>carbamoil-</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <span class="tag tag-nitrile">3. Nitrilos (–C≡N) y Nitro (–NO₂)</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Triple enlace terminal y sustituyente nitro</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.2rem; font-size: 0.94rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Sustitución:</strong> nombre completo del alcano (conservando la «o») + <strong>-nitrilo</strong>. El C del grupo –C≡N recibe el localizador 1.</li>
+            <li><strong>Funcional:</strong> <span class="mono">cianuro de</span> + radical (ej. <span class="mono">cianuro de metilo</span> para <span class="mono">etanonitrilo</span>).</li>
+            <li><strong>En anillos o polinitrilos:</strong> sufijo <strong>-carbonitrilo</strong> (ej. <span class="mono">hexano-2,3,5-tricarbonitrilo</span>).</li>
+            <li><strong>Como sustituyente:</strong> prefijo <strong>ciano-</strong>.</li>
+            <li><strong>Nitroderivados (–NO₂):</strong> siempre se nombran como sustituyente con el prefijo <strong>nitro-</strong>, nunca como grupo principal.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Filterable Gallery of Examples -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="label">Catálogo de estructuras de referencia</span>
+            <h3 class="subhead">Ejemplos contrastados de las tres familias</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="Filtrar ejemplos por familia">
+            <button type="button" class="btn btn-sm btn-active" id="cat-btn-all" onclick="filterCatalog('all')">Todos (12)</button>
+            <button type="button" class="btn btn-sm" id="cat-btn-amina" onclick="filterCatalog('amina')">Aminas (4)</button>
+            <button type="button" class="btn btn-sm" id="cat-btn-amida" onclick="filterCatalog('amida')">Amidas (4)</button>
+            <button type="button" class="btn btn-sm" id="cat-btn-nitrilo" onclick="filterCatalog('nitrilo')">Nitrilos (4)</button>
+          </div>
+        </div>
+        <div class="card-grid" id="catalog-grid">
+          <!-- Rendered by JS with inline SVGs -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TABLA DE JERARQUÍA POLIFUNCIONAL COMPLETA -->
+    <section class="section" id="sec-jerarquia">
+      <div>
+        <span class="label">Sección 3 · Criterio de prioridad IUPAC en compuestos polifuncionales</span>
+        <h2 class="headline headline-section">
+          Tabla de <strong>jerarquía polifuncional</strong> y comparador en vivo
+        </h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Cuando una molécula posee dos o más grupos funcionales distintos, solo el de mayor jerarquía se expresa como <strong>grupo principal (sufijo)</strong> y determina la numeración de la cadena; todos los demás pasan a nombrarse como <strong>sustituyentes (prefijos)</strong>.
+        </p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel" style="padding: var(--space-md);">
+          <span class="label" style="margin-bottom: var(--space-sm);">Orden completo de preferencia IUPAC (destacadas las funciones nitrogenadas)</span>
+          <div class="table-wrap">
+            <table class="haven-table">
+              <thead>
+                <tr>
+                  <th>Prioridad</th>
+                  <th>Función</th>
+                  <th>Grupo</th>
+                  <th>Como principal (sufijo)</th>
+                  <th>Como sustituyente (prefijo)</th>
+                </tr>
+              </thead>
+              <tbody id="hierarchy-tbody">
+                <tr data-group="acido">
+                  <td class="mono">1.º</td>
+                  <td><strong>Ácido carboxílico</strong></td>
+                  <td class="mono">–COOH</td>
+                  <td>Ácido …-oico (-carboxílico)</td>
+                  <td class="mono">carboxi-</td>
+                </tr>
+                <tr data-group="ester">
+                  <td class="mono">2.º</td>
+                  <td>Éster (o sal)</td>
+                  <td class="mono">–COOR</td>
+                  <td>…-oato de …-ilo</td>
+                  <td class="mono">alcoxicarbonil-</td>
+                </tr>
+                <tr data-group="haluro">
+                  <td class="mono">3.º</td>
+                  <td>Haluro de acilo</td>
+                  <td class="mono">–CO–X</td>
+                  <td>Haluro de …-ilo</td>
+                  <td class="mono">haloformil-</td>
+                </tr>
+                <tr data-group="amida" class="row-highlight-amide">
+                  <td class="mono"><strong>4.º</strong></td>
+                  <td><strong>Amida</strong></td>
+                  <td class="mono"><strong>–CONH₂</strong></td>
+                  <td><strong>…-amida (-carboxamida)</strong></td>
+                  <td class="mono"><strong>carbamoil-</strong></td>
+                </tr>
+                <tr data-group="nitrilo" class="row-highlight-nitrile">
+                  <td class="mono"><strong>5.º</strong></td>
+                  <td><strong>Nitrilo</strong></td>
+                  <td class="mono"><strong>–C≡N</strong></td>
+                  <td><strong>…-nitrilo (-carbonitrilo)</strong></td>
+                  <td class="mono"><strong>ciano-</strong></td>
+                </tr>
+                <tr data-group="aldehido">
+                  <td class="mono">6.º</td>
+                  <td>Aldehído</td>
+                  <td class="mono">–CHO</td>
+                  <td>…-al (-carbaldehído)</td>
+                  <td class="mono">formil-</td>
+                </tr>
+                <tr data-group="cetona">
+                  <td class="mono">7.º</td>
+                  <td>Cetona</td>
+                  <td class="mono">–CO–</td>
+                  <td>…-ona</td>
+                  <td class="mono">oxo-</td>
+                </tr>
+                <tr data-group="alcohol">
+                  <td class="mono">8.º</td>
+                  <td>Alcohol / Fenol</td>
+                  <td class="mono">–OH</td>
+                  <td>…-ol</td>
+                  <td class="mono">hidroxi-</td>
+                </tr>
+                <tr data-group="amina" class="row-highlight-amine">
+                  <td class="mono"><strong>9.º</strong></td>
+                  <td><strong>Amina</strong></td>
+                  <td class="mono"><strong>–NH₂</strong></td>
+                  <td><strong>…-amina</strong></td>
+                  <td class="mono"><strong>amino-</strong></td>
+                </tr>
+                <tr data-group="eter">
+                  <td class="mono">10.º</td>
+                  <td>Éter</td>
+                  <td class="mono">–O–R'</td>
+                  <td>…-éter (R-oxi-R')</td>
+                  <td class="mono">alcoxi-</td>
+                </tr>
+                <tr data-group="insat">
+                  <td class="mono">11.º</td>
+                  <td>Insaturaciones</td>
+                  <td class="mono">C=C / C≡C</td>
+                  <td>…-eno / …-ino</td>
+                  <td class="mono">alquenil- / alquinil-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin: var(--space-sm) 0 0;">
+            Nota: Los nitroderivados (<span class="mono">–NO₂</span>) y los haluros (<span class="mono">–F, –Cl, –Br, –I</span>) ocupan siempre el rol de sustituyentes (<span class="mono">nitro-</span>, <span class="mono">cloro-</span>, etc.).
+          </p>
+        </div>
+
+        <!-- Interactive Priority Comparator -->
+        <div class="panel">
+          <span class="label">Comparador interactivo de prioridad</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">¿Qué grupo manda en una molécula mixta?</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-md);">
+            Combine dos grupos funcionales para comprobar el sufijo principal, el prefijo secundario y un ejemplo molecular ilustrado.
+          </p>
+
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="field">
+              <label class="label" for="cmp-group-a">Grupo funcional A</label>
+              <select id="cmp-group-a" onchange="updatePriorityComparator()">
+                <option value="acido">Ácido carboxílico (–COOH)</option>
+                <option value="amida" selected>Amida (–CONH₂)</option>
+                <option value="nitrilo">Nitrilo (–C≡N)</option>
+                <option value="cetona">Cetona (–CO–)</option>
+                <option value="alcohol">Alcohol (–OH)</option>
+                <option value="amina">Amina (–NH₂)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="cmp-group-b">Grupo funcional B</label>
+              <select id="cmp-group-b" onchange="updatePriorityComparator()">
+                <option value="acido">Ácido carboxílico (–COOH)</option>
+                <option value="amida">Amida (–CONH₂)</option>
+                <option value="nitrilo">Nitrilo (–C≡N)</option>
+                <option value="cetona">Cetona (–CO–)</option>
+                <option value="alcohol">Alcohol (–OH)</option>
+                <option value="amina" selected>Amina (–NH₂)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cmp-result-panel" style="margin-top: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONVERTIDOR / CONSTRUCTOR INTERACTIVO DE FÓRMULAS -->
+    <section class="section" id="sec-constructor">
+      <div>
+        <span class="label">Sección 4 · Laboratorio de formulación en tiempo real</span>
+        <h2 class="headline headline-section">
+          Constructor y convertidor de <strong>fórmulas nitrogenadas</strong>
+        </h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Configure la familia funcional, la longitud de la cadena principal, el grado de sustitución sobre el átomo de nitrógeno y un sustituyente opcional en la cadena. El sistema valida la química estructural y genera al instante el nombre IUPAC, la fórmula semidesarrollada, la fórmula molecular y el diagrama SVG.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="bld-family">Familia funcional principal</label>
+            <select id="bld-family" onchange="onBuilderFamilyChange()">
+              <option value="amina">Amina (–NH₂ / –NHR / –NR₂)</option>
+              <option value="amida">Amida (–CONH₂ / –CONHR)</option>
+              <option value="nitrilo">Nitrilo (–C≡N)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="bld-chain">Cadena principal (C1–C5)</label>
+            <select id="bld-chain" onchange="updateBuilder()">
+              <option value="1">1 carbono (met-)</option>
+              <option value="2" selected>2 carbonos (et-)</option>
+              <option value="3">3 carbonos (prop-)</option>
+              <option value="4">4 carbonos (but-)</option>
+              <option value="5">5 carbonos (pent-)</option>
+            </select>
+          </div>
+
+          <div class="field" id="bld-nsub-field">
+            <label class="label" for="bld-nsub">Sustitución en el nitrógeno (N-)</label>
+            <select id="bld-nsub" onchange="updateBuilder()">
+              <option value="none">Sin radicales en N (1ª)</option>
+              <option value="n-metil">Un radical N-metilo (2ª / N-sust.)</option>
+              <option value="n-etil">Un radical N-etilo (2ª / N-sust.)</option>
+              <option value="nn-dimetil">Dos radicales N,N-dimetilo (3ª)</option>
+              <option value="n-etil-n-metil">N-etil-N-metil (3ª)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="bld-csub">Sustituyente en carbono C2</label>
+            <select id="bld-csub" onchange="updateBuilder()">
+              <option value="none">Ninguno</option>
+              <option value="metil">Metilo (–CH₃) en C2</option>
+              <option value="amino">Amino (–NH₂) en C2</option>
+              <option value="hidroxi">Hidroxilo (–OH) en C2</option>
+              <option value="cloro">Cloro (–Cl) en C2</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="bld-constraint-note" class="callout" style="margin-top: var(--space-md); display: none;"></div>
+
+        <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+          <div class="svg-stage" id="bld-svg-stage" aria-live="polite">
+            <!-- Dynamic SVG molecule -->
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div>
+              <span class="label">Nombre IUPAC sistemático (sustitución)</span>
+              <div class="subhead" id="bld-out-iupac" style="font-size: 1.45rem; color: var(--primary); margin-top: var(--space-xs);">
+                etanamina
+              </div>
+              <span class="label" id="bld-out-alt" style="margin-top: var(--space-xs); color: var(--secondary);"></span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline);">
+              <div>
+                <span class="label">Fórmula semidesarrollada</span>
+                <div class="mono" id="bld-out-semi" style="font-weight: 500; word-break: break-word;">CH₃–CH₂–NH₂</div>
+              </div>
+              <div>
+                <span class="label">Fórmula molecular</span>
+                <div class="mono" id="bld-out-mol" style="font-weight: 500;">C₂H₇N</div>
+              </div>
+            </div>
+
+            <div style="padding-top: var(--space-sm); border-top: var(--hairline);">
+              <span class="label">Clasificación y justificación</span>
+              <p id="bld-out-explain" style="margin: var(--space-xs) 0 0; font-size: 0.94rem;">
+                Amina primaria con cadena principal de 2 carbonos. El grupo –NH₂ en el carbono 1 da la terminación -amina.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EJERCICIOS BIDIRECCIONALES PASO A PASO -->
+    <section class="section" id="sec-ejercicios">
+      <div>
+        <span class="label">Sección 5 · Práctica guiada con seguimiento de progreso</span>
+        <h2 class="headline headline-section">
+          Ejercicios bidireccionales <strong>paso a paso</strong>
+        </h2>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Alterne entre la traducción de <strong>Nombre IUPAC a Estructura</strong> y de <strong>Estructura SVG a Nombre IUPAC</strong>. Cada ejercicio se descompone en pasos lógicos de análisis para consolidar el método antes de avanzar.
+        </p>
+      </div>
+
+      <div class="panel">
+        <!-- Mode & Exercise Selector -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--hairline);">
+          <div class="btn-group" role="group" aria-label="Modo de ejercicio bidireccional">
+            <button type="button" class="btn btn-active" id="mode-btn-n2s" onclick="switchExerciseMode('n2s')">
+              Modo A: Nombre IUPAC → Estructura (6)
+            </button>
+            <button type="button" class="btn" id="mode-btn-s2n" onclick="switchExerciseMode('s2n')">
+              Modo B: Estructura SVG → Nombre IUPAC (6)
+            </button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm" id="btn-prev-ex" onclick="navigateExercise(-1)">Anterior</button>
+            <span class="mono" id="ex-counter-label" style="font-size: 0.9rem; padding: 0 var(--space-xs);">Ejercicio 1 de 6</span>
+            <button type="button" class="btn btn-sm" id="btn-next-ex" onclick="navigateExercise(1)">Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Exercise Dot/Pill Progress Bar -->
+        <div class="btn-group" id="ex-pills-row" style="margin-top: var(--space-md);" aria-label="Selector rápido de ejercicios">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Exercise Canvas -->
+        <div id="exercise-workspace" style="margin-top: var(--space-lg);">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p style="margin: 0;">
+        Material interactivo elaborado a partir de los apuntes y guías de nomenclatura de Química Orgánica (Bloque III-C: Funciones Nitrogenadas — Aminas, Amidas y Nitrilos, criterios IUPAC). Todos los diagramas moleculares se generan directamente mediante gráficos vectoriales SVG en el navegador.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    const APP_STATE = {
+      foundationFamily: 'amina',
+      foundationSubtype: 'primaria',
+      catalogFilter: 'all',
+      exploredSections: { s1: true, s2: false, s3: false, s4: false },
+      exerciseMode: 'n2s',
+      activeIndex: { n2s: 0, s2n: 0 },
+      completedExercises: {},
+      stepProgress: {}
+    };
+
+    async function saveProgress() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            exploredSections: APP_STATE.exploredSections,
+            exerciseMode: APP_STATE.exerciseMode,
+            activeIndex: APP_STATE.activeIndex,
+            completedExercises: APP_STATE.completedExercises,
+            stepProgress: APP_STATE.stepProgress
+          });
+        } catch (err) {
+          // Safe fallback in isolated preview
+        }
+      }
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const doneCount = Object.keys(APP_STATE.completedExercises).filter(function(k) {
+        return APP_STATE.completedExercises[k] === true;
+      }).length;
+      const totalEx = 12;
+      const secCount = Object.keys(APP_STATE.exploredSections).filter(function(k) {
+        return APP_STATE.exploredSections[k] === true;
+      }).length;
+      const pct = Math.round(((doneCount / totalEx) * 0.75 + (secCount / 4) * 0.25) * 100);
+
+      const statEx = document.getElementById('stat-exercises');
+      const statSec = document.getElementById('stat-sections');
+      const bar = document.getElementById('global-progress-bar');
+      const fill = document.getElementById('global-progress-fill');
+      const txt = document.getElementById('global-progress-text');
+
+      if (statEx) statEx.textContent = doneCount + ' / ' + totalEx;
+      if (statSec) statSec.textContent = secCount + ' / 4';
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+      if (fill) fill.style.width = pct + '%';
+      if (txt) txt.textContent = pct + '% completado';
+    }
+
+    function markSectionExplored(secKey) {
+      if (!APP_STATE.exploredSections[secKey]) {
+        APP_STATE.exploredSections[secKey] = true;
+        saveProgress();
+      }
+    }
+
+    function handleResetProgress(btn) {
+      const msgEl = document.getElementById('reset-status-msg');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmar reinicio';
+        if (msgEl) msgEl.textContent = 'Pulse otra vez para borrar el avance.';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reiniciar avance';
+      APP_STATE.completedExercises = {};
+      APP_STATE.stepProgress = {};
+      APP_STATE.exploredSections = { s1: true, s2: false, s3: false, s4: false };
+      APP_STATE.activeIndex = { n2s: 0, s2n: 0 };
+      if (msgEl) msgEl.textContent = 'Avance reiniciado.';
+      saveProgress();
+      renderExerciseWorkspace();
+    }
+
+    /* =========================================================================
+       SVG CHEMISTRY DRAWING HELPERS
+       ========================================================================= */
+    function svgOpen(viewBox) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="Diagrama estructural molecular">`;
+    }
+
+    function drawBond(x1, y1, x2, y2, order, accent) {
+      const cls = accent ? 'mol-bond-accent' : 'mol-bond';
+      if (!order || order === 1) {
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" />`;
+      }
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      if (order === 2) {
+        const off = 3.2;
+        return `<line x1="${(x1 + nx * off).toFixed(1)}" y1="${(y1 + ny * off).toFixed(1)}" x2="${(x2 + nx * off).toFixed(1)}" y2="${(y2 + ny * off).toFixed(1)}" class="${cls}" />` +
+               `<line x1="${(x1 - nx * off).toFixed(1)}" y1="${(y1 - ny * off).toFixed(1)}" x2="${(x2 - nx * off).toFixed(1)}" y2="${(y2 - ny * off).toFixed(1)}" class="${cls}" />`;
+      }
+      if (order === 3) {
+        const off = 4.2;
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" />` +
+               `<line x1="${(x1 + nx * off).toFixed(1)}" y1="${(y1 + ny * off).toFixed(1)}" x2="${(x2 + nx * off).toFixed(1)}" y2="${(y2 + ny * off).toFixed(1)}" class="${cls}" />` +
+               `<line x1="${(x1 - nx * off).toFixed(1)}" y1="${(y1 - ny * off).toFixed(1)}" x2="${(x2 - nx * off).toFixed(1)}" y2="${(y2 - ny * off).toFixed(1)}" class="${cls}" />`;
+      }
+      return '';
+    }
+
+    function drawAtomLabel(x, y, text, colorClass, haloClass) {
+      let out = '';
+      if (haloClass) {
+        out += `<circle cx="${x}" cy="${y}" r="16" class="${haloClass}" />`;
+      }
+      // Format subscripts for numbers inside formulas like NH2, CH3
+      const formatted = text.replace(/([A-Za-z\)])(\d+)/g, function(_, p1, p2) {
+        return p1 + `<tspan dy="3" class="mol-sub-text">${p2}</tspan><tspan dy="-3"> </tspan>`;
+      }).replace(/<tspan dy="-3"> <\/tspan>$/, '');
+      const cls = colorClass ? `mol-atom-text ${colorClass}` : 'mol-atom-text';
+      out += `<text x="${x}" y="${y}" class="${cls}">${formatted}</text>`;
+      return out;
+    }
+
+    function drawLocantBadge(x, y, num) {
+      return `<circle cx="${x}" cy="${y}" r="9" class="mol-locant-bg" /><text x="${x}" y="${y}" class="mol-locant">${num}</text>`;
+    }
+
+    /* =========================================================================
+       SECTION 1: FUNDAMENTS INTERACTIVE DIAGRAMS
+       ========================================================================= */
+    const FOUNDATION_DATA = {
+      amina: {
+        badge: `Derivada del amoniaco (NH₃)`,
+        badgeClass: `tag tag-amine`,
+        title: `Aminas: sustitución progresiva del amoniaco`,
+        desc: `Se forman al sustituir uno, dos o los tres átomos de hidrógeno del amoniaco (NH₃) por radicales alquilo (R) o arilo (Ar). El nitrógeno conserva su par de electrones libres, responsable del carácter básico y nucleofílico.`,
+        keyrule: `Regla estructural: Amina 1ª (1 enlace C–N, R–NH₂) · Amina 2ª (2 enlaces C–N, R–NH–R') · Amina 3ª (3 enlaces C–N, R–NR'R'').`,
+        context: `Presentes en aminoácidos esenciales (alanina, leucina, isoleucina), neurotransmisores y hormonas (adrenalina), alcaloides vegetales (nicotina, morfina, efedrina) y colorantes derivados de la anilina.`,
+        subtypes: [
+          { id: 'primaria', label: `Amina 1ª (R–NH₂)`, formula: `R–NH₂`, geometry: `Piramidal trigonal (~107°)`, behavior: `Base débil · Forma puentes de H` },
+          { id: 'secundaria', label: `Amina 2ª (R–NH–R')`, formula: `R–NH–R'`, geometry: `Piramidal (~107°)`, behavior: `Base débil · 1 enlace N–H` },
+          { id: 'terciaria', label: `Amina 3ª (R–NR'R'')`, formula: `R–NR'R''`, geometry: `Piramidal (~108°)`, behavior: `Sin enlaces N–H · Nucleófilo` }
+        ]
+      },
+      amida: {
+        badge: `Derivada de ácido carboxílico (R–COOH)`,
+        badgeClass: `tag tag-amide`,
+        title: `Amidas: reemplazo del –OH carboxílico por grupo amino`,
+        desc: `Derivan de los ácidos carboxílicos al sustituir el grupo hidroxilo (–OH) por –NH₂, –NHR o –NRR'. El grupo carbonilo (C=O) queda unido directamente al átomo de nitrógeno, generando resonancia C=O ↔ N.`,
+        keyrule: `Atención: No confundir con cetonas ni aminas. La unión directa C(=O)–N define a la amida y le otorga geometría plana (120°) y naturaleza prácticamente neutra.`,
+        context: `Constituyen el enlace peptídico de las proteínas, fibras sintéticas como el nailon y disolventes industriales como la N,N-dimetilformamida.`,
+        subtypes: [
+          { id: 'primaria', label: `Amida 1ª (R–CONH₂)`, formula: `R–CO–NH₂`, geometry: `Plana en C=O (~120°)`, behavior: `Neutra · Altos puntos de fusión` },
+          { id: 'nsust', label: `Amida N-sustituida`, formula: `R–CO–NH–R'`, geometry: `Plana por resonancia (~120°)`, behavior: `1 hidrógeno sustituido en N` },
+          { id: 'nnsust', label: `Amida N,N-sustituida`, formula: `R–CO–NR'R''`, geometry: `Plana (~120°)`, behavior: `Sin enlaces N–H · Sin puentes de H entre sí` }
+        ]
+      },
+      nitrilo: {
+        badge: `Derivado del ácido cianhídrico (H–C≡N)`,
+        badgeClass: `tag tag-nitrile`,
+        title: `Nitrilos: grupo ciano con triple enlace carbono-nitrógeno`,
+        desc: `Poseen el grupo funcional ciano (–C≡N), donde el nitrógeno se une mediante un triple enlace covalente a un carbono primario terminal. Pueden considerarse derivados del cianuro de hidrógeno (HCN) o de hidrocarburos.`,
+        keyrule: `Regla estructural: Grupo siempre terminal (localizador 1 obligatorio). Geometría lineal estricta de 180° en el segmento R–C≡N.`,
+        context: `Intermedios clave en síntesis orgánica para obtener ácidos carboxílicos, aminas y polímeros acrilonitrílicos (como el propenonitrilo).`,
+        subtypes: [
+          { id: 'alifatico', label: `Nitrilo alifático (R–CN)`, formula: `R–C≡N`, geometry: `Lineal (180° en C≡N)`, behavior: `Grupo terminal C1 · Alta polaridad` },
+          { id: 'aromatico', label: `Nitrilo cíclico / aromático`, formula: `Ar–C≡N`, geometry: `Lineal en –C≡N (180°)`, behavior: `Se nombra con sufijo -carbonitrilo` }
+        ]
+      }
+    };
+
+    function renderFoundationSVG(family, subtype) {
+      let s = svgOpen('0 0 420 200');
+      if (family === 'amina') {
+        // Left: NH3 reference
+        s += `<text x="72" y="24" class="mol-caption">Precursor: Amoniaco</text>`;
+        s += drawBond(72, 92, 42, 130, 1, false);
+        s += drawBond(72, 92, 72, 142, 1, false);
+        s += drawBond(72, 92, 102, 130, 1, false);
+        s += drawAtomLabel(72, 92, 'N', 'mol-atom-n', 'mol-halo-amine');
+        s += `<circle cx="67" cy="68" r="2.3" fill="var(--primary)" /><circle cx="77" cy="68" r="2.3" fill="var(--primary)" />`;
+        s += drawAtomLabel(38, 135, 'H', '', '');
+        s += drawAtomLabel(72, 150, 'H', '', '');
+        s += drawAtomLabel(106, 135, 'H', '', '');
+
+        // Transformation arrow
+        s += `<line x1="142" y1="100" x2="195" y2="100" stroke="var(--primary)" stroke-width="2" />`;
+        s += `<polygon points="195,95 205,100 195,105" fill="var(--primary)" />`;
+        s += `<text x="172" y="84" class="mol-caption">Sustitución</text>`;
+
+        // Right: Selected amine
+        const titleMap = {
+          primaria: 'Amina Primaria (1 R)',
+          secundaria: 'Amina Secundaria (2 R)',
+          terciaria: 'Amina Terciaria (3 R)'
+        };
+        s += `<text x="305" y="24" class="mol-caption">${titleMap[subtype]}</text>`;
+        // Lone pair
+        s += `<circle cx="300" cy="66" r="2.5" fill="var(--primary)" /><circle cx="310" cy="66" r="2.5" fill="var(--primary)" />`;
+        s += `<text x="336" y="66" class="mol-caption">par libre</text>`;
+        // Three bonds from N(305, 92)
+        s += drawBond(305, 92, 255, 132, 1, true);
+        s += drawBond(305, 92, 305, 146, 1, subtype !== 'primaria');
+        s += drawBond(305, 92, 355, 132, 1, subtype === 'terciaria');
+        // Angle arc
+        s += `<path d="M 284 110 Q 305 123 326 110" class="mol-angle-arc" />`;
+        s += `<text x="305" y="176" class="mol-caption">Ángulo ~107° (piramidal)</text>`;
+
+        s += drawAtomLabel(305, 92, 'N', 'mol-atom-n', 'mol-halo-amine');
+        s += drawAtomLabel(248, 138, 'R', 'mol-atom-n', '');
+        s += drawAtomLabel(305, 154, subtype === 'primaria' ? 'H' : `R'`, subtype === 'primaria' ? '' : 'mol-atom-n', '');
+        s += drawAtomLabel(362, 138, subtype === 'terciaria' ? `R''` : 'H', subtype === 'terciaria' ? 'mol-atom-n' : '', '');
+      } else if (family === 'amida') {
+        // Left: Carboxylic Acid
+        s += `<text x="80" y="24" class="mol-caption">Precursor: Ácido carboxílico</text>`;
+        s += drawBond(32, 118, 78, 118, 1, false);
+        s += drawBond(78, 118, 78, 66, 2, false);
+        s += drawBond(78, 118, 124, 118, 1, false);
+        s += drawAtomLabel(24, 118, 'R', '', '');
+        s += drawAtomLabel(78, 118, 'C', '', '');
+        s += drawAtomLabel(78, 58, 'O', 'mol-atom-o', '');
+        s += drawAtomLabel(134, 118, 'OH', 'mol-atom-o', 'mol-halo-amber');
+
+        // Arrow
+        s += `<line x1="162" y1="100" x2="208" y2="100" stroke="var(--primary)" stroke-width="2" />`;
+        s += `<polygon points="208,95 218,100 208,105" fill="var(--primary)" />`;
+        s += `<text x="190" y="84" class="mol-caption">–OH → –N</text>`;
+
+        // Right: Amide
+        const titleMap = {
+          primaria: 'Amida Primaria',
+          nsust: 'Amida N-sustituida',
+          nnsust: 'Amida N,N-sustituida'
+        };
+        s += `<text x="315" y="24" class="mol-caption">${titleMap[subtype]}</text>`;
+        s += drawBond(242, 118, 288, 118, 1, false);
+        s += drawBond(288, 118, 288, 66, 2, true);
+        s += drawBond(288, 118, 336, 118, 1, true);
+        // N branches
+        s += drawBond(336, 118, 376, 92, 1, subtype !== 'primaria');
+        s += drawBond(336, 118, 376, 144, 1, subtype === 'nnsust');
+        s += `<path d="M 288 94 A 24 24 0 0 1 312 118" class="mol-angle-arc" />`;
+        s += `<text x="318" y="176" class="mol-caption">Carbonilo plano (~120°) unido a N</text>`;
+
+        s += drawAtomLabel(234, 118, 'R', '', '');
+        s += drawAtomLabel(288, 118, 'C', '', '');
+        s += drawAtomLabel(288, 58, 'O', 'mol-atom-o', '');
+        s += drawAtomLabel(336, 118, 'N', 'mol-atom-n', 'mol-halo-amide');
+        s += drawAtomLabel(386, 88, subtype === 'primaria' ? 'H' : `R'`, subtype === 'primaria' ? '' : 'mol-atom-n', '');
+        s += drawAtomLabel(386, 148, subtype === 'nnsust' ? `R''` : 'H', subtype === 'nnsust' ? 'mol-atom-n' : '', '');
+      } else {
+        // Nitrilo
+        s += `<text x="80" y="24" class="mol-caption">Precursor: HCN</text>`;
+        s += drawBond(36, 105, 76, 105, 1, false);
+        s += drawBond(76, 105, 128, 105, 3, false);
+        s += drawAtomLabel(28, 105, 'H', '', '');
+        s += drawAtomLabel(76, 105, 'C', '', '');
+        s += drawAtomLabel(136, 105, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+
+        // Arrow
+        s += `<line x1="164" y1="105" x2="210" y2="105" stroke="var(--primary)" stroke-width="2" />`;
+        s += `<polygon points="210,100 220,105 210,110" fill="var(--primary)" />`;
+        s += `<text x="192" y="88" class="mol-caption">H → R/Ar</text>`;
+
+        if (subtype === 'alifatico') {
+          s += `<text x="320" y="24" class="mol-caption">Nitrilo Alifático (Lineal 180°)</text>`;
+          s += drawBond(246, 105, 298, 105, 1, false);
+          s += drawBond(298, 105, 362, 105, 3, true);
+          s += `<line x1="255" y1="132" x2="360" y2="132" class="mol-angle-arc" />`;
+          s += `<text x="310" y="154" class="mol-caption">Geometría lineal 180° · Grupo terminal C1</text>`;
+          s += drawAtomLabel(238, 105, 'R', '', '');
+          s += drawAtomLabel(298, 105, 'C', '', 'mol-halo-nitrile');
+          s += drawAtomLabel(372, 105, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+          s += drawLocantBadge(298, 74, '1');
+        } else {
+          s += `<text x="320" y="24" class="mol-caption">Nitrilo Cíclico (-carbonitrilo)</text>`;
+          // Hexagon ring centered at (276, 105), r=32
+          const pts = [];
+          for (let i = 0; i < 6; i++) {
+            const a = (Math.PI / 3) * i;
+            pts.push([276 + 32 * Math.cos(a), 105 + 32 * Math.sin(a)]);
+          }
+          for (let i = 0; i < 6; i++) {
+            const p1 = pts[i];
+            const p2 = pts[(i + 1) % 6];
+            s += drawBond(p1[0].toFixed(1), p1[1].toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1), 1, false);
+          }
+          // Inner benzene circle
+          s += `<circle cx="276" cy="105" r="17" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.6" />`;
+          // Bond from vertex 0 (308, 105) to C(346, 105) ≡ N(394, 105)
+          s += drawBond(308, 105, 344, 105, 1, false);
+          s += drawBond(344, 105, 392, 105, 3, true);
+          s += drawAtomLabel(344, 105, 'C', '', 'mol-halo-nitrile');
+          s += drawAtomLabel(400, 105, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+          s += `<text x="320" y="168" class="mol-caption">Benzonitrilo (Bencenocarbonitrilo)</text>`;
+        }
+      }
+      s += `</svg>`;
+      return s;
+    }
+
+    function selectFoundation(family) {
+      APP_STATE.foundationFamily = family;
+      const info = FOUNDATION_DATA[family];
+      if (!info) return;
+      APP_STATE.foundationSubtype = info.subtypes[0].id;
+
+      ['amina', 'amida', 'nitrilo'].forEach(function(f) {
+        const btn = document.getElementById('tab-fund-' + f);
+        if (btn) btn.className = f === family ? 'btn btn-active' : 'btn';
+      });
+
+      const badge = document.getElementById('fund-badge');
+      const title = document.getElementById('fund-title');
+      const desc = document.getElementById('fund-desc');
+      const keyrule = document.getElementById('fund-keyrule');
+      const context = document.getElementById('fund-context');
+      const subEl = document.getElementById('fund-subcontrols');
+
+      if (badge) { badge.textContent = info.badge; badge.className = info.badgeClass; }
+      if (title) title.textContent = info.title;
+      if (desc) desc.textContent = info.desc;
+      if (keyrule) keyrule.textContent = info.keyrule;
+      if (context) context.textContent = info.context;
+
+      if (subEl) {
+        subEl.innerHTML = info.subtypes.map(function(st) {
+          const activeCls = st.id === APP_STATE.foundationSubtype ? 'btn btn-sm btn-active' : 'btn btn-sm';
+          return `<button type="button" class="${activeCls}" onclick="selectFoundationSubtype('${st.id}')">${st.label}</button>`;
+        }).join('');
+      }
+      updateFoundationSubtypeView();
+    }
+
+    function selectFoundationSubtype(subId) {
+      APP_STATE.foundationSubtype = subId;
+      const info = FOUNDATION_DATA[APP_STATE.foundationFamily];
+      if (!info) return;
+      const subEl = document.getElementById('fund-subcontrols');
+      if (subEl) {
+        subEl.innerHTML = info.subtypes.map(function(st) {
+          const activeCls = st.id === subId ? 'btn btn-sm btn-active' : 'btn btn-sm';
+          return `<button type="button" class="${activeCls}" onclick="selectFoundationSubtype('${st.id}')">${st.label}</button>`;
+        }).join('');
+      }
+      updateFoundationSubtypeView();
+    }
+
+    function updateFoundationSubtypeView() {
+      const info = FOUNDATION_DATA[APP_STATE.foundationFamily];
+      if (!info) return;
+      const sub = info.subtypes.find(function(s) { return s.id === APP_STATE.foundationSubtype; }) || info.subtypes[0];
+      const svgBox = document.getElementById('fund-svg-container');
+      const fEl = document.getElementById('fund-formula');
+      const gEl = document.getElementById('fund-geometry');
+      const bEl = document.getElementById('fund-behavior');
+
+      if (svgBox) svgBox.innerHTML = renderFoundationSVG(APP_STATE.foundationFamily, sub.id);
+      if (fEl) fEl.textContent = sub.formula;
+      if (gEl) gEl.textContent = sub.geometry;
+      if (bEl) bEl.textContent = sub.behavior;
+    }
+
+    /* =========================================================================
+       SECTION 2: CATALOG OF 12 REFERENCE EXAMPLES (ALL INLINE SVG)
+       ========================================================================= */
+    const CATALOG_EXAMPLES = [
+      {
+        family: 'amina',
+        tag: 'Amina 1ª',
+        tagClass: 'tag tag-amine',
+        iupac: 'Butan-1-amina',
+        alt: 'Butilamina (funcional)',
+        rule: 'Cadena de 4 C con el grupo –NH₂ en el carbono 1.',
+        draw: function() {
+          let s = svgOpen('0 0 320 120');
+          s += drawBond(36, 70, 88, 42, 1, false);
+          s += drawBond(88, 42, 140, 70, 1, false);
+          s += drawBond(140, 70, 192, 42, 1, false);
+          s += drawBond(192, 42, 246, 70, 1, true);
+          s += drawAtomLabel(32, 72, 'CH3', '', '');
+          s += drawAtomLabel(192, 42, 'CH2', '', '');
+          s += drawAtomLabel(260, 72, 'NH2', 'mol-atom-n', 'mol-halo-amine');
+          s += drawLocantBadge(192, 18, '1');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'amina',
+        tag: 'Amina 2ª',
+        tagClass: 'tag tag-amine',
+        iupac: 'N-Metiletanamina',
+        alt: 'Etil(metil)amina (funcional)',
+        rule: 'Cadena principal etano (2 C); el metilo unido al N lleva localizador N-.',
+        draw: function() {
+          let s = svgOpen('0 0 320 120');
+          s += drawBond(42, 68, 100, 44, 1, false);
+          s += drawBond(100, 44, 166, 68, 1, true);
+          s += drawBond(166, 68, 228, 44, 1, true);
+          s += drawAtomLabel(38, 70, 'CH3', '', '');
+          s += drawAtomLabel(100, 42, 'CH2', '', '');
+          s += drawAtomLabel(166, 68, 'NH', 'mol-atom-n', 'mol-halo-amine');
+          s += drawAtomLabel(238, 42, 'CH3', 'mol-atom-n', '');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'amina',
+        tag: 'Amina 3ª',
+        tagClass: 'tag tag-amine',
+        iupac: 'N-Etil-N-metilpropan-1-amina',
+        alt: 'Etil(metil)propilamina',
+        rule: 'Cadena base de 3 C (propan-1-amina); etilo y metilo en N en orden alfabético.',
+        draw: function() {
+          let s = svgOpen('0 0 320 130');
+          s += drawBond(30, 72, 76, 48, 1, false);
+          s += drawBond(76, 48, 124, 72, 1, false);
+          s += drawBond(124, 72, 178, 72, 1, true);
+          s += drawBond(178, 72, 232, 42, 1, true);
+          s += drawBond(232, 42, 276, 66, 1, false);
+          s += drawBond(178, 72, 178, 110, 1, true);
+          s += drawAtomLabel(28, 74, 'CH3', '', '');
+          s += drawAtomLabel(124, 72, 'CH2', '', '');
+          s += drawAtomLabel(178, 72, 'N', 'mol-atom-n', 'mol-halo-amine');
+          s += drawAtomLabel(282, 68, 'CH3', '', '');
+          s += drawAtomLabel(178, 115, 'CH3', 'mol-atom-n', '');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'amina',
+        tag: 'Amina aromática / aza',
+        tagClass: 'tag tag-amine',
+        iupac: 'Bencenamina (Anilina)',
+        alt: 'Fenilamina',
+        rule: 'Anillo bencénico unido directamente a –NH₂. Base de aminas aromáticas.',
+        draw: function() {
+          let s = svgOpen('0 0 320 130');
+          const cx = 122, cy = 66, r = 34;
+          const pts = [];
+          for (let i = 0; i < 6; i++) {
+            const a = (Math.PI / 3) * i;
+            pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+          }
+          for (let i = 0; i < 6; i++) {
+            const p1 = pts[i], p2 = pts[(i + 1) % 6];
+            s += drawBond(p1[0].toFixed(1), p1[1].toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1), 1, false);
+          }
+          s += `<circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.6" />`;
+          s += drawBond(156, 66, 212, 66, 1, true);
+          s += drawAtomLabel(226, 66, 'NH2', 'mol-atom-n', 'mol-halo-amine');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'amida',
+        tag: 'Amida 1ª',
+        tagClass: 'tag tag-amide',
+        iupac: 'Etanamida',
+        alt: 'Acetamida (derivada del ac. acético)',
+        rule: 'Cadena de 2 C; se cambia -oico del ácido etanoico por -amida.',
+        draw: function() {
+          let s = svgOpen('0 0 320 120');
+          s += drawBond(70, 76, 146, 76, 1, false);
+          s += drawBond(146, 76, 146, 28, 2, true);
+          s += drawBond(146, 76, 214, 76, 1, true);
+          s += drawAtomLabel(60, 76, 'CH3', '', '');
+          s += drawAtomLabel(146, 76, 'C', '', '');
+          s += drawAtomLabel(146, 22, 'O', 'mol-atom-o', '');
+          s += drawAtomLabel(228, 76, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'amida',
+        tag: 'Amida insaturada',
+        tagClass: 'tag tag-amide',
+        iupac: 'But-3-enamida',
+        alt: '3-Butenamida',
+        rule: 'El grupo –CONH₂ tiene prioridad sobre el doble enlace y recibe el C1.',
+        draw: function() {
+          let s = svgOpen('0 0 320 130');
+          s += drawBond(36, 78, 92, 48, 2, false);
+          s += drawBond(92, 48, 148, 78, 1, false);
+          s += drawBond(148, 78, 204, 78, 1, false);
+          s += drawBond(204, 78, 204, 30, 2, true);
+          s += drawBond(204, 78, 260, 78, 1, true);
+          s += drawAtomLabel(32, 80, 'CH2', '', '');
+          s += drawAtomLabel(92, 46, 'CH', '', '');
+          s += drawAtomLabel(148, 78, 'CH2', '', '');
+          s += drawAtomLabel(204, 78, 'C', '', '');
+          s += drawAtomLabel(204, 24, 'O', 'mol-atom-o', '');
+          s += drawAtomLabel(274, 78, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+          s += drawLocantBadge(204, 104, '1');
+          s += drawLocantBadge(92, 22, '3');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'amida',
+        tag: 'Amida N-sustituida',
+        tagClass: 'tag tag-amide',
+        iupac: 'N-Metilpentanamida',
+        alt: 'Amida secundaria en N',
+        rule: 'Cadena ácida de 5 C con un metilo sustituyendo un H del grupo –NH₂.',
+        draw: function() {
+          let s = svgOpen('0 0 320 130');
+          s += drawBond(24, 78, 60, 52, 1, false);
+          s += drawBond(60, 52, 96, 78, 1, false);
+          s += drawBond(96, 78, 132, 52, 1, false);
+          s += drawBond(132, 52, 174, 78, 1, false);
+          s += drawBond(174, 78, 174, 32, 2, true);
+          s += drawBond(174, 78, 226, 78, 1, true);
+          s += drawBond(226, 78, 276, 52, 1, true);
+          s += drawAtomLabel(22, 80, 'CH3', '', '');
+          s += drawAtomLabel(174, 78, 'C', '', '');
+          s += drawAtomLabel(174, 24, 'O', 'mol-atom-o', '');
+          s += drawAtomLabel(226, 78, 'NH', 'mol-atom-n', 'mol-halo-amide');
+          s += drawAtomLabel(286, 48, 'CH3', 'mol-atom-n', '');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'amida',
+        tag: 'Amida N,N-sustituida',
+        tagClass: 'tag tag-amide',
+        iupac: 'N,N-Dietilpropanamida',
+        alt: 'Amida terciaria en N',
+        rule: 'Dos radicales etilo en el N (localizador N,N- y prefijo di-) sobre propanamida.',
+        draw: function() {
+          let s = svgOpen('0 0 320 130');
+          s += drawBond(36, 74, 86, 48, 1, false);
+          s += drawBond(86, 48, 136, 74, 1, false);
+          s += drawBond(136, 74, 136, 26, 2, true);
+          s += drawBond(136, 74, 192, 74, 1, true);
+          s += drawBond(192, 74, 242, 42, 1, true);
+          s += drawBond(242, 42, 286, 42, 1, false);
+          s += drawBond(192, 74, 242, 106, 1, true);
+          s += drawBond(242, 106, 286, 106, 1, false);
+          s += drawAtomLabel(30, 76, 'CH3', '', '');
+          s += drawAtomLabel(136, 74, 'C', '', '');
+          s += drawAtomLabel(136, 20, 'O', 'mol-atom-o', '');
+          s += drawAtomLabel(192, 74, 'N', 'mol-atom-n', 'mol-halo-amide');
+          s += drawAtomLabel(292, 42, 'CH3', '', '');
+          s += drawAtomLabel(292, 106, 'CH3', '', '');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'nitrilo',
+        tag: 'Nitrilo simple',
+        tagClass: 'tag tag-nitrile',
+        iupac: 'Etanonitrilo',
+        alt: 'Acetonitrilo / Cianuro de metilo',
+        rule: 'Cadena de 2 C incluido el carbono del grupo –C≡N (C1).',
+        draw: function() {
+          let s = svgOpen('0 0 320 110');
+          s += drawBond(76, 56, 152, 56, 1, false);
+          s += drawBond(152, 56, 228, 56, 3, true);
+          s += drawAtomLabel(68, 56, 'CH3', '', '');
+          s += drawAtomLabel(152, 56, 'C', '', 'mol-halo-nitrile');
+          s += drawAtomLabel(238, 56, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+          s += drawLocantBadge(152, 28, '1');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'nitrilo',
+        tag: 'Nitrilo ramificado',
+        tagClass: 'tag tag-nitrile',
+        iupac: '4-Metilpentanonitrilo',
+        alt: 'Cianuro de 3-metilbutilo',
+        rule: 'El grupo –CN fija el C1 y tiene prioridad sobre el sustituyente metilo en C4.',
+        draw: function() {
+          let s = svgOpen('0 0 320 130');
+          s += drawBond(36, 62, 82, 86, 1, false);
+          s += drawBond(82, 86, 82, 114, 1, false);
+          s += drawBond(82, 86, 130, 62, 1, false);
+          s += drawBond(130, 62, 178, 86, 1, false);
+          s += drawBond(178, 86, 224, 62, 1, false);
+          s += drawBond(224, 62, 278, 62, 3, true);
+          s += drawAtomLabel(32, 60, 'CH3', '', '');
+          s += drawAtomLabel(82, 116, 'CH3', '', '');
+          s += drawAtomLabel(224, 62, 'C', '', 'mol-halo-nitrile');
+          s += drawAtomLabel(286, 62, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+          s += drawLocantBadge(224, 34, '1');
+          s += drawLocantBadge(82, 62, '4');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'nitrilo',
+        tag: 'Dinitrilo',
+        tagClass: 'tag tag-nitrile',
+        iupac: 'Butanodinitrilo',
+        alt: 'Solo nomenclatura de sustitución',
+        rule: 'Cadena de 4 C con dos grupos terminales –C≡N en C1 y C4.',
+        draw: function() {
+          let s = svgOpen('0 0 320 110');
+          s += drawBond(36, 56, 92, 56, 3, true);
+          s += drawBond(92, 56, 140, 78, 1, false);
+          s += drawBond(140, 78, 184, 56, 1, false);
+          s += drawBond(184, 56, 232, 78, 1, false);
+          s += drawBond(232, 78, 286, 78, 3, true);
+          s += drawAtomLabel(28, 56, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+          s += drawAtomLabel(92, 56, 'C', '', '');
+          s += drawAtomLabel(232, 78, 'C', '', '');
+          s += drawAtomLabel(294, 78, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+          return s + '</svg>';
+        }
+      },
+      {
+        family: 'nitrilo',
+        tag: 'Nitrilo cíclico',
+        tagClass: 'tag tag-nitrile',
+        iupac: 'Ciclopentanocarbonitrilo',
+        alt: 'Cianuro de ciclopentilo',
+        rule: 'Grupo –CN unido directamente a un ciclo se nombra con -carbonitrilo.',
+        draw: function() {
+          let s = svgOpen('0 0 320 130');
+          const cx = 108, cy = 66, r = 34;
+          const pts = [];
+          for (let i = 0; i < 5; i++) {
+            const a = (2 * Math.PI * i) / 5;
+            pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+          }
+          for (let i = 0; i < 5; i++) {
+            const p1 = pts[i], p2 = pts[(i + 1) % 5];
+            s += drawBond(p1[0].toFixed(1), p1[1].toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1), 1, false);
+          }
+          s += drawBond(142, 66, 198, 66, 1, false);
+          s += drawBond(198, 66, 260, 66, 3, true);
+          s += drawAtomLabel(198, 66, 'C', '', 'mol-halo-nitrile');
+          s += drawAtomLabel(268, 66, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+          return s + '</svg>';
+        }
+      }
+    ];
+
+    function filterCatalog(fam) {
+      APP_STATE.catalogFilter = fam;
+      ['all', 'amina', 'amida', 'nitrilo'].forEach(function(k) {
+        const b = document.getElementById('cat-btn-' + k);
+        if (b) b.className = k === fam ? 'btn btn-sm btn-active' : 'btn btn-sm';
+      });
+      renderCatalog();
+      markSectionExplored('s2');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      if (!grid) return;
+      const list = CATALOG_EXAMPLES.filter(function(item) {
+        return APP_STATE.catalogFilter === 'all' || item.family === APP_STATE.catalogFilter;
+      });
+      grid.innerHTML = list.map(function(item) {
+        return `
+          <article class="panel" style="padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="${item.tagClass}">${item.tag}</span>
+            </div>
+            <div class="svg-stage" style="min-height: 130px; padding: var(--space-xs);">
+              ${item.draw()}
+            </div>
+            <div>
+              <div class="subhead" style="font-size: 1.08rem;">${item.iupac}</div>
+              <span class="label" style="color: var(--secondary);">${item.alt}</span>
+              <p style="margin: var(--space-xs) 0 0; font-size: 0.88rem; color: var(--on-surface-variant);">${item.rule}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       SECTION 3: POLIFUNCTIONAL PRIORITY COMPARATOR
+       ========================================================================= */
+    const PRIORITY_GROUPS = {
+      acido:   { rank: 1, name: 'Ácido carboxílico', sufijo: 'ácido …-oico', prefijo: 'carboxi-', tagClass: 'tag-rose' },
+      amida:   { rank: 4, name: 'Amida', sufijo: '…-amida', prefijo: 'carbamoil-', tagClass: 'tag-amide' },
+      nitrilo: { rank: 5, name: 'Nitrilo', sufijo: '…-nitrilo', prefijo: 'ciano-', tagClass: 'tag-nitrile' },
+      cetona:  { rank: 7, name: 'Cetona', sufijo: '…-ona', prefijo: 'oxo-', tagClass: 'tag-amber' },
+      alcohol: { rank: 8, name: 'Alcohol', sufijo: '…-ol', prefijo: 'hidroxi-', tagClass: 'tag-amber' },
+      amina:   { rank: 9, name: 'Amina', sufijo: '…-amina', prefijo: 'amino-', tagClass: 'tag-amine' }
+    };
+
+    function drawComparatorSVG(highKey, lowKey) {
+      // Concrete 3-carbon or 4-carbon representative example
+      let s = svgOpen('0 0 380 140');
+      let title = '';
+      if (highKey === 'acido' && lowKey === 'amina') {
+        title = 'Ácido 2-aminopropanoico (Alanina)';
+        s += drawBond(70, 74, 150, 74, 1, false);
+        s += drawBond(150, 74, 150, 114, 1, true);
+        s += drawBond(150, 74, 230, 74, 1, false);
+        s += drawBond(230, 74, 230, 28, 2, true);
+        s += drawBond(230, 74, 294, 74, 1, true);
+        s += drawAtomLabel(60, 74, 'CH3', '', '');
+        s += drawAtomLabel(150, 74, 'CH', '', '');
+        s += drawAtomLabel(150, 120, 'NH2', 'mol-atom-n', 'mol-halo-amine');
+        s += drawAtomLabel(230, 74, 'C', '', '');
+        s += drawAtomLabel(230, 22, 'O', 'mol-atom-o', '');
+        s += drawAtomLabel(306, 74, 'OH', 'mol-atom-o', 'mol-halo-amber');
+        s += drawLocantBadge(230, 100, '1');
+        s += drawLocantBadge(150, 48, '2');
+      } else if (highKey === 'acido' && lowKey === 'nitrilo') {
+        title = 'Ácido 2-cianopropanoico';
+        s += drawBond(70, 70, 150, 70, 1, false);
+        s += drawBond(150, 70, 150, 112, 1, true);
+        s += drawBond(150, 70, 230, 70, 1, false);
+        s += drawBond(230, 70, 230, 24, 2, true);
+        s += drawBond(230, 70, 294, 70, 1, true);
+        s += drawAtomLabel(60, 70, 'CH3', '', '');
+        s += drawAtomLabel(150, 70, 'CH', '', '');
+        s += drawAtomLabel(150, 118, 'CN', 'mol-atom-n', 'mol-halo-nitrile');
+        s += drawAtomLabel(230, 70, 'C', '', '');
+        s += drawAtomLabel(230, 18, 'O', 'mol-atom-o', '');
+        s += drawAtomLabel(306, 70, 'OH', 'mol-atom-o', 'mol-halo-amber');
+        s += drawLocantBadge(230, 96, '1');
+        s += drawLocantBadge(150, 44, '2');
+      } else if (highKey === 'amida' && lowKey === 'amina') {
+        title = '2-Aminopropanamida';
+        s += drawBond(70, 72, 150, 72, 1, false);
+        s += drawBond(150, 72, 150, 114, 1, true);
+        s += drawBond(150, 72, 230, 72, 1, false);
+        s += drawBond(230, 72, 230, 26, 2, true);
+        s += drawBond(230, 72, 296, 72, 1, true);
+        s += drawAtomLabel(60, 72, 'CH3', '', '');
+        s += drawAtomLabel(150, 72, 'CH', '', '');
+        s += drawAtomLabel(150, 120, 'NH2', 'mol-atom-n', 'mol-halo-amine');
+        s += drawAtomLabel(230, 72, 'C', '', '');
+        s += drawAtomLabel(230, 20, 'O', 'mol-atom-o', '');
+        s += drawAtomLabel(310, 72, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+        s += drawLocantBadge(230, 98, '1');
+        s += drawLocantBadge(150, 46, '2');
+      } else if (highKey === 'amida' && lowKey === 'nitrilo') {
+        title = '2-Cianopropanamida';
+        s += drawBond(70, 72, 150, 72, 1, false);
+        s += drawBond(150, 72, 150, 114, 1, true);
+        s += drawBond(150, 72, 230, 72, 1, false);
+        s += drawBond(230, 72, 230, 26, 2, true);
+        s += drawBond(230, 72, 296, 72, 1, true);
+        s += drawAtomLabel(60, 72, 'CH3', '', '');
+        s += drawAtomLabel(150, 72, 'CH', '', '');
+        s += drawAtomLabel(150, 120, 'CN', 'mol-atom-n', 'mol-halo-nitrile');
+        s += drawAtomLabel(230, 72, 'C', '', '');
+        s += drawAtomLabel(230, 20, 'O', 'mol-atom-o', '');
+        s += drawAtomLabel(310, 72, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+        s += drawLocantBadge(230, 98, '1');
+        s += drawLocantBadge(150, 46, '2');
+      } else if (highKey === 'nitrilo') {
+        const prefMap = { cetona: '3-Oxobutanonitrilo', alcohol: '3-Hidroxibutanonitrilo', amina: '3-Aminobutanonitrilo' };
+        const atomMap = { cetona: 'O', alcohol: 'OH', amina: 'NH2' };
+        title = prefMap[lowKey] || '3-Sustituido-butanonitrilo';
+        s += drawBond(54, 72, 124, 72, 1, false);
+        s += drawBond(124, 72, 124, 114, lowKey === 'cetona' ? 2 : 1, true);
+        s += drawBond(124, 72, 194, 72, 1, false);
+        s += drawBond(194, 72, 264, 72, 1, false);
+        s += drawBond(264, 72, 326, 72, 3, true);
+        s += drawAtomLabel(46, 72, 'CH3', '', '');
+        s += drawAtomLabel(124, 72, lowKey === 'cetona' ? 'C' : 'CH', '', '');
+        s += drawAtomLabel(124, 120, atomMap[lowKey], lowKey === 'amina' ? 'mol-atom-n' : 'mol-atom-o', 'mol-halo-amber');
+        s += drawAtomLabel(194, 72, 'CH2', '', '');
+        s += drawAtomLabel(264, 72, 'C', '', 'mol-halo-nitrile');
+        s += drawAtomLabel(334, 72, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+        s += drawLocantBadge(264, 44, '1');
+        s += drawLocantBadge(124, 44, '3');
+      } else {
+        // Generic clean template for any other pair (e.g. cetona vs amina, alcohol vs amina, acido vs amida)
+        const lowPref = PRIORITY_GROUPS[lowKey].prefijo.replace('-', '');
+        const names = {
+          acido: `Ácido 3-${lowPref}propanoico`,
+          amida: `3-${lowPref}propanamida`,
+          cetona: `4-${lowPref}butan-2-ona`,
+          alcohol: `2-${lowPref}etan-1-ol`
+        };
+        title = names[highKey] || `Compuesto mixto (${PRIORITY_GROUPS[highKey].name})`;
+        const lowAtom = lowKey === 'amina' ? 'NH2' : (lowKey === 'alcohol' ? 'OH' : (lowKey === 'nitrilo' ? 'CN' : (lowKey === 'amida' ? 'CONH2' : 'O')));
+        s += drawBond(82, 74, 166, 74, 1, false);
+        s += drawBond(166, 74, 248, 74, 1, false);
+        s += drawBond(82, 74, 82, 116, lowKey === 'cetona' ? 2 : 1, true);
+        s += drawAtomLabel(82, 74, 'CH2', '', '');
+        s += drawAtomLabel(82, 122, lowAtom, lowKey === 'amina' || lowKey === 'nitrilo' || lowKey === 'amida' ? 'mol-atom-n' : 'mol-atom-o', 'mol-halo-amber');
+        s += drawAtomLabel(166, 74, 'CH2', '', '');
+        if (highKey === 'acido') {
+          s += drawBond(248, 74, 248, 28, 2, true);
+          s += drawBond(248, 74, 308, 74, 1, true);
+          s += drawAtomLabel(248, 74, 'C', '', '');
+          s += drawAtomLabel(248, 22, 'O', 'mol-atom-o', '');
+          s += drawAtomLabel(320, 74, 'OH', 'mol-atom-o', 'mol-halo-amber');
+        } else if (highKey === 'amida') {
+          s += drawBond(248, 74, 248, 28, 2, true);
+          s += drawBond(248, 74, 308, 74, 1, true);
+          s += drawAtomLabel(248, 74, 'C', '', '');
+          s += drawAtomLabel(248, 22, 'O', 'mol-atom-o', '');
+          s += drawAtomLabel(320, 74, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+        } else if (highKey === 'cetona') {
+          s += drawBond(248, 74, 248, 28, 2, true);
+          s += drawBond(248, 74, 312, 74, 1, false);
+          s += drawAtomLabel(248, 74, 'C', '', '');
+          s += drawAtomLabel(248, 22, 'O', 'mol-atom-o', '');
+          s += drawAtomLabel(322, 74, 'CH3', '', '');
+        } else {
+          s += drawBond(248, 74, 306, 74, 1, true);
+          s += drawAtomLabel(248, 74, 'CH2', '', '');
+          s += drawAtomLabel(318, 74, 'OH', 'mol-atom-o', 'mol-halo-amber');
+        }
+        s += drawLocantBadge(248, 98, '1');
+      }
+      s += `</svg>`;
+      return { svg: s, title: title };
+    }
+
+    function updatePriorityComparator() {
+      const selA = document.getElementById('cmp-group-a');
+      const selB = document.getElementById('cmp-group-b');
+      const out = document.getElementById('cmp-result-panel');
+      if (!selA || !selB || !out) return;
+
+      const keyA = selA.value;
+      const keyB = selB.value;
+      if (keyA === keyB) {
+        const g = PRIORITY_GROUPS[keyA];
+        out.innerHTML = `
+          <div class="callout">
+            Ha seleccionado el mismo grupo funcional (<strong>${g.name}</strong>). Si aparece dos veces en la cadena principal, se utilizan multiplicadores como <span class="mono">di-</span> (ej. <span class="mono">diamina</span>, <span class="mono">dinitrilo</span>). Seleccione dos grupos distintos para comparar su jerarquía.
+          </div>
+        `;
+        return;
+      }
+
+      const gA = PRIORITY_GROUPS[keyA];
+      const gB = PRIORITY_GROUPS[keyB];
+      const highKey = gA.rank < gB.rank ? keyA : keyB;
+      const lowKey = gA.rank < gB.rank ? keyB : keyA;
+      const high = PRIORITY_GROUPS[highKey];
+      const low = PRIORITY_GROUPS[lowKey];
+      const example = drawComparatorSVG(highKey, lowKey);
+
+      out.innerHTML = `
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div class="panel-tinted-sage" style="padding: var(--space-sm) var(--space-md);">
+            <span class="label">Grupo principal (Prioridad ${high.rank}.º)</span>
+            <div style="font-weight: 600; margin-top: 2px;">${high.name}</div>
+            <div class="mono" style="font-size: 0.88rem; color: var(--primary);">Sufijo: ${high.sufijo}</div>
+          </div>
+          <div class="panel" style="padding: var(--space-sm) var(--space-md);">
+            <span class="label">Sustituyente (Prioridad ${low.rank}.º)</span>
+            <div style="font-weight: 600; margin-top: 2px;">${low.name}</div>
+            <div class="mono" style="font-size: 0.88rem; color: var(--on-surface-variant);">Prefijo: ${low.prefijo}</div>
+          </div>
+        </div>
+        <div class="svg-stage" style="min-height: 150px; padding: var(--space-sm);">
+          ${example.svg}
+          <div style="font-weight: 600; color: var(--primary); margin-top: var(--space-xs); font-size: 0.96rem;">
+            Ejemplo ilustrado: ${example.title}
+          </div>
+        </div>
+      `;
+      markSectionExplored('s3');
+    }
+
+    /* =========================================================================
+       SECTION 4: INTERACTIVE FORMULA BUILDER & CONVERTER
+       ========================================================================= */
+    const ROOTS = { 1: 'met', 2: 'et', 3: 'prop', 4: 'but', 5: 'pent' };
+    const ALKANES = { 1: 'metano', 2: 'etano', 3: 'propano', 4: 'butano', 5: 'pentano' };
+    const ALKANE_STEM = { 1: 'metan', 2: 'etan', 3: 'propan', 4: 'butan', 5: 'pentan' };
+
+    function onBuilderFamilyChange() {
+      const famEl = document.getElementById('bld-family');
+      const nsubField = document.getElementById('bld-nsub-field');
+      const nsubEl = document.getElementById('bld-nsub');
+      if (!famEl || !nsubField || !nsubEl) return;
+
+      if (famEl.value === 'nitrilo') {
+        nsubField.style.opacity = '0.45';
+        nsubEl.disabled = true;
+        nsubEl.value = 'none';
+      } else {
+        nsubField.style.opacity = '1';
+        nsubEl.disabled = false;
+      }
+      updateBuilder();
+    }
+
+    function updateBuilder() {
+      const famEl = document.getElementById('bld-family');
+      const chainEl = document.getElementById('bld-chain');
+      const nsubEl = document.getElementById('bld-nsub');
+      const csubEl = document.getElementById('bld-csub');
+      const noteEl = document.getElementById('bld-constraint-note');
+      if (!famEl || !chainEl || !nsubEl || !csubEl) return;
+
+      const family = famEl.value;
+      const chainLen = parseInt(chainEl.value, 10);
+      const nsub = family === 'nitrilo' ? 'none' : nsubEl.value;
+      let csub = csubEl.value;
+
+      // Chemical validity guard: C2 substituent requires at least 2 carbons (and for metil on C2, at least 3 carbons so it doesn't just extend C1 chain!)
+      let constraintMsg = '';
+      if (chainLen === 1 && csub !== 'none') {
+        csub = 'none';
+        csubEl.value = 'none';
+        constraintMsg = 'Una cadena de 1 carbono (met-) no dispone de posición C2 para anclar sustituyentes; se ajustó a «Ninguno».';
+      } else if (chainLen === 2 && csub === 'metil') {
+        csub = 'none';
+        csubEl.value = 'none';
+        constraintMsg = 'Un metilo en C2 sobre una cadena de 2 carbonos alargaría la cadena principal a 3 carbonos (prop-); seleccione 3+ carbonos para ramificar en C2.';
+      }
+
+      if (noteEl) {
+        if (constraintMsg) {
+          noteEl.style.display = 'block';
+          noteEl.textContent = constraintMsg;
+        } else {
+          noteEl.style.display = 'none';
+        }
+      }
+
+      // Build IUPAC name, alternate name, condensed formula, molecular formula, explanation
+      let iupac = '';
+      let alt = '';
+      let semi = '';
+      let explain = '';
+      let cCount = chainLen;
+      let hCount = 0;
+      let nCount = 1;
+      let oCount = family === 'amida' ? 1 : 0;
+
+      // N-substituent prefix
+      const nMap = {
+        'none': { prefix: '', c: 0, h: 0, deg: 'primaria', nLabel: 'NH2' },
+        'n-metil': { prefix: 'N-metil', c: 1, h: 3, deg: 'secundaria (N-sustituida)', nLabel: 'NH–CH3' },
+        'n-etil': { prefix: 'N-etil', c: 2, h: 5, deg: 'secundaria (N-sustituida)', nLabel: 'NH–CH2–CH3' },
+        'nn-dimetil': { prefix: 'N,N-dimetil', c: 2, h: 6, deg: 'terciaria (N,N-sustituida)', nLabel: 'N(CH3)2' },
+        'n-etil-n-metil': { prefix: 'N-etil-N-metil', c: 3, h: 8, deg: 'terciaria (N,N-sustituida)', nLabel: 'N(CH3)(CH2CH3)' }
+      };
+      const nInfo = nMap[nsub];
+      cCount += nInfo.c;
+
+      // C2 substituent prefix
+      const cSubMap = {
+        'none': { prefix: '', c: 0, n: 0, o: 0, cl: 0, tag: '' },
+        'metil': { prefix: '2-metil', c: 1, n: 0, o: 0, cl: 0, tag: '(CH3)' },
+        'amino': { prefix: '2-amino', c: 0, n: 1, o: 0, cl: 0, tag: '(NH2)' },
+        'hidroxi': { prefix: '2-hidroxi', c: 0, n: 0, o: 1, cl: 0, tag: '(OH)' },
+        'cloro': { prefix: '2-cloro', c: 0, n: 0, o: 0, cl: 1, tag: '(Cl)' }
+      };
+      const cInfo = cSubMap[csub];
+      cCount += cInfo.c;
+      nCount += cInfo.n;
+      oCount += cInfo.o;
+
+      // Combine N- and C- prefixes in clean alphabetical order when both exist
+      let fullPrefix = '';
+      if (nInfo.prefix && cInfo.prefix) {
+        if (csub === 'metil' && (nsub === 'n-metil' || nsub === 'nn-dimetil' || nsub === 'n-etil-n-metil')) {
+          if (nsub === 'n-metil') fullPrefix = 'N,2-dimetil';
+          else if (nsub === 'nn-dimetil') fullPrefix = 'N,N,2-trimetil';
+          else fullPrefix = 'N-etil-N,2-dimetil';
+        } else {
+          const parts = [
+            { sortKey: nInfo.prefix.replace(/^N(,N)?-/, '').replace(/^di/, ''), text: nInfo.prefix },
+            { sortKey: cInfo.prefix.replace(/^\d+-/, ''), text: cInfo.prefix }
+          ].sort(function(a, b) { return a.sortKey.localeCompare(b.sortKey, 'es'); });
+          fullPrefix = parts[0].text + '-' + parts[1].text;
+        }
+      } else {
+        fullPrefix = nInfo.prefix || cInfo.prefix;
+      }
+
+      // Helper for C_i segment in semi-developed formula
+      function buildChainSegments(includeC1) {
+        const segs = [];
+        const start = chainLen;
+        const end = includeC1 ? 1 : 2;
+        for (let i = start; i >= end; i--) {
+          if (i === chainLen && chainLen === 1) {
+            segs.push('CH3');
+          } else if (i === 2 && csub !== 'none') {
+            segs.push((i === chainLen ? 'CH2' : 'CH') + cInfo.tag);
+          } else if (i === chainLen) {
+            segs.push('CH3');
+          } else {
+            segs.push('CH2');
+          }
+        }
+        return segs;
+      }
+
+      // Chain base string
+      if (family === 'amina') {
+        const baseAmina = chainLen <= 2 ? `${ALKANE_STEM[chainLen]}amina` : `${ALKANE_STEM[chainLen]}-1-amina`;
+        iupac = fullPrefix ? `${fullPrefix}${baseAmina}` : baseAmina;
+        if (nsub === 'none' && csub === 'none') {
+          const funcNames = { 1: 'metilamina', 2: 'etilamina', 3: 'propilamina', 4: 'butilamina', 5: 'pentilamina' };
+          alt = `Nomenclatura funcional: ${funcNames[chainLen]}`;
+        } else {
+          alt = `Amina ${nInfo.deg}`;
+        }
+        const segs = buildChainSegments(true);
+        if (chainLen === 1 && csub === 'none') {
+          semi = `CH₃–${nInfo.nLabel}`;
+        } else {
+          semi = segs.join('–') + '–' + nInfo.nLabel;
+        }
+        hCount = 2 * cCount + 3 + (cInfo.n > 0 ? 1 : 0) - cInfo.cl;
+        explain = `Amina ${nInfo.deg} con cadena principal de ${chainLen} carbono${chainLen > 1 ? 's' : ''}. ` +
+          (chainLen >= 3 ? `Se indica el localizador 1 antes de -amina.` : `No requiere localizador para el grupo amino.`);
+
+        // Special IUPAC note if user puts -OH on an amine: Alcohol (8th) > Amine (9th)
+        if (csub === 'hidroxi') {
+          if (nsub === 'none') {
+            iupac = `2-amino${ALKANE_STEM[chainLen]}-1-ol`;
+          } else {
+            iupac = `2-(${nInfo.prefix}amino)${ALKANE_STEM[chainLen]}-1-ol`;
+          }
+          alt = `Atención jerárquica: Alcohol (8.º) > Amina (9.º)`;
+          explain = `¡Cambio de prioridad! Al combinar –OH (8.º) con una amina (9.º), el grupo alcohol pasa a ser el grupo principal (-ol) y el grupo nitrogenado se nombra con el prefijo amino-.`;
+        }
+      } else if (family === 'amida') {
+        const baseAmida = `${ALKANE_STEM[chainLen]}amida`;
+        iupac = fullPrefix ? `${fullPrefix}${baseAmida}` : baseAmida;
+        if (chainLen === 1 && nsub === 'none' && csub === 'none') alt = 'Nombre común aceptado: formamida';
+        else if (chainLen === 2 && nsub === 'none' && csub === 'none') alt = 'Nombre común aceptado: acetamida';
+        else alt = `Amida ${nsub === 'none' ? 'primaria' : nInfo.deg.replace(/.*?\(/, '').replace(')', '')}`;
+
+        const segs = buildChainSegments(false);
+        const prefixChain = chainLen === 1 ? 'H–' : (segs.join('–') + '–');
+        semi = `${prefixChain}CO–${nInfo.nLabel}`;
+        hCount = 2 * cCount + 1 + (cInfo.n > 0 ? 1 : 0) - cInfo.cl;
+        explain = `Amida ${nsub === 'none' ? 'primaria' : 'sustituida en N'} derivada del ácido ${ALKANE_STEM[chainLen]}oico. El carbono carbonílico es el C1 y tiene prioridad sobre amino-, hidroxi- y cloro-.`;
+      } else {
+        // Nitrilo
+        const baseNitrilo = `${ALKANE_STEM[chainLen]}onitrilo`;
+        iupac = cInfo.prefix ? `${cInfo.prefix}${baseNitrilo}` : baseNitrilo;
+        const funcMap = { 1: 'ácido cianhídrico (HCN)', 2: 'acetonitrilo / cianuro de metilo', 3: 'cianuro de etilo', 4: 'cianuro de propilo', 5: 'cianuro de butilo' };
+        alt = csub === 'none' ? `Nombre común/funcional: ${funcMap[chainLen]}` : `Nitrilo con sustituyente en C2`;
+
+        const segs = buildChainSegments(false);
+        semi = (chainLen === 1 ? 'H–' : segs.join('–') + '–') + 'C≡N';
+        hCount = 2 * cCount - 1 + (cInfo.n > 0 ? 1 : 0) - cInfo.cl;
+        explain = `Nitrilo de ${chainLen} carbono${chainLen > 1 ? 's' : ''} (incluyendo el carbono del grupo –C≡N que ocupa el localizador 1). El grupo ciano (5.º) supera en prioridad a alcoholes (8.º) y aminas (9.º).`;
+      }
+
+      // Format molecular formula
+      const subDigits = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉' };
+      function toSub(num) {
+        if (num === 1) return '';
+        return String(num).split('').map(function(d) { return subDigits[d] || d; }).join('');
+      }
+      let molFormula = `C${toSub(cCount)}H${toSub(hCount)}`;
+      if (cInfo.cl > 0) molFormula += `Cl`;
+      molFormula += `N${toSub(nCount)}`;
+      if (oCount > 0) molFormula += `O${toSub(oCount)}`;
+
+      // Render SVG dynamically
+      const svgHTML = drawBuilderSVG(family, chainLen, nsub, csub);
+
+      const svgStage = document.getElementById('bld-svg-stage');
+      const outIupac = document.getElementById('bld-out-iupac');
+      const outAlt = document.getElementById('bld-out-alt');
+      const outSemi = document.getElementById('bld-out-semi');
+      const outMol = document.getElementById('bld-out-mol');
+      const outExplain = document.getElementById('bld-out-explain');
+
+      if (svgStage) svgStage.innerHTML = svgHTML;
+      if (outIupac) outIupac.textContent = iupac;
+      if (outAlt) outAlt.textContent = alt;
+      if (outSemi) outSemi.textContent = semi.replace(/2/g, '₂').replace(/3/g, '₃');
+      if (outMol) outMol.textContent = molFormula;
+      if (outExplain) outExplain.textContent = explain;
+
+      markSectionExplored('s4');
+    }
+
+    function drawBuilderSVG(family, chainLen, nsub, csub) {
+      let s = svgOpen('0 0 440 185');
+      // Positions for carbon chain ending at C1 around x=240, y=95
+      const stepX = 46;
+      const cCoords = [];
+      for (let i = chainLen; i >= 1; i--) {
+        const idxFromC1 = i - 1;
+        const x = 246 - idxFromC1 * stepX;
+        const y = idxFromC1 % 2 === 0 ? 96 : 72;
+        cCoords.push({ cNum: i, x: x, y: y });
+      }
+      // Draw chain C-C bonds
+      for (let j = 0; j < cCoords.length - 1; j++) {
+        s += drawBond(cCoords[j].x, cCoords[j].y, cCoords[j + 1].x, cCoords[j + 1].y, 1, false);
+      }
+      const c1 = cCoords[cCoords.length - 1];
+
+      // If chainLen === 1 and family !== 'amina', draw H on C1 left
+      if (chainLen === 1 && family !== 'amina') {
+        s += drawBond(c1.x - 42, c1.y, c1.x, c1.y, 1, false);
+        s += drawAtomLabel(c1.x - 50, c1.y, 'H', '', '');
+      }
+
+      // Draw C2 substituent if present
+      if (csub !== 'none' && cCoords.length >= 2) {
+        const c2 = cCoords[cCoords.length - 2];
+        const dirY = c2.y < 85 ? -1 : 1;
+        const subY = c2.y + dirY * 44;
+        s += drawBond(c2.x, c2.y, c2.x, subY, 1, true);
+        const subLbl = { metil: 'CH3', amino: 'NH2', hidroxi: 'OH', cloro: 'Cl' }[csub];
+        const subCls = csub === 'amino' ? 'mol-atom-n' : (csub === 'hidroxi' ? 'mol-atom-o' : (csub === 'cloro' ? 'mol-atom-x' : ''));
+        s += drawAtomLabel(c2.x, subY + dirY * 6, subLbl, subCls, 'mol-halo-amber');
+      }
+
+      // Draw functional group on C1
+      if (family === 'nitrilo') {
+        s += drawBond(c1.x, c1.y, c1.x + 62, c1.y, 3, true);
+        s += drawAtomLabel(c1.x, c1.y, 'C', '', 'mol-halo-nitrile');
+        s += drawAtomLabel(c1.x + 72, c1.y, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+      } else {
+        // Amine or Amide
+        let nX = c1.x + 56;
+        let nY = c1.y;
+        if (family === 'amida') {
+          s += drawBond(c1.x, c1.y, c1.x, c1.y - 46, 2, true);
+          s += drawBond(c1.x, c1.y, nX, nY, 1, true);
+          s += drawAtomLabel(c1.x, c1.y, 'C', '', '');
+          s += drawAtomLabel(c1.x, c1.y - 54, 'O', 'mol-atom-o', '');
+        } else {
+          s += drawBond(c1.x, c1.y, nX, nY, 1, true);
+        }
+
+        // Draw N and its substituents
+        const haloCls = family === 'amida' ? 'mol-halo-amide' : 'mol-halo-amine';
+        if (nsub === 'none') {
+          s += drawAtomLabel(nX + 10, nY, 'NH2', 'mol-atom-n', haloCls);
+        } else if (nsub === 'n-metil') {
+          s += drawBond(nX, nY, nX + 48, nY - 26, 1, true);
+          s += drawAtomLabel(nX, nY, 'NH', 'mol-atom-n', haloCls);
+          s += drawAtomLabel(nX + 58, nY - 28, 'CH3', 'mol-atom-n', '');
+        } else if (nsub === 'n-etil') {
+          s += drawBond(nX, nY, nX + 44, nY - 24, 1, true);
+          s += drawBond(nX + 44, nY - 24, nX + 86, nY, 1, false);
+          s += drawAtomLabel(nX, nY, 'NH', 'mol-atom-n', haloCls);
+          s += drawAtomLabel(nX + 96, nY + 4, 'CH3', '', '');
+        } else if (nsub === 'nn-dimetil') {
+          s += drawBond(nX, nY, nX + 48, nY - 28, 1, true);
+          s += drawBond(nX, nY, nX + 48, nY + 28, 1, true);
+          s += drawAtomLabel(nX, nY, 'N', 'mol-atom-n', haloCls);
+          s += drawAtomLabel(nX + 58, nY - 30, 'CH3', 'mol-atom-n', '');
+          s += drawAtomLabel(nX + 58, nY + 30, 'CH3', 'mol-atom-n', '');
+        } else if (nsub === 'n-etil-n-metil') {
+          s += drawBond(nX, nY, nX + 42, nY - 26, 1, true);
+          s += drawBond(nX + 42, nY - 26, nX + 82, nY - 26, 1, false);
+          s += drawBond(nX, nY, nX + 46, nY + 28, 1, true);
+          s += drawAtomLabel(nX, nY, 'N', 'mol-atom-n', haloCls);
+          s += drawAtomLabel(nX + 92, nY - 26, 'CH3', '', '');
+          s += drawAtomLabel(nX + 56, nY + 30, 'CH3', 'mol-atom-n', '');
+        }
+      }
+
+      // Atom labels on carbon chain (terminal CH3, C2 if substituted, and C1 if amine)
+      cCoords.forEach(function(pt, idx) {
+        if (pt.cNum === 2 && csub !== 'none') {
+          s += drawAtomLabel(pt.x, pt.y, chainLen === 2 ? 'CH2' : 'CH', '', '');
+        } else if (idx === 0 && !(chainLen === 1 && family !== 'amina')) {
+          s += drawAtomLabel(chainLen === 1 ? pt.x : pt.x - 4, pt.y, 'CH3', '', '');
+        } else if (pt.cNum === 1 && family === 'amina') {
+          s += drawAtomLabel(pt.x, pt.y, 'CH2', '', '');
+        }
+        // Locant badge below/above each C (avoid substituent side on C2)
+        let badgeY = pt.y > 85 ? pt.y + 24 : pt.y - 24;
+        if (pt.cNum === 2 && csub !== 'none') {
+          badgeY = pt.y < 85 ? pt.y + 24 : pt.y - 24;
+        }
+        s += drawLocantBadge(pt.x, badgeY, String(pt.cNum));
+      });
+
+      s += `</svg>`;
+      return s;
+    }
+
+    /* =========================================================================
+       SECTION 5: BIDIRECTIONAL STEP-BY-STEP EXERCISES (6 N2S + 6 S2N)
+       ========================================================================= */
+    const EXERCISES = {
+      n2s: [
+        {
+          id: 'n2s-1',
+          prompt: `N-metilpropan-1-amina`,
+          familyTag: `Amina secundaria`,
+          tagClass: `tag tag-amine`,
+          steps: [
+            {
+              title: `Paso 1: Identificar la cadena principal y el grupo funcional`,
+              question: `Según la raíz «propan-1-amina», ¿cuántos carbonos tiene la cadena principal y qué clase de función es?`,
+              options: [
+                { text: `3 carbonos; amina con el grupo nitrogenado en el C1`, ok: true },
+                { text: `4 carbonos; amida primaria terminal`, ok: false },
+                { text: `1 carbono; amina con grupo propilo`, ok: false }
+              ],
+              feedback: `Correcto: «propan-» indica 3 carbonos y «-1-amina» señala que el nitrógeno está enlazado al carbono 1.`
+            },
+            {
+              title: `Paso 2: Interpretar el sustituyente sobre el nitrógeno`,
+              question: `¿Qué significa el prefijo «N-metil» al inicio del nombre?`,
+              options: [
+                { text: `Un grupo –CH₃ está unido directamente al nitrógeno (amina 2ª)`, ok: true },
+                { text: `Un grupo –CH₃ está unido al carbono 2 de la cadena`, ok: false },
+                { text: `Dos grupos –CH₃ están unidos al nitrógeno (amina 3ª)`, ok: false }
+              ],
+              feedback: `Exacto: el localizador en cursiva N- indica que el radical metilo reemplaza a un hidrógeno del grupo amino, formando CH₃–CH₂–CH₂–NH–CH₃.`
+            },
+            {
+              title: `Paso 3: Seleccionar la estructura SVG correspondiente`,
+              question: `Elija la representación estructural correcta para la N-metilpropan-1-amina:`,
+              options: [
+                {
+                  text: `Opción A`,
+                  ok: true,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 95');
+                    s += drawBond(28, 56, 70, 34, 1, false);
+                    s += drawBond(70, 34, 112, 56, 1, false);
+                    s += drawBond(112, 56, 162, 56, 1, true);
+                    s += drawBond(162, 56, 212, 34, 1, true);
+                    s += drawAtomLabel(24, 58, 'CH3', '', '');
+                    s += drawAtomLabel(112, 56, 'CH2', '', '');
+                    s += drawAtomLabel(162, 56, 'NH', 'mol-atom-n', 'mol-halo-amine');
+                    s += drawAtomLabel(220, 34, 'CH3', 'mol-atom-n', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción B`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 95');
+                    s += drawBond(28, 56, 78, 34, 1, false);
+                    s += drawBond(78, 34, 134, 56, 1, true);
+                    s += drawBond(134, 56, 190, 34, 1, true);
+                    s += drawBond(134, 56, 134, 84, 1, true);
+                    s += drawAtomLabel(24, 58, 'CH3', '', '');
+                    s += drawAtomLabel(134, 56, 'N', 'mol-atom-n', 'mol-halo-amine');
+                    s += drawAtomLabel(198, 34, 'CH3', 'mol-atom-n', '');
+                    s += drawAtomLabel(134, 86, 'CH3', 'mol-atom-n', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción C`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 95');
+                    s += drawBond(28, 56, 76, 34, 1, false);
+                    s += drawBond(76, 34, 124, 56, 1, false);
+                    s += drawBond(124, 56, 124, 20, 2, true);
+                    s += drawBond(124, 56, 178, 56, 1, true);
+                    s += drawAtomLabel(24, 58, 'CH3', '', '');
+                    s += drawAtomLabel(124, 56, 'C', '', '');
+                    s += drawAtomLabel(124, 16, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(190, 56, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+                    return s + '</svg>';
+                  })()
+                }
+              ],
+              feedback: `¡Excelente! La Opción A muestra la cadena propilo (3 C) enlazada al –NH– y un metilo terminal en el nitrógeno.`
+            }
+          ]
+        },
+        {
+          id: 'n2s-2',
+          prompt: `N,N-dimetilacetamida (N,N-dimetiletanamida)`,
+          familyTag: `Amida N,N-sustituida`,
+          tagClass: `tag tag-amide`,
+          steps: [
+            {
+              title: `Paso 1: Identificar el esqueleto acílico`,
+              question: `¿Cuántos carbonos forman el fragmento principal derivado del ácido acético (etanoico)?`,
+              options: [
+                { text: `2 carbonos: un grupo CH₃ unido al carbonilo C=O`, ok: true },
+                { text: `3 carbonos: propano unido al grupo amino`, ok: false },
+                { text: `1 carbono: formamida`, ok: false }
+              ],
+              feedback: `Correcto: «etanamida» / «acetamida» contiene 2 carbonos (CH₃–CO–).`
+            },
+            {
+              title: `Paso 2: Determinar la sustitución del nitrógeno`,
+              question: `¿Cuántos hidrógenos quedan unidos al nitrógeno en «N,N-dimetil»?`,
+              options: [
+                { text: `Ninguno: ambos H han sido reemplazados por dos grupos metilo`, ok: true },
+                { text: `Uno: queda –NH–CH₃`, ok: false },
+                { text: `Dos: el nitrógeno permanece como –NH₂`, ok: false }
+              ],
+              feedback: `Exacto: N,N-dimetil indica dos radicales metilo en el N, dando –C(=O)–N(CH₃)₂.`
+            },
+            {
+              title: `Paso 3: Seleccionar la estructura SVG correspondiente`,
+              question: `Identifique la fórmula correcta para la N,N-dimetiletanamida:`,
+              options: [
+                {
+                  text: `Opción A`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 95');
+                    s += drawBond(42, 54, 98, 54, 1, false);
+                    s += drawBond(98, 54, 154, 54, 1, true);
+                    s += drawBond(154, 54, 198, 28, 1, true);
+                    s += drawBond(154, 54, 198, 80, 1, true);
+                    s += drawAtomLabel(34, 54, 'CH3', '', '');
+                    s += drawAtomLabel(98, 54, 'CH2', '', '');
+                    s += drawAtomLabel(154, 54, 'N', 'mol-atom-n', 'mol-halo-amine');
+                    s += drawAtomLabel(208, 28, 'CH3', 'mol-atom-n', '');
+                    s += drawAtomLabel(208, 80, 'CH3', 'mol-atom-n', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción B`,
+                  ok: true,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 95');
+                    s += drawBond(42, 54, 102, 54, 1, false);
+                    s += drawBond(102, 54, 102, 18, 2, true);
+                    s += drawBond(102, 54, 158, 54, 1, true);
+                    s += drawBond(158, 54, 204, 28, 1, true);
+                    s += drawBond(158, 54, 204, 80, 1, true);
+                    s += drawAtomLabel(34, 54, 'CH3', '', '');
+                    s += drawAtomLabel(102, 54, 'C', '', '');
+                    s += drawAtomLabel(102, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(158, 54, 'N', 'mol-atom-n', 'mol-halo-amide');
+                    s += drawAtomLabel(214, 28, 'CH3', 'mol-atom-n', '');
+                    s += drawAtomLabel(214, 80, 'CH3', 'mol-atom-n', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción C`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 95');
+                    s += drawBond(42, 54, 102, 54, 1, false);
+                    s += drawBond(102, 54, 102, 18, 2, true);
+                    s += drawBond(102, 54, 162, 54, 1, true);
+                    s += drawAtomLabel(34, 54, 'CH3', '', '');
+                    s += drawAtomLabel(102, 54, 'C', '', '');
+                    s += drawAtomLabel(102, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(174, 54, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+                    return s + '</svg>';
+                  })()
+                }
+              ],
+              feedback: `Correcto: la Opción B presenta el carbonilo C=O unido al N disustituido con dos metilos.`
+            }
+          ]
+        },
+        {
+          id: 'n2s-3',
+          prompt: `Propenonitrilo`,
+          familyTag: `Nitrilo insaturado`,
+          tagClass: `tag tag-nitrile`,
+          steps: [
+            {
+              title: `Paso 1: Contar el carbono del grupo ciano`,
+              question: `En «propenonitrilo», ¿cuántos átomos de carbono hay en total en la cadena principal?`,
+              options: [
+                { text: `3 carbonos (el C1 pertenece al grupo –C≡N)`, ok: true },
+                { text: `4 carbonos (3 del propeno más 1 del ciano)`, ok: false },
+                { text: `2 carbonos con un triple enlace`, ok: false }
+              ],
+              feedback: `Correcto: en la nomenclatura de sustitución (-nitrilo), el carbono de –C≡N forma parte de la cadena (C1), por lo que la cadena tiene 3 C.`
+            },
+            {
+              title: `Paso 2: Ubicar el doble enlace`,
+              question: `¿Entre qué carbonos debe situarse el doble enlace («-en-»)?`,
+              options: [
+                { text: `Entre C2 y C3 (CH₂=CH–C≡N), ya que C1 ya tiene 4 enlaces`, ok: true },
+                { text: `Entre C1 y C2`, ok: false },
+                { text: `Sobre el átomo de nitrógeno`, ok: false }
+              ],
+              feedback: `Exacto: por ello no es necesario indicar localizador para el doble enlace; la única posición posible es C2=C3.`
+            },
+            {
+              title: `Paso 3: Seleccionar la estructura SVG correspondiente`,
+              question: `Seleccione el diagrama correcto del propenonitrilo:`,
+              options: [
+                {
+                  text: `Opción A`,
+                  ok: true,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 90');
+                    s += drawBond(42, 48, 102, 48, 2, false);
+                    s += drawBond(102, 48, 158, 48, 1, false);
+                    s += drawBond(158, 48, 218, 48, 3, true);
+                    s += drawAtomLabel(34, 48, 'CH2', '', '');
+                    s += drawAtomLabel(102, 48, 'CH', '', '');
+                    s += drawAtomLabel(158, 48, 'C', '', 'mol-halo-nitrile');
+                    s += drawAtomLabel(226, 48, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción B`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 90');
+                    s += drawBond(42, 48, 102, 48, 1, false);
+                    s += drawBond(102, 48, 158, 48, 1, false);
+                    s += drawBond(158, 48, 218, 48, 3, true);
+                    s += drawAtomLabel(34, 48, 'CH3', '', '');
+                    s += drawAtomLabel(102, 48, 'CH2', '', '');
+                    s += drawAtomLabel(158, 48, 'C', '', 'mol-halo-nitrile');
+                    s += drawAtomLabel(226, 48, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción C`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 90');
+                    s += drawBond(36, 48, 88, 48, 2, false);
+                    s += drawBond(88, 48, 140, 48, 1, false);
+                    s += drawBond(140, 48, 140, 14, 2, true);
+                    s += drawBond(140, 48, 198, 48, 1, true);
+                    s += drawAtomLabel(30, 48, 'CH2', '', '');
+                    s += drawAtomLabel(88, 48, 'CH', '', '');
+                    s += drawAtomLabel(140, 48, 'C', '', '');
+                    s += drawAtomLabel(140, 12, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(210, 48, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+                    return s + '</svg>';
+                  })()
+                }
+              ],
+              feedback: `¡Muy bien! CH₂=CH–C≡N (conocido industrialmente como acrilonitrilo o cianuro de vinilo).`
+            }
+          ]
+        },
+        {
+          id: 'n2s-4',
+          prompt: `N-etil-N-metilbencenamina (N-etil-N-metilanilina)`,
+          familyTag: `Amina terciaria aromática`,
+          tagClass: `tag tag-amine`,
+          steps: [
+            {
+              title: `Paso 1: Reconocer la amina base`,
+              question: `¿Cuál es la estructura base sobre la que se sustituye el nitrógeno?`,
+              options: [
+                { text: `Un anillo bencénico (fenilo) unido directamente al nitrógeno`, ok: true },
+                { text: `Un ciclohexano saturado con grupo amino`, ok: false },
+                { text: `Un ácido benzoico convertido en amida`, ok: false }
+              ],
+              feedback: `Correcto: «bencenamina» (anilina) toma al benceno unido al N como estructura base.`
+            },
+            {
+              title: `Paso 2: Identificar los dos radicales alquilo en N`,
+              question: `Además del anillo fenilo, ¿qué grupos completan los 3 enlaces del nitrógeno terciario?`,
+              options: [
+                { text: `Un grupo etilo (–CH₂CH₃) y un grupo metilo (–CH₃)`, ok: true },
+                { text: `Dos grupos etilo`, ok: false },
+                { text: `Un propilo y un hidrógeno`, ok: false }
+              ],
+              feedback: `Exacto: N-etil-N-metil aporta un radical de 2 C y uno de 1 C unidos al nitrógeno.`
+            },
+            {
+              title: `Paso 3: Seleccionar la estructura SVG correspondiente`,
+              question: `Elija la estructura que representa N-etil-N-metilbencenamina:`,
+              options: [
+                {
+                  text: `Opción A`,
+                  ok: true,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    const cx = 66, cy = 56, r = 28;
+                    const pts = [];
+                    for (let i = 0; i < 6; i++) {
+                      const a = (Math.PI / 3) * i;
+                      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+                    }
+                    for (let i = 0; i < 6; i++) {
+                      const p1 = pts[i], p2 = pts[(i + 1) % 6];
+                      s += drawBond(p1[0].toFixed(1), p1[1].toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1), 1, false);
+                    }
+                    s += `<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" />`;
+                    s += drawBond(94, 56, 144, 56, 1, true);
+                    s += drawBond(144, 56, 186, 30, 1, true);
+                    s += drawBond(186, 30, 224, 30, 1, false);
+                    s += drawBond(144, 56, 188, 84, 1, true);
+                    s += drawAtomLabel(144, 56, 'N', 'mol-atom-n', 'mol-halo-amine');
+                    s += drawAtomLabel(232, 30, 'CH3', '', '');
+                    s += drawAtomLabel(196, 86, 'CH3', 'mol-atom-n', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción B`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    const cx = 66, cy = 56, r = 28;
+                    const pts = [];
+                    for (let i = 0; i < 6; i++) {
+                      const a = (Math.PI / 3) * i;
+                      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+                    }
+                    for (let i = 0; i < 6; i++) {
+                      const p1 = pts[i], p2 = pts[(i + 1) % 6];
+                      s += drawBond(p1[0].toFixed(1), p1[1].toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1), 1, false);
+                    }
+                    s += `<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" />`;
+                    s += drawBond(94, 56, 144, 56, 1, true);
+                    s += drawBond(144, 56, 192, 32, 1, true);
+                    s += drawAtomLabel(144, 56, 'NH', 'mol-atom-n', 'mol-halo-amine');
+                    s += drawAtomLabel(200, 32, 'CH3', 'mol-atom-n', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción C`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    const cx = 66, cy = 56, r = 28;
+                    const pts = [];
+                    for (let i = 0; i < 6; i++) {
+                      const a = (Math.PI / 3) * i;
+                      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+                    }
+                    for (let i = 0; i < 6; i++) {
+                      const p1 = pts[i], p2 = pts[(i + 1) % 6];
+                      s += drawBond(p1[0].toFixed(1), p1[1].toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1), 1, false);
+                    }
+                    s += `<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" />`;
+                    s += drawBond(94, 56, 144, 56, 1, false);
+                    s += drawBond(144, 56, 144, 18, 2, true);
+                    s += drawBond(144, 56, 198, 56, 1, true);
+                    s += drawAtomLabel(144, 56, 'C', '', '');
+                    s += drawAtomLabel(144, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(210, 56, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+                    return s + '</svg>';
+                  })()
+                }
+              ],
+              feedback: `¡Correcto! La Opción A muestra la anilina con un grupo etilo y un metilo en el átomo de nitrógeno.`
+            }
+          ]
+        },
+        {
+          id: 'n2s-5',
+          prompt: `Ácido 2-cianopropanoico`,
+          familyTag: `Polifuncional (Ácido > Nitrilo)`,
+          tagClass: `tag tag-rose`,
+          steps: [
+            {
+              title: `Paso 1: Establecer la función de mayor prioridad`,
+              question: `Entre ácido carboxílico (1.º) y nitrilo (5.º), ¿cuál define el sufijo y el C1?`,
+              options: [
+                { text: `El ácido carboxílico (–COOH) manda y recibe el localizador 1`, ok: true },
+                { text: `El nitrilo (–C≡N) manda y recibe el localizador 1`, ok: false },
+                { text: `Ambos reciben sufijo simultáneo`, ok: false }
+              ],
+              feedback: `Correcto: el ácido carboxílico ocupa el 1.º puesto de jerarquía IUPAC; el nitrilo pasa a prefijo «ciano-».`
+            },
+            {
+              title: `Paso 2: Ubicar el grupo ciano en la cadena de 3 C`,
+              question: `¿En qué carbono de la cadena propanoica se enlaza el grupo –CN?`,
+              options: [
+                { text: `En el carbono 2 (central), como sustituyente –C≡N`, ok: true },
+                { text: `En el carbono 3 (terminal), formando una cadena lineal de 4 C`, ok: false },
+                { text: `Unido al oxígeno del –OH`, ok: false }
+              ],
+              feedback: `Exacto: «2-ciano» indica un grupo –CN unido al C2 del ácido propanoico (CH₃–CH(CN)–COOH).`
+            },
+            {
+              title: `Paso 3: Seleccionar la estructura SVG correspondiente`,
+              question: `Elija la fórmula estructural correcta para el ácido 2-cianopropanoico:`,
+              options: [
+                {
+                  text: `Opción A`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    s += drawBond(36, 54, 96, 54, 1, false);
+                    s += drawBond(96, 54, 96, 92, 1, true);
+                    s += drawBond(96, 54, 156, 54, 1, false);
+                    s += drawBond(156, 54, 156, 18, 2, true);
+                    s += drawBond(156, 54, 212, 54, 1, true);
+                    s += drawAtomLabel(30, 54, 'CH3', '', '');
+                    s += drawAtomLabel(96, 54, 'CH', '', '');
+                    s += drawAtomLabel(96, 96, 'NH2', 'mol-atom-n', 'mol-halo-amine');
+                    s += drawAtomLabel(156, 54, 'C', '', '');
+                    s += drawAtomLabel(156, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(224, 54, 'OH', 'mol-atom-o', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción B`,
+                  ok: true,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    s += drawBond(36, 54, 96, 54, 1, false);
+                    s += drawBond(96, 54, 96, 92, 1, true);
+                    s += drawBond(96, 54, 156, 54, 1, false);
+                    s += drawBond(156, 54, 156, 18, 2, true);
+                    s += drawBond(156, 54, 212, 54, 1, true);
+                    s += drawAtomLabel(30, 54, 'CH3', '', '');
+                    s += drawAtomLabel(96, 54, 'CH', '', '');
+                    s += drawAtomLabel(96, 96, 'CN', 'mol-atom-n', 'mol-halo-nitrile');
+                    s += drawAtomLabel(156, 54, 'C', '', '');
+                    s += drawAtomLabel(156, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(224, 54, 'OH', 'mol-atom-o', '');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción C`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    s += drawBond(36, 54, 96, 54, 1, false);
+                    s += drawBond(96, 54, 96, 92, 1, true);
+                    s += drawBond(96, 54, 156, 54, 1, false);
+                    s += drawBond(156, 54, 212, 54, 3, true);
+                    s += drawAtomLabel(30, 54, 'CH3', '', '');
+                    s += drawAtomLabel(96, 54, 'CH', '', '');
+                    s += drawAtomLabel(96, 96, 'OH', 'mol-atom-o', '');
+                    s += drawAtomLabel(156, 54, 'C', '', 'mol-halo-nitrile');
+                    s += drawAtomLabel(220, 54, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+                    return s + '</svg>';
+                  })()
+                }
+              ],
+              feedback: `¡Excelente! La Opción B muestra el carboxilo en C1 y el sustituyente ciano (–CN) en C2.`
+            }
+          ]
+        },
+        {
+          id: 'n2s-6',
+          prompt: `3-metilbutanamida`,
+          familyTag: `Amida ramificada`,
+          tagClass: `tag tag-amide`,
+          steps: [
+            {
+              title: `Paso 1: Numerar la cadena desde el grupo amida`,
+              question: `¿Cuál carbono recibe el localizador 1 en la 3-metilbutanamida?`,
+              options: [
+                { text: `El carbono del grupo carbonilo (–CONH₂)`, ok: true },
+                { text: `El carbono del otro extremo más cercano al metilo`, ok: false },
+                { text: `El átomo de nitrógeno`, ok: false }
+              ],
+              feedback: `Correcto: la amida es un grupo terminal prioritario y fija siempre el C1.`
+            },
+            {
+              title: `Paso 2: Ubicar la ramificación metilo`,
+              question: `Contando desde C1 (–CONH₂), ¿qué aspecto tiene el C3?`,
+              options: [
+                { text: `Un carbono –CH– unido a un –CH₃ terminal (C4) y a otro metilo ramificado`, ok: true },
+                { text: `Un metilo unido directamente al átomo de nitrógeno`, ok: false },
+                { text: `Un doble enlace en el extremo izquierdo`, ok: false }
+              ],
+              feedback: `Exacto: CH₃–CH(CH₃)–CH₂–CONH₂ tiene el metilo en C3.`
+            },
+            {
+              title: `Paso 3: Seleccionar la estructura SVG correspondiente`,
+              question: `Elija el diagrama que corresponde a la 3-metilbutanamida:`,
+              options: [
+                {
+                  text: `Opción A`,
+                  ok: true,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    s += drawBond(28, 52, 76, 52, 1, false);
+                    s += drawBond(76, 52, 76, 90, 1, false);
+                    s += drawBond(76, 52, 124, 52, 1, false);
+                    s += drawBond(124, 52, 174, 52, 1, false);
+                    s += drawBond(174, 52, 174, 18, 2, true);
+                    s += drawBond(174, 52, 224, 52, 1, true);
+                    s += drawAtomLabel(24, 52, 'CH3', '', '');
+                    s += drawAtomLabel(76, 52, 'CH', '', '');
+                    s += drawAtomLabel(76, 94, 'CH3', '', '');
+                    s += drawAtomLabel(124, 52, 'CH2', '', '');
+                    s += drawAtomLabel(174, 52, 'C', '', '');
+                    s += drawAtomLabel(174, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(234, 52, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción B`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    s += drawBond(28, 52, 76, 52, 1, false);
+                    s += drawBond(76, 52, 124, 52, 1, false);
+                    s += drawBond(124, 52, 124, 90, 1, false);
+                    s += drawBond(124, 52, 174, 52, 1, false);
+                    s += drawBond(174, 52, 174, 18, 2, true);
+                    s += drawBond(174, 52, 224, 52, 1, true);
+                    s += drawAtomLabel(24, 52, 'CH3', '', '');
+                    s += drawAtomLabel(76, 52, 'CH2', '', '');
+                    s += drawAtomLabel(124, 52, 'CH', '', '');
+                    s += drawAtomLabel(124, 94, 'CH3', '', '');
+                    s += drawAtomLabel(174, 52, 'C', '', '');
+                    s += drawAtomLabel(174, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(234, 52, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+                    return s + '</svg>';
+                  })()
+                },
+                {
+                  text: `Opción C`,
+                  ok: false,
+                  svg: (function() {
+                    let s = svgOpen('0 0 260 110');
+                    s += drawBond(28, 52, 76, 52, 1, false);
+                    s += drawBond(76, 52, 124, 52, 1, false);
+                    s += drawBond(124, 52, 174, 52, 1, false);
+                    s += drawBond(174, 52, 174, 18, 2, true);
+                    s += drawBond(174, 52, 214, 52, 1, true);
+                    s += drawBond(214, 52, 244, 78, 1, true);
+                    s += drawAtomLabel(24, 52, 'CH3', '', '');
+                    s += drawAtomLabel(174, 52, 'C', '', '');
+                    s += drawAtomLabel(174, 14, 'O', 'mol-atom-o', '');
+                    s += drawAtomLabel(214, 52, 'NH', 'mol-atom-n', 'mol-halo-amide');
+                    s += drawAtomLabel(248, 82, 'CH3', 'mol-atom-n', '');
+                    return s + '</svg>';
+                  })()
+                }
+              ],
+              feedback: `¡Perfecto! La Opción A tiene el metilo en C3, a dos carbonos del grupo –CONH₂.`
+            }
+          ]
+        }
+      ],
+      s2n: [
+        {
+          id: 's2n-1',
+          prompt: `Observe la estructura SVG y deduzca su nombre IUPAC`,
+          familyTag: `Amina secundaria`,
+          tagClass: `tag tag-amine`,
+          draw: function(stepIdx) {
+            let s = svgOpen('0 0 380 150');
+            s += drawBond(42, 78, 96, 52, 1, false);
+            s += drawBond(96, 52, 150, 78, 1, false);
+            s += drawBond(150, 78, 206, 78, 1, true);
+            s += drawBond(206, 78, 260, 52, 1, true);
+            s += drawBond(260, 52, 314, 78, 1, false);
+            s += drawAtomLabel(36, 80, 'CH3', '', '');
+            s += drawAtomLabel(96, 50, 'CH2', '', '');
+            s += drawAtomLabel(150, 78, 'CH2', '', '');
+            s += drawAtomLabel(206, 78, 'NH', 'mol-atom-n', 'mol-halo-amine');
+            s += drawAtomLabel(260, 50, 'CH2', '', '');
+            s += drawAtomLabel(322, 80, 'CH3', '', '');
+            if (stepIdx >= 1) {
+              s += drawLocantBadge(150, 108, '1');
+              s += drawLocantBadge(96, 24, '2');
+              s += drawLocantBadge(36, 108, '3');
+            }
+            return s + '</svg>';
+          },
+          steps: [
+            {
+              title: `Paso 1: Identificar el grupo funcional y la cadena más compleja`,
+              question: `¿Qué clase de compuesto es y cuál de los dos radicales unidos al N es la cadena principal?`,
+              options: [
+                { text: `Amina secundaria; la cadena principal es la de 3 carbonos (propano)`, ok: true },
+                { text: `Amina secundaria; la cadena principal es la de 2 carbonos (etano)`, ok: false },
+                { text: `Amida N-sustituida de 5 carbonos`, ok: false }
+              ],
+              feedback: `Correcto: al no haber carbonilo C=O es una amina secundaria, y se elige como base el radical mayor (3 C: propan-1-amina).`
+            },
+            {
+              title: `Paso 2: Identificar el sustituyente sobre el nitrógeno`,
+              question: `¿Cómo se nombra el radical de 2 carbonos unido al átomo de nitrógeno?`,
+              options: [
+                { text: `N-etil`, ok: true },
+                { text: `2-etil`, ok: false },
+                { text: `N-metil`, ok: false }
+              ],
+              feedback: `Exacto: un radical –CH₂CH₃ enlazado al N se indica con el localizador N-etil.`
+            },
+            {
+              title: `Paso 3: Ensamblar el nombre IUPAC completo`,
+              question: `Seleccione el nombre IUPAC de sustitución correcto:`,
+              options: [
+                { text: `N-etilpropan-1-amina`, ok: true },
+                { text: `N-propiletanamina`, ok: false },
+                { text: `N-etilbutan-1-amina`, ok: false }
+              ],
+              feedback: `¡Excelente! Nombre IUPAC: N-etilpropan-1-amina (nombre funcional equivalente: etil(propil)amina).`
+            }
+          ]
+        },
+        {
+          id: 's2n-2',
+          prompt: `Observe la estructura SVG y deduzca su nombre IUPAC`,
+          familyTag: `Amida N-sustituida`,
+          tagClass: `tag tag-amide`,
+          draw: function(stepIdx) {
+            let s = svgOpen('0 0 380 150');
+            s += drawBond(42, 84, 98, 56, 1, false);
+            s += drawBond(98, 56, 154, 84, 1, false);
+            s += drawBond(154, 84, 210, 84, 1, false);
+            s += drawBond(210, 84, 210, 32, 2, true);
+            s += drawBond(210, 84, 268, 84, 1, true);
+            s += drawBond(268, 84, 322, 56, 1, true);
+            s += drawAtomLabel(36, 86, 'CH3', '', '');
+            s += drawAtomLabel(98, 54, 'CH2', '', '');
+            s += drawAtomLabel(154, 84, 'CH2', '', '');
+            s += drawAtomLabel(210, 84, 'C', '', '');
+            s += drawAtomLabel(210, 24, 'O', 'mol-atom-o', '');
+            s += drawAtomLabel(268, 84, 'NH', 'mol-atom-n', 'mol-halo-amide');
+            s += drawAtomLabel(332, 54, 'CH3', 'mol-atom-n', '');
+            if (stepIdx >= 1) {
+              s += drawLocantBadge(210, 114, '1');
+              s += drawLocantBadge(154, 114, '2');
+              s += drawLocantBadge(98, 28, '3');
+              s += drawLocantBadge(36, 114, '4');
+            }
+            return s + '</svg>';
+          },
+          steps: [
+            {
+              title: `Paso 1: Distinguir el grupo funcional principal`,
+              question: `Observe el enlace C(=O)–NH–. ¿A qué familia pertenece?`,
+              options: [
+                { text: `Amida N-sustituida`, ok: true },
+                { text: `Cetona + amina independiente`, ok: false },
+                { text: `Éster nitrogenado`, ok: false }
+              ],
+              feedback: `Correcto: cuando un C=O está unido directamente a un átomo de N forma una amida.`
+            },
+            {
+              title: `Paso 2: Contar los carbonos de la cadena acílica`,
+              question: `Incluyendo el C=O (C1), ¿de cuántos carbonos es la cadena principal de la amida?`,
+              options: [
+                { text: `4 carbonos (butanamida)`, ok: true },
+                { text: `3 carbonos (propanamida)`, ok: false },
+                { text: `5 carbonos (pentanamida)`, ok: false }
+              ],
+              feedback: `Exacto: hay 4 carbonos en el bloque acílico (CH₃–CH₂–CH₂–CO–) y 1 metilo sobre el N.`
+            },
+            {
+              title: `Paso 3: Ensamblar el nombre IUPAC completo`,
+              question: `Seleccione el nombre IUPAC correcto:`,
+              options: [
+                { text: `N-metilbutanamida`, ok: true },
+                { text: `N-butilmetanamida`, ok: false },
+                { text: `4-aminopentan-2-ona`, ok: false }
+              ],
+              feedback: `¡Correcto! Su nombre IUPAC es N-metilbutanamida.`
+            }
+          ]
+        },
+        {
+          id: 's2n-3',
+          prompt: `Observe la estructura SVG y deduzca su nombre IUPAC`,
+          familyTag: `Nitrilo insaturado`,
+          tagClass: `tag tag-nitrile`,
+          draw: function(stepIdx) {
+            let s = svgOpen('0 0 380 140');
+            s += drawBond(42, 74, 96, 50, 1, false);
+            s += drawBond(96, 50, 150, 74, 2, false);
+            s += drawBond(150, 74, 204, 50, 1, false);
+            s += drawBond(204, 50, 258, 74, 1, false);
+            s += drawBond(258, 74, 322, 74, 3, true);
+            s += drawAtomLabel(36, 76, 'CH3', '', '');
+            s += drawAtomLabel(96, 48, 'CH', '', '');
+            s += drawAtomLabel(150, 76, 'CH', '', '');
+            s += drawAtomLabel(204, 48, 'CH2', '', '');
+            s += drawAtomLabel(258, 74, 'C', '', 'mol-halo-nitrile');
+            s += drawAtomLabel(332, 74, 'N', 'mol-atom-n', 'mol-halo-nitrile');
+            if (stepIdx >= 1) {
+              s += drawLocantBadge(258, 104, '1');
+              s += drawLocantBadge(204, 22, '2');
+              s += drawLocantBadge(150, 104, '3');
+              s += drawLocantBadge(96, 22, '4');
+              s += drawLocantBadge(36, 104, '5');
+            }
+            return s + '</svg>';
+          },
+          steps: [
+            {
+              title: `Paso 1: Prioridad y longitud de cadena`,
+              question: `¿Cuántos carbonos tiene la cadena principal numerada desde el grupo –C≡N (C1)?`,
+              options: [
+                { text: `5 carbonos (raíz pent-)`, ok: true },
+                { text: `4 carbonos (raíz but-)`, ok: false },
+                { text: `6 carbonos (raíz hex-)`, ok: false }
+              ],
+              feedback: `Correcto: CH₃(5)–CH(4)=CH(3)–CH₂(2)–C(1)≡N tiene 5 carbonos.`
+            },
+            {
+              title: `Paso 2: Localizador del doble enlace`,
+              question: `Numerando desde el carbono del nitrilo (C1), ¿en qué posición comienza el doble enlace?`,
+              options: [
+                { text: `En el C3 (pent-3-enonitrilo)`, ok: true },
+                { text: `En el C2 (pent-2-enonitrilo)`, ok: false },
+                { text: `En el C4 (pent-4-enonitrilo)`, ok: false }
+              ],
+              feedback: `Exacto: C1 es –CN, C2 es –CH₂–, C3 y C4 sostienen el doble enlace → pent-3-en-.`
+            },
+            {
+              title: `Paso 3: Ensamblar el nombre IUPAC completo`,
+              question: `Elija el nombre IUPAC correcto:`,
+              options: [
+                { text: `Pent-3-enonitrilo (o 3-pentenonitrilo)`, ok: true },
+                { text: `Pent-2-enonitrilo`, ok: false },
+                { text: `But-2-enonitrilo`, ok: false }
+              ],
+              feedback: `¡Muy bien! El grupo –C≡N manda sobre el doble enlace, asignándole la posición 3.`
+            }
+          ]
+        },
+        {
+          id: 's2n-4',
+          prompt: `Observe la estructura SVG y deduzca su nombre IUPAC`,
+          familyTag: `Polifuncional (Amida > Amina)`,
+          tagClass: `tag tag-amide`,
+          draw: function(stepIdx) {
+            let s = svgOpen('0 0 380 150');
+            s += drawBond(42, 74, 106, 74, 1, false);
+            s += drawBond(106, 74, 106, 118, 1, true);
+            s += drawBond(106, 74, 174, 74, 1, false);
+            s += drawBond(174, 74, 240, 74, 1, false);
+            s += drawBond(240, 74, 240, 26, 2, true);
+            s += drawBond(240, 74, 304, 74, 1, true);
+            s += drawAtomLabel(34, 74, 'CH3', '', '');
+            s += drawAtomLabel(106, 74, 'CH', '', '');
+            s += drawAtomLabel(106, 124, 'NH2', 'mol-atom-n', 'mol-halo-amine');
+            s += drawAtomLabel(174, 74, 'CH2', '', '');
+            s += drawAtomLabel(240, 74, 'C', '', '');
+            s += drawAtomLabel(240, 20, 'O', 'mol-atom-o', '');
+            s += drawAtomLabel(318, 74, 'NH2', 'mol-atom-n', 'mol-halo-amide');
+            if (stepIdx >= 1) {
+              s += drawLocantBadge(240, 102, '1');
+              s += drawLocantBadge(174, 46, '2');
+              s += drawLocantBadge(106, 46, '3');
+              s += drawLocantBadge(34, 46, '4');
+            }
+            return s + '</svg>';
+          },
+          steps: [
+            {
+              title: `Paso 1: Aplicar la tabla de jerarquía polifuncional`,
+              question: `Coexisten una amida (4.º) y una amina (9.º). ¿Cuál es el grupo principal?`,
+              options: [
+                { text: `La amida (-amida); el grupo –NH₂ en la cadena actúa como prefijo «amino-»`, ok: true },
+                { text: `La amina (-amina); el grupo –CONH₂ actúa como «carbamoil-»`, ok: false },
+                { text: `Es una diamida`, ok: false }
+              ],
+              feedback: `Correcto: la amida (4.º) supera ampliamente a la amina (9.º).`
+            },
+            {
+              title: `Paso 2: Numerar la cadena principal`,
+              question: `Desde el carbonilo C1, ¿en qué posición queda el sustituyente amino (–NH₂)?`,
+              options: [
+                { text: `En el carbono 3 (de una cadena de 4 carbonos)`, ok: true },
+                { text: `En el carbono 2 (de una cadena de 4 carbonos)`, ok: false },
+                { text: `En posición N-`, ok: false }
+              ],
+              feedback: `Exacto: C1 es –CONH₂, C2 es –CH₂–, C3 es –CH(NH₂)– y C4 es –CH₃.`
+            },
+            {
+              title: `Paso 3: Ensamblar el nombre IUPAC completo`,
+              question: `Seleccione el nombre IUPAC correcto:`,
+              options: [
+                { text: `3-aminobutanamida`, ok: true },
+                { text: `2-aminobutanamida`, ok: false },
+                { text: `3-carbamoilbutan-2-amina`, ok: false }
+              ],
+              feedback: `¡Excelente! Su nombre es 3-aminobutanamida.`
+            }
+          ]
+        },
+        {
+          id: 's2n-5',
+          prompt: `Observe la estructura SVG y deduzca su nombre IUPAC`,
+          familyTag: `Poliaza (varios N en cadena)`,
+          tagClass: `tag tag-amine`,
+          draw: function(stepIdx) {
+            let s = svgOpen('0 0 400 130');
+            s += drawBond(28, 66, 76, 66, 1, true);
+            s += drawBond(76, 66, 124, 66, 1, true);
+            s += drawBond(124, 66, 174, 66, 1, true);
+            s += drawBond(174, 66, 224, 66, 1, true);
+            s += drawBond(224, 66, 274, 66, 1, false);
+            s += drawBond(274, 66, 324, 66, 1, true);
+            s += drawBond(324, 66, 370, 66, 1, true);
+            s += drawAtomLabel(24, 66, 'CH3', '', '');
+            s += drawAtomLabel(76, 66, 'NH', 'mol-atom-n', 'mol-halo-amine');
+            s += drawAtomLabel(124, 66, 'CH2', '', '');
+            s += drawAtomLabel(174, 66, 'NH', 'mol-atom-n', 'mol-halo-amine');
+            s += drawAtomLabel(224, 66, 'CH2', '', '');
+            s += drawAtomLabel(274, 66, 'CH2', '', '');
+            s += drawAtomLabel(324, 66, 'NH', 'mol-atom-n', 'mol-halo-amine');
+            s += drawAtomLabel(374, 66, 'CH3', '', '');
+            if (stepIdx >= 1) {
+              [24,76,124,174,224,274,324,374].forEach(function(px, idx) {
+                s += drawLocantBadge(px, 34, String(idx + 1));
+              });
+            }
+            return s + '</svg>';
+          },
+          steps: [
+            {
+              title: `Paso 1: Regla de nomenclatura «aza-»`,
+              question: `En cadenas lineales con varios grupos –NH– intercalados, ¿cómo se cuentan las posiciones?`,
+              options: [
+                { text: `Se numeran tanto los átomos de carbono como los de nitrógeno (total: 8 eslabones → octano)`, ok: true },
+                { text: `Solo se numeran los carbonos (total: 5 → pentano)`, ok: false },
+                { text: `Se nombra como amida`, ok: false }
+              ],
+              feedback: `Correcto: cada –NH– reemplaza a un –CH₂– de la cadena principal; hay 8 átomos en el esqueleto (octano).`
+            },
+            {
+              title: `Paso 2: Elegir el sentido de numeración`,
+              question: `Numerando desde el extremo izquierdo (para dar localizadores más bajos a los N), ¿en qué posiciones quedan los tres nitrógenos?`,
+              options: [
+                { text: `Posiciones 2, 4 y 7`, ok: true },
+                { text: `Posiciones 2, 5 y 7`, ok: false },
+                { text: `Posiciones 1, 3 y 6`, ok: false }
+              ],
+              feedback: `Exacto: N en 2, N en 4 y N en 7 (desde la derecha serían 2, 5, 7, que es mayor en el segundo número).`
+            },
+            {
+              title: `Paso 3: Ensamblar el nombre IUPAC completo`,
+              question: `Seleccione el nombre IUPAC correcto con el prefijo «aza-»:`,
+              options: [
+                { text: `2,4,7-triazaoctano`, ok: true },
+                { text: `2,5,7-triazaoctano`, ok: false },
+                { text: `2,4,7-triazapentano`, ok: false }
+              ],
+              feedback: `¡Excelente! Este ejemplo clásico de los apuntes corresponde al 2,4,7-triazaoctano.`
+            }
+          ]
+        },
+        {
+          id: 's2n-6',
+          prompt: `Observe la estructura SVG y deduzca su nombre IUPAC`,
+          familyTag: `Tricarbonitrilo`,
+          tagClass: `tag tag-nitrile`,
+          draw: function(stepIdx) {
+            let s = svgOpen('0 0 380 150');
+            s += drawBond(36, 70, 90, 70, 1, false);
+            s += drawBond(90, 70, 90, 114, 1, true);
+            s += drawBond(90, 70, 146, 70, 1, false);
+            s += drawBond(146, 70, 202, 70, 1, false);
+            s += drawBond(202, 70, 202, 114, 1, true);
+            s += drawBond(202, 70, 260, 70, 1, false);
+            s += drawBond(260, 70, 260, 114, 1, true);
+            s += drawBond(260, 70, 320, 70, 1, false);
+            s += drawAtomLabel(30, 70, 'CH3', '', '');
+            s += drawAtomLabel(90, 70, 'CH', '', '');
+            s += drawAtomLabel(90, 120, 'CN', 'mol-atom-n', 'mol-halo-nitrile');
+            s += drawAtomLabel(146, 70, 'CH2', '', '');
+            s += drawAtomLabel(202, 70, 'CH', '', '');
+            s += drawAtomLabel(202, 120, 'CN', 'mol-atom-n', 'mol-halo-nitrile');
+            s += drawAtomLabel(260, 70, 'CH', '', '');
+            s += drawAtomLabel(260, 120, 'CN', 'mol-atom-n', 'mol-halo-nitrile');
+            s += drawAtomLabel(328, 70, 'CH3', '', '');
+            if (stepIdx >= 1) {
+              [30,90,146,202,260,328].forEach(function(px, idx) {
+                s += drawLocantBadge(px, 38, String(6 - idx));
+              });
+            }
+            return s + '</svg>';
+          },
+          steps: [
+            {
+              title: `Paso 1: Sufijo para tres grupos –CN`,
+              question: `Cuando hay tres grupos –CN en una cadena, ¿qué sufijo recomienda la IUPAC sin incluir sus carbonos en la cadena base?`,
+              options: [
+                { text: `-tricarbonitrilo sobre la cadena de 6 carbonos (hexano)`, ok: true },
+                { text: `-trinitrilo sobre una cadena de 9 carbonos`, ok: false },
+                { text: `-tricianuro de hexilo`, ok: false }
+              ],
+              feedback: `Correcto: con tres o más grupos –CN se usa el sufijo «-tricarbonitrilo» y se numera la cadena principal de 6 C (hexano).`
+            },
+            {
+              title: `Paso 2: Elegir el sentido de numeración más bajo`,
+              question: `Numerando desde la derecha vs izquierda, ¿qué localizadores resultan más bajos para los tres –CN?`,
+              options: [
+                { text: `2, 3 y 5 (numerando desde la derecha)`, ok: true },
+                { text: `2, 4 y 5 (numerando desde la izquierda)`, ok: false },
+                { text: `1, 3 y 4`, ok: false }
+              ],
+              feedback: `Exacto: (2, 3, 5) es menor en el segundo localizador que (2, 4, 5).`
+            },
+            {
+              title: `Paso 3: Ensamblar el nombre IUPAC completo`,
+              question: `Seleccione el nombre IUPAC correcto:`,
+              options: [
+                { text: `Hexano-2,3,5-tricarbonitrilo`, ok: true },
+                { text: `Hexano-2,4,5-tricarbonitrilo`, ok: false },
+                { text: `2,3,5-tricianohexano`, ok: false }
+              ],
+              feedback: `¡Excelente! Ejemplo clásico resuelto: hexano-2,3,5-tricarbonitrilo.`
+            }
+          ]
+        }
+      ]
+    };
+
+    function switchExerciseMode(mode) {
+      APP_STATE.exerciseMode = mode;
+      const btnA = document.getElementById('mode-btn-n2s');
+      const btnB = document.getElementById('mode-btn-s2n');
+      if (btnA) btnA.className = mode === 'n2s' ? 'btn btn-active' : 'btn';
+      if (btnB) btnB.className = mode === 's2n' ? 'btn btn-active' : 'btn';
+      renderExerciseWorkspace();
+      saveProgress();
+    }
+
+    function navigateExercise(delta) {
+      const mode = APP_STATE.exerciseMode;
+      const list = EXERCISES[mode];
+      const next = Math.max(0, Math.min(list.length - 1, APP_STATE.activeIndex[mode] + delta));
+      APP_STATE.activeIndex[mode] = next;
+      renderExerciseWorkspace();
+      saveProgress();
+    }
+
+    function jumpToExercise(idx) {
+      APP_STATE.activeIndex[APP_STATE.exerciseMode] = idx;
+      renderExerciseWorkspace();
+      saveProgress();
+    }
+
+    function selectStepOption(exId, stepIdx, optIdx) {
+      const mode = APP_STATE.exerciseMode;
+      const list = EXERCISES[mode];
+      const ex = list.find(function(item) { return item.id === exId; });
+      if (!ex) return;
+      const step = ex.steps[stepIdx];
+      if (!step) return;
+      const chosen = step.options[optIdx];
+      if (!chosen) return;
+
+      if (!APP_STATE.stepProgress[exId]) {
+        APP_STATE.stepProgress[exId] = { unlocked: 0, answers: {} };
+      }
+      const prog = APP_STATE.stepProgress[exId];
+      prog.answers[stepIdx] = { selected: optIdx, correct: chosen.ok };
+
+      if (chosen.ok) {
+        if (stepIdx + 1 > prog.unlocked && stepIdx + 1 < ex.steps.length) {
+          prog.unlocked = stepIdx + 1;
+        }
+        // Check if all steps are answered correctly
+        const allOk = ex.steps.every(function(_, idx) {
+          return prog.answers[idx] && prog.answers[idx].correct;
+        });
+        if (allOk) {
+          APP_STATE.completedExercises[exId] = true;
+        }
+      }
+      saveProgress();
+      renderExerciseWorkspace();
+    }
+
+    function renderExerciseWorkspace() {
+      const mode = APP_STATE.exerciseMode;
+      const list = EXERCISES[mode];
+      const idx = APP_STATE.activeIndex[mode] || 0;
+      const ex = list[idx];
+      if (!ex) return;
+
+      const counterEl = document.getElementById('ex-counter-label');
+      const prevBtn = document.getElementById('btn-prev-ex');
+      const nextBtn = document.getElementById('btn-next-ex');
+      const pillsRow = document.getElementById('ex-pills-row');
+      const workspace = document.getElementById('exercise-workspace');
+
+      if (counterEl) counterEl.textContent = `Ejercicio ${idx + 1} de ${list.length}`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === list.length - 1;
+
+      if (pillsRow) {
+        pillsRow.innerHTML = list.map(function(item, i) {
+          const isDone = APP_STATE.completedExercises[item.id] === true;
+          const isActive = i === idx;
+          let cls = 'btn btn-sm';
+          if (isActive) cls = 'btn btn-sm btn-primary';
+          else if (isDone) cls = 'btn btn-sm btn-active';
+          const checkMark = isDone ? ' · Dominado' : '';
+          return `<button type="button" class="${cls}" onclick="jumpToExercise(${i})">#${i + 1}${checkMark}</button>`;
+        }).join('');
+      }
+
+      if (!workspace) return;
+      const prog = APP_STATE.stepProgress[ex.id] || { unlocked: 0, answers: {} };
+      const isComplete = APP_STATE.completedExercises[ex.id] === true;
+
+      let leftColumn = '';
+      if (mode === 'n2s') {
+        leftColumn = `
+          <div class="panel-tinted-sage" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <span class="label">Consigna · De Nombre IUPAC a Estructura</span>
+            <div><span class="${ex.tagClass}">${ex.familyTag}</span></div>
+            <div class="headline" style="font-size: 1.55rem; font-weight: 600;">${ex.prompt}</div>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+              Avance paso a paso por el análisis del nombre hasta seleccionar la estructura vectorial SVG correcta.
+            </p>
+          </div>
+        `;
+      } else {
+        leftColumn = `
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="label">Consigna · De Estructura SVG a Nombre IUPAC</span>
+              <span class="${ex.tagClass}">${ex.familyTag}</span>
+            </div>
+            <div class="svg-stage" style="min-height: 175px;">
+              ${ex.draw(prog.unlocked)}
+            </div>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+              La numeración auxiliar de la cadena se muestra automáticamente al desbloquear el Paso 2.
+            </p>
+          </div>
+        `;
+      }
+
+      const stepsHTML = ex.steps.map(function(st, sIdx) {
+        const locked = sIdx > prog.unlocked;
+        const ans = prog.answers[sIdx];
+        const done = ans && ans.correct;
+        const stepCls = done ? 'step-item step-done' : (locked ? 'step-item step-locked' : 'step-item');
+
+        let optionsHTML = '';
+        if (!locked) {
+          optionsHTML = `<div class="option-grid">` + st.options.map(function(opt, oIdx) {
+            let optCls = 'option-card';
+            if (ans && ans.selected === oIdx) {
+              optCls += ans.correct ? ' is-correct' : ' is-wrong';
+            }
+            const svgPart = opt.svg ? `<div class="svg-stage" style="min-height: 105px; width: 100%; padding: var(--space-xs);">${opt.svg}</div>` : '';
+            return `
+              <button type="button" class="${optCls}" onclick="selectStepOption('${ex.id}', ${sIdx}, ${oIdx})">
+                <span style="font-weight: 500;">${opt.text}</span>
+                ${svgPart}
+              </button>
+            `;
+          }).join('') + `</div>`;
+        } else {
+          optionsHTML = `<p style="margin: var(--space-xs) 0 0; font-size: 0.86rem; color: var(--on-surface-variant);">Complete el paso anterior para habilitar este análisis.</p>`;
+        }
+
+        let fbHTML = '';
+        if (ans) {
+          const fbCls = ans.correct ? 'feedback-box feedback-ok visible' : 'feedback-box feedback-err visible';
+          const fbMsg = ans.correct ? st.feedback : 'Esa interpretación no coincide con las reglas IUPAC para este compuesto. Revise la pista del paso y pruebe otra opción.';
+          fbHTML = `<div class="${fbCls}" style="margin-top: var(--space-sm); font-size: 0.9rem;">${fbMsg}</div>`;
+        }
+
+        return `
+          <div class="${stepCls}">
+            <div class="step-header">
+              <strong style="font-size: 0.98rem;">${st.title}</strong>
+              <span class="tag ${done ? 'tag-nitrile' : ''}">${done ? 'Completado' : (locked ? 'Pendiente' : 'Activo')}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.94rem;">${st.question}</p>
+            ${optionsHTML}
+            ${fbHTML}
+          </div>
+        `;
+      }).join('');
+
+      const footerActions = isComplete ? `
+        <div class="feedback-box feedback-ok visible" style="margin-top: var(--space-md); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <span><strong>Ejercicio dominado.</strong> Ha completado los 3 pasos de verificación correctamente.</span>
+          ${idx < list.length - 1 ? `<button type="button" class="btn btn-primary btn-sm" onclick="navigateExercise(1)">Avanzar al siguiente ejercicio</button>` : ''}
+        </div>
+      ` : '';
+
+      workspace.innerHTML = `
+        <div class="split-asymmetric">
+          <div>${leftColumn}</div>
+          <div class="step-list">
+            ${stepsHTML}
+            ${footerActions}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      // Load persisted state via notebookAppApi if available
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.exploredSections) APP_STATE.exploredSections = saved.exploredSections;
+            if (saved.exerciseMode) APP_STATE.exerciseMode = saved.exerciseMode;
+            if (saved.activeIndex) APP_STATE.activeIndex = saved.activeIndex;
+            if (saved.completedExercises) APP_STATE.completedExercises = saved.completedExercises;
+            if (saved.stepProgress) APP_STATE.stepProgress = saved.stepProgress;
+          }
+        } catch (err) {
+          // Proceed with clean default state
+        }
+      }
+
+      // Render all interactive views
+      selectFoundation(APP_STATE.foundationFamily);
+      renderCatalog();
+      updatePriorityComparator();
+      onBuilderFamilyChange();
+      switchExerciseMode(APP_STATE.exerciseMode);
+      updateProgressUI();
+
+      // Track scroll exploration gently via IntersectionObserver
+      if ('IntersectionObserver' in window) {
+        const secMap = {
+          'sec-nomenclatura': 's2',
+          'sec-jerarquia': 's3',
+          'sec-constructor': 's4'
+        };
+        const obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting && secMap[entry.target.id]) {
+              markSectionExplored(secMap[entry.target.id]);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        Object.keys(secMap).forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
