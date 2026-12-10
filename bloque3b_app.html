@@ -1,0 +1,3749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Bloque III.B · Funciones Oxigenadas Carbonílicas y Carboxílicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy base palette */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --primary-container-soft: rgb(216 239 224 / 0.45);
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Semantic */
+      --positive: #2d7a4f;
+      --positive-bg: #d8efe0;
+      --warning: #8f5822;
+      --warning-bg: #f2d4a7;
+      --error-bg: #fbe6e5;
+      --focus: #366948;
+
+      /* Vibrant SVG Chemistry Tokens (high-contrast on light pastel) */
+      --chem-canvas: #fdfaf4;
+      --chem-carbon: #2a302b;
+      --chem-hydrogen: #5c635c;
+      --chem-oxygen: #c83e2b;
+      --chem-oxygen-bg: #fde7e4;
+      --chem-carbonyl: #1d6496;
+      --chem-carbonyl-bg: #e0effa;
+      --chem-hydroxyl: #2d7a4f;
+      --chem-hydroxyl-bg: #d8efe0;
+      --chem-ester: #9a5b13;
+      --chem-ester-bg: #fae9cc;
+      --chem-halogen: #743987;
+      --chem-halogen-bg: #f1e3f6;
+      --chem-nitrogen: #2c5b84;
+      --chem-nitrogen-bg: #dfebf7;
+      --chem-chain-halo: #e8e0d2;
+      --chem-badge-text: #ffffff;
+
+      /* Typography */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.72);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      font-weight: 500;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.6;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .formula-inline {
+      font-family: var(--font-label);
+      font-size: 0.92em;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1rem 0.42rem;
+      border-radius: 0.35rem;
+      white-space: nowrap;
+    }
+
+    /* Hero & Cycle Strip */
+    .hero-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 500;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .season-link:hover {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-link.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight .metric-val {
+      color: var(--on-primary-container);
+    }
+    .card.is-ochre-highlight {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Key figures grid (asymmetric) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+      gap: var(--space-md);
+    }
+    .metric-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .metric-card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .metric-card.is-leaf-highlight .metric-label {
+      color: var(--on-primary-container);
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .metric-cap {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .metric-card.is-leaf-highlight .metric-cap {
+      color: var(--on-primary-container);
+    }
+
+    /* Sections */
+    .study-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--border-soft);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-tab {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .btn-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .btn-step {
+      background: var(--surface-container-low);
+      border: var(--border-soft);
+      color: var(--on-surface);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .btn-step.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-leaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* SVG Diagram Canvas */
+    .svg-stage {
+      background: var(--chem-canvas);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      place-items: center;
+      min-height: 230px;
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      display: block;
+    }
+    .svg-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      text-align: center;
+    }
+
+    /* Two-column asymmetric splits */
+    .split-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Family Grid Cards */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .example-tile {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-tile .svg-stage {
+      min-height: 165px;
+      padding: var(--space-sm);
+    }
+    .example-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .example-alt {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Rule list */
+    .rule-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .rule-list li {
+      color: var(--on-surface);
+    }
+
+    /* Priority Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    table.iupac-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.iupac-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    table.iupac-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: middle;
+    }
+    table.iupac-table tr:last-child td {
+      border-bottom: 0;
+    }
+    table.iupac-table tr.is-block-iiib {
+      background: var(--primary-container-soft);
+    }
+    table.iupac-table tr.is-selected-a {
+      background: var(--primary-container);
+    }
+    table.iupac-table tr.is-selected-b {
+      background: var(--tertiary-container);
+    }
+
+    /* Controls with always-visible labels */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) 2.25rem var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--chem-canvas);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Bidirectional Steps */
+    .exercise-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ex-pill {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 0.15rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .ex-pill:hover {
+      background: var(--surface-container);
+    }
+    .ex-pill.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .ex-pill-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .ex-pill.is-active .ex-pill-num {
+      color: var(--on-primary-container);
+    }
+    .ex-pill-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .steps-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-card {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      opacity: 0.45;
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .step-card.is-revealed {
+      opacity: 1;
+      background: var(--chem-canvas);
+      border-color: var(--primary);
+    }
+    .step-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .step-card.is-revealed .step-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Quiz Workshop */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--chem-canvas);
+      color: var(--on-surface);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-ok {
+      background: var(--positive-bg);
+      color: var(--on-primary-container);
+    }
+    .quiz-feedback.is-err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Legend strip for SVG colors */
+    .chem-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-carbon { background: var(--chem-carbon); }
+    .dot-oxygen { background: var(--chem-oxygen); }
+    .dot-carbonyl { background: var(--chem-carbonyl); }
+    .dot-hydroxyl { background: var(--chem-hydroxyl); }
+    .dot-ester { background: var(--chem-ester); }
+    .dot-halogen { background: var(--chem-halogen); }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--border-soft);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-narrative,
+      .split-balanced {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .season-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Encabezado y Ruta de Estudio -->
+    <header class="hero-block" id="inicio">
+      <div class="season-strip" role="navigation" aria-label="Ruta del Bloque III.B">
+        <span class="season-strip-label">Química Orgánica · Bloque III.B</span>
+        <div class="season-cells">
+          <a class="season-link is-active" href="#sec-polaridad">01 Polaridad C=O</a>
+          <a class="season-link" href="#sec-familias">02 Las 4 Familias</a>
+          <a class="season-link" href="#sec-jerarquia">03 Jerarquía IUPAC</a>
+          <a class="season-link" href="#sec-bidireccional">04 Bidireccional</a>
+          <a class="season-link" href="#sec-taller">05 Reto Final</a>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <p class="kicker">Nivel Bachillerato · Guía Interactiva y Formulación</p>
+        <h1>Funciones Oxigenadas Carbonílicas y Carboxílicas</h1>
+        <p class="lede">
+          Domina la estructura y nomenclatura IUPAC de aldehídos, cetonas, ácidos carboxílicos y ésteres, aplica la tabla completa de jerarquía polifuncional y resuelve paso a paso ejercicios bidireccionales entre nombre y fórmula.
+        </p>
+      </div>
+
+      <!-- Cifras clave -->
+      <div class="metrics-grid">
+        <div class="metric-card is-leaf-highlight">
+          <span class="metric-label">Familias del Bloque</span>
+          <span class="metric-val">4 Grupos</span>
+          <span class="metric-cap">Aldehídos, cetonas, ácidos y ésteres</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Hibridación C=O</span>
+          <span class="metric-val">sp² · 120°</span>
+          <span class="metric-cap">Geometría trigonal plana</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Prioridad IUPAC</span>
+          <span class="metric-val">11 Niveles</span>
+          <span class="metric-cap">Ácido carboxílico en el orden 1.º</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Práctica Guiada</span>
+          <span class="metric-val">12 + 8 Retos</span>
+          <span class="metric-cap">Bidireccional y autoevaluación</span>
+        </div>
+      </div>
+
+      <!-- Leyenda Cromática Universal de Diagramas -->
+      <div class="chem-legend" aria-label="Código de color de estructuras moleculares">
+        <span class="legend-item"><span class="legend-dot dot-carbon"></span> Esqueleto C / H</span>
+        <span class="legend-item"><span class="legend-dot dot-oxygen"></span> Oxígeno (O)</span>
+        <span class="legend-item"><span class="legend-dot dot-carbonyl"></span> Carbonilo (C=O)</span>
+        <span class="legend-item"><span class="legend-dot dot-hydroxyl"></span> Hidroxilo / Carboxilo (-OH)</span>
+        <span class="legend-item"><span class="legend-dot dot-ester"></span> Alcoxi / Radicales (R, R')</span>
+        <span class="legend-item"><span class="legend-dot dot-halogen"></span> Halógenos / Otros sustituyentes</span>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 1: ANATOMÍA DEL CARBONILO -->
+    <section class="study-section" id="sec-polaridad">
+      <div class="section-head">
+        <p class="kicker">01 · Fundamento Estructural</p>
+        <h2>Por qué el doble enlace C=O transforma la reactividad orgánica</h2>
+        <p class="lede">
+          Al insertar átomos de oxígeno en la cadena carbonada, su elevada electronegatividad polariza el enlace y origina centros reactivos bien definidos.
+        </p>
+      </div>
+
+      <div class="card is-interactive">
+        <div class="btn-row" role="tablist" aria-label="Modelos estructurales del carbonilo">
+          <button type="button" class="btn btn-tab is-active" id="tab-pol-0" onclick="selectPolarityTab(0)">Polarización y geometría (120°)</button>
+          <button type="button" class="btn btn-tab" id="tab-pol-1" onclick="selectPolarityTab(1)">Puentes de hidrógeno (Dímero ácido)</button>
+          <button type="button" class="btn btn-tab" id="tab-pol-2" onclick="selectPolarityTab(2)">Isomería de función (C₃H₆O)</button>
+        </div>
+
+        <div class="split-narrative" style="margin-top: var(--space-lg);">
+          <div>
+            <div class="svg-stage" id="polarity-svg-stage"></div>
+            <p class="svg-caption" id="polarity-svg-caption"></p>
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <h3 id="polarity-title"></h3>
+            <p id="polarity-desc"></p>
+            <div class="card is-ochre-highlight" style="padding: var(--space-md);">
+              <span class="tag" style="margin-bottom: var(--space-xs); background: var(--background); color: var(--on-tertiary-container);">Clave de examen</span>
+              <p id="polarity-keynote" style="font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: LAS 4 FAMILIAS DEL BLOQUE III.B -->
+    <section class="study-section" id="sec-familias">
+      <div class="section-head">
+        <p class="kicker">02 · Nomenclatura y Ejemplos Desarrollados</p>
+        <h2>Explora las cuatro familias oxigenadas del Bloque III.B</h2>
+        <p class="lede">
+          Selecciona cada función para inspeccionar su fórmula general, reglas IUPAC de numeración y terminación, usos de prefijo en cadenas polifuncionales y modelos moleculares desarrollados.
+        </p>
+      </div>
+
+      <div class="btn-row" role="tablist" aria-label="Familias oxigenadas">
+        <button type="button" class="btn btn-tab is-active" id="fam-btn-aldehyde" onclick="selectFamily('aldehyde')">Aldehídos (R–CHO)</button>
+        <button type="button" class="btn btn-tab" id="fam-btn-ketone" onclick="selectFamily('ketone')">Cetonas (R–CO–R')</button>
+        <button type="button" class="btn btn-tab" id="fam-btn-acid" onclick="selectFamily('acid')">Ácidos Carboxílicos (R–COOH)</button>
+        <button type="button" class="btn btn-tab" id="fam-btn-ester" onclick="selectFamily('ester')">Ésteres (R–COOR')</button>
+      </div>
+
+      <div class="card is-interactive" id="family-detail-panel">
+        <div class="split-balanced">
+          <div>
+            <div class="svg-stage" id="family-general-svg"></div>
+            <p class="svg-caption" id="family-general-caption"></p>
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+              <span class="tag tag-leaf" id="family-priority-badge"></span>
+              <span class="tag" id="family-suffix-badge"></span>
+              <span class="tag tag-neutral" id="family-prefix-badge"></span>
+            </div>
+            <h3 id="family-title"></h3>
+            <p id="family-summary"></p>
+            <div>
+              <p class="field-label" style="margin-bottom: var(--space-xs);">Reglas IUPAC esenciales</p>
+              <ul class="rule-list" id="family-rules"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-xl); display: grid; gap: var(--space-md);">
+          <p class="field-label">Ejemplos clave y transformaciones características</p>
+          <div class="examples-grid" id="family-examples-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: JERARQUÍA IUPAC POLIFUNCIONAL -->
+    <section class="study-section" id="sec-jerarquia">
+      <div class="section-head">
+        <p class="kicker">03 · Compuestos Polifuncionales</p>
+        <h2>Tabla completa de jerarquía IUPAC y laboratorio de prioridades</h2>
+        <p class="lede">
+          Cuando una molécula contiene varios grupos funcionales, solo el de mayor orden de preferencia aporta el sufijo principal y fija la numeración; todos los demás se nombran como sustituyentes en orden alfabético.
+        </p>
+      </div>
+
+      <!-- Laboratorio interactivo de prioridad -->
+      <div class="card is-interactive is-leaf-highlight" style="display: grid; gap: var(--space-md);">
+        <div style="display: grid; gap: var(--space-xs);">
+          <h3>Simulador Polifuncional: ¿Qué grupo manda en la cadena?</h3>
+          <p style="font-size: 0.9375rem;">
+            Combina dos grupos funcionales presentes en la misma molécula para comprobar cuál define el sufijo principal, cuál pasa a prefijo y cómo queda su estructura IUPAC.
+          </p>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="poly-func-a">Primer grupo funcional</label>
+            <select class="field-select" id="poly-func-a" onchange="updatePolyLab()">
+              <option value="acid" selected>1.º Ácido carboxílico (–COOH)</option>
+              <option value="ester">2.º Éster (–COOR')</option>
+              <option value="nitrile">5.º Nitrilo (–C≡N)</option>
+              <option value="aldehyde">6.º Aldehído (–CHO)</option>
+              <option value="ketone">7.º Cetona (–CO–)</option>
+              <option value="alcohol">8.º Alcohol (–OH)</option>
+              <option value="amine">9.º Amina (–NH₂)</option>
+              <option value="alkene">11.º Alqueno (C=C)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="poly-func-b">Segundo grupo funcional</label>
+            <select class="field-select" id="poly-func-b" onchange="updatePolyLab()">
+              <option value="acid">1.º Ácido carboxílico (–COOH)</option>
+              <option value="ester">2.º Éster (–COOR')</option>
+              <option value="nitrile">5.º Nitrilo (–C≡N)</option>
+              <option value="aldehyde">6.º Aldehído (–CHO)</option>
+              <option value="ketone">7.º Cetona (–CO–)</option>
+              <option value="alcohol" selected>8.º Alcohol (–OH)</option>
+              <option value="amine">9.º Amina (–NH₂)</option>
+              <option value="alkene">11.º Alqueno (C=C)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="split-balanced" style="background: var(--background); color: var(--on-surface); border-radius: var(--rounded); padding: var(--space-md);">
+          <div style="display: grid; gap: var(--space-sm);">
+            <div id="poly-result-badges" style="display: flex; flex-wrap: wrap; gap: var(--space-xs);"></div>
+            <h3 id="poly-example-name" class="mono" style="font-size: 1.1875rem;"></h3>
+            <p id="poly-explanation" style="font-size: 0.9375rem;"></p>
+          </div>
+          <div class="svg-stage" id="poly-svg-stage" style="min-height: 185px;"></div>
+        </div>
+      </div>
+
+      <!-- Filtro de tabla + Tabla IUPAC completa -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div class="btn-row" role="group" aria-label="Filtrar tabla de jerarquía IUPAC">
+          <button type="button" class="btn btn-tab is-active" id="tbl-filter-all" onclick="filterPriorityTable('all')">Tabla completa (11 órdenes)</button>
+          <button type="button" class="btn btn-tab" id="tbl-filter-iiib" onclick="filterPriorityTable('iiib')">Solo Bloque III.B</button>
+          <button type="button" class="btn btn-tab" id="tbl-filter-oxy" onclick="filterPriorityTable('oxy')">Funciones oxigenadas</button>
+          <button type="button" class="btn btn-tab" id="tbl-filter-nitro" onclick="filterPriorityTable('nitro')">Funciones nitrogenadas</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="iupac-table">
+            <thead>
+              <tr>
+                <th>Orden</th>
+                <th>Función Química</th>
+                <th>Grupo Funcional</th>
+                <th>Sufijo (Principal)</th>
+                <th>Prefijo (Sustituyente)</th>
+              </tr>
+            </thead>
+            <tbody id="priority-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: RESOLUCIÓN BIDIRECCIONAL PASO A PASO -->
+    <section class="study-section" id="sec-bidireccional">
+      <div class="section-head">
+        <p class="kicker">04 · Taller Guiado de Nomenclatura</p>
+        <h2>Resolución paso a paso de ejercicios bidireccionales</h2>
+        <p class="lede">
+          Alterna entre construir la estructura molecular a partir del nombre IUPAC (Bloque A) y deducir el nombre IUPAC correcto a partir de la estructura dibujada (Bloque B). Avanza paso por paso para observar cómo evoluciona la molécula.
+        </p>
+      </div>
+
+      <div class="btn-row" role="tablist" aria-label="Sentido de resolución">
+        <button type="button" class="btn btn-tab is-active" id="bi-mode-a" onclick="setBiMode('A')">Bloque A: Nombre IUPAC → Estructura</button>
+        <button type="button" class="btn btn-tab" id="bi-mode-b" onclick="setBiMode('B')">Bloque B: Estructura → Nombre IUPAC</button>
+      </div>
+
+      <div class="exercise-selector" id="bi-exercise-selector"></div>
+
+      <div class="card is-interactive" style="display: grid; gap: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <span class="tag" id="bi-family-tag" style="margin-bottom: var(--space-xs);"></span>
+            <h3 id="bi-prompt-title"></h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-step" id="bi-step-1" onclick="setBiStep(1)">Paso 1</button>
+            <button type="button" class="btn btn-step" id="bi-step-2" onclick="setBiStep(2)">Paso 2</button>
+            <button type="button" class="btn btn-step" id="bi-step-3" onclick="setBiStep(3)">Paso 3 (Final)</button>
+          </div>
+        </div>
+
+        <div class="split-balanced">
+          <div>
+            <div class="svg-stage" id="bi-svg-stage" style="min-height: 250px;"></div>
+            <p class="svg-caption" id="bi-svg-caption"></p>
+          </div>
+          <div class="steps-stack" id="bi-steps-stack"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); border-top: var(--border-soft); padding-top: var(--space-md);">
+          <div class="mono" id="bi-final-banner" style="font-weight: 600; color: var(--primary);"></div>
+          <button type="button" class="btn btn-primary" id="bi-next-btn" onclick="advanceBiStep()">Siguiente paso →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: TALLER DE AUTOEVALUACIÓN -->
+    <section class="study-section" id="sec-taller">
+      <div class="section-head">
+        <p class="kicker">05 · Comprueba lo Aprendido</p>
+        <h2>Autoevaluación interactiva del Bloque III.B</h2>
+        <p class="lede">
+          Pon a prueba tu criterio IUPAC con ocho reactivos de nivel bachillerato y PAU/EBAU. Tu avance se guarda automáticamente mientras trabajas.
+        </p>
+      </div>
+
+      <div class="card is-interactive" style="display: grid; gap: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div style="display: grid; gap: var(--space-xs); flex: 1; min-width: 220px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 700;">
+              <span id="quiz-progress-label">Reactivo 1 de 8</span>
+              <span class="mono" id="quiz-score-label">Aciertos: 0 / 8</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="quiz-progress-fill" style="width: 12.5%;"></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" id="quiz-reset-btn" onclick="handleResetQuiz(this)">Reiniciar taller</button>
+          </div>
+        </div>
+
+        <div class="split-balanced">
+          <div>
+            <div class="svg-stage" id="quiz-svg-stage" style="min-height: 220px;"></div>
+            <p class="svg-caption" id="quiz-svg-caption"></p>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <span class="tag tag-neutral" id="quiz-topic-tag" style="justify-self: start;"></span>
+            <h3 id="quiz-question-text"></h3>
+            <div class="quiz-options" id="quiz-options-grid"></div>
+            <div class="quiz-feedback" id="quiz-feedback-box" hidden></div>
+            <div class="btn-row" style="justify-content: flex-end;">
+              <button type="button" class="btn" id="quiz-prev-btn" onclick="moveQuiz(-1)">← Anterior</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuiz(1)">Siguiente reactivo →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Fuentes curriculares de referencia</strong>
+      <span>Apuntes de Química del Carbono y Funciones Oxigenadas (IES El Clot; IES La Magdalena, Avilés); Guía Teórico-Práctica de Química Orgánica (FCF UNSE); Compendio de Nomenclatura IUPAC 1993 y Compuestos Polifuncionales; Banco de Ejercicios PAU/EBAU (Universidad de Murcia y Elortegui) y secuencia didáctica QuimLab-Orgánica-IA.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. MOTOR DE RENDERIZADO SVG INCRUSTADO (SIN IMÁGENES NI ENLACES EXTERNOS)
+    // =========================================================================
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function createSvgElement(tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => {
+          el.setAttribute(k, String(attrs[k]));
+        });
+      }
+      return el;
+    }
+
+    function roleColor(role) {
+      switch (role) {
+        case 'oxygen': return 'var(--chem-oxygen)';
+        case 'carbonyl': return 'var(--chem-carbonyl)';
+        case 'hydroxyl': return 'var(--chem-hydroxyl)';
+        case 'ester': return 'var(--chem-ester)';
+        case 'halogen': return 'var(--chem-halogen)';
+        case 'nitrogen': return 'var(--chem-nitrogen)';
+        case 'hydrogen': return 'var(--chem-hydrogen)';
+        default: return 'var(--chem-carbon)';
+      }
+    }
+
+    function haloColor(role) {
+      switch (role) {
+        case 'oxygen': return 'var(--chem-oxygen-bg)';
+        case 'carbonyl': return 'var(--chem-carbonyl-bg)';
+        case 'hydroxyl': return 'var(--chem-hydroxyl-bg)';
+        case 'ester': return 'var(--chem-ester-bg)';
+        case 'halogen': return 'var(--chem-halogen-bg)';
+        case 'nitrogen': return 'var(--chem-nitrogen-bg)';
+        default: return 'var(--chem-chain-halo)';
+      }
+    }
+
+    function drawBondLine(svg, x1, y1, x2, y2, order, color, dashed) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      const strokeColor = color || 'var(--chem-carbon)';
+
+      if (dashed) {
+        svg.appendChild(createSvgElement('line', {
+          x1: x1, y1: y1, x2: x2, y2: y2,
+          stroke: strokeColor,
+          'stroke-width': 2.5,
+          'stroke-dasharray': '5,5',
+          'stroke-linecap': 'round'
+        }));
+        return;
+      }
+
+      if (order === 2) {
+        const off = 3.6;
+        svg.appendChild(createSvgElement('line', {
+          x1: x1 + nx * off, y1: y1 + ny * off,
+          x2: x2 + nx * off, y2: y2 + ny * off,
+          stroke: strokeColor, 'stroke-width': 2.6, 'stroke-linecap': 'round'
+        }));
+        svg.appendChild(createSvgElement('line', {
+          x1: x1 - nx * off, y1: y1 - ny * off,
+          x2: x2 - nx * off, y2: y2 - ny * off,
+          stroke: strokeColor, 'stroke-width': 2.6, 'stroke-linecap': 'round'
+        }));
+      } else if (order === 3) {
+        const off = 5;
+        svg.appendChild(createSvgElement('line', {
+          x1: x1, y1: y1, x2: x2, y2: y2,
+          stroke: strokeColor, 'stroke-width': 2.4, 'stroke-linecap': 'round'
+        }));
+        svg.appendChild(createSvgElement('line', {
+          x1: x1 + nx * off, y1: y1 + ny * off,
+          x2: x2 + nx * off, y2: y2 + ny * off,
+          stroke: strokeColor, 'stroke-width': 2.2, 'stroke-linecap': 'round'
+        }));
+        svg.appendChild(createSvgElement('line', {
+          x1: x1 - nx * off, y1: y1 - ny * off,
+          x2: x2 - nx * off, y2: y2 - ny * off,
+          stroke: strokeColor, 'stroke-width': 2.2, 'stroke-linecap': 'round'
+        }));
+      } else {
+        svg.appendChild(createSvgElement('line', {
+          x1: x1, y1: y1, x2: x2, y2: y2,
+          stroke: strokeColor, 'stroke-width': 2.8, 'stroke-linecap': 'round'
+        }));
+      }
+    }
+
+    function drawAtomNode(svg, node) {
+      const textStr = node.label || 'C';
+      const w = Math.max(28, textStr.length * 10.5 + 14);
+      const h = 26;
+      const fg = roleColor(node.role);
+      const bg = node.highlight ? haloColor(node.role) : 'var(--chem-canvas)';
+
+      if (node.halo) {
+        svg.appendChild(createSvgElement('rect', {
+          x: node.x - w / 2 - 5,
+          y: node.y - h / 2 - 5,
+          width: w + 10,
+          height: h + 10,
+          rx: 11,
+          fill: haloColor(node.haloRole || node.role),
+          stroke: roleColor(node.haloRole || node.role),
+          'stroke-width': 1.5,
+          'stroke-dasharray': node.haloDashed ? '4,3' : 'none'
+        }));
+      }
+
+      svg.appendChild(createSvgElement('rect', {
+        x: node.x - w / 2,
+        y: node.y - h / 2,
+        width: w,
+        height: h,
+        rx: 7,
+        fill: bg
+      }));
+
+      const txt = createSvgElement('text', {
+        x: node.x,
+        y: node.y + 5,
+        'text-anchor': 'middle',
+        'font-family': 'var(--font-label)',
+        'font-size': node.small ? '13' : '15',
+        'font-weight': '600',
+        fill: fg
+      });
+      txt.textContent = textStr;
+      svg.appendChild(txt);
+
+      if (node.num !== undefined && node.num !== null) {
+        const ny = node.numPos === 'bottom' ? node.y + 24 : node.y - 24;
+        const nx = node.numDx ? node.x + node.numDx : node.x;
+        svg.appendChild(createSvgElement('circle', {
+          cx: nx, cy: ny, r: 9.5,
+          fill: node.numPrimary ? 'var(--primary)' : 'var(--tertiary)'
+        }));
+        const nTxt = createSvgElement('text', {
+          x: nx, y: ny + 4,
+          'text-anchor': 'middle',
+          'font-family': 'var(--font-label)',
+          'font-size': '11',
+          'font-weight': '600',
+          fill: 'var(--chem-badge-text)'
+        });
+        nTxt.textContent = String(node.num);
+        svg.appendChild(nTxt);
+      }
+    }
+
+    function renderMoleculeSpec(containerId, spec) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = '';
+
+      const svg = createSvgElement('svg', {
+        viewBox: spec.viewBox || '0 0 500 220',
+        role: 'img',
+        'aria-label': spec.aria || `Diagrama molecular`
+      });
+
+      // Background highlights / regions
+      if (spec.regions) {
+        spec.regions.forEach((reg) => {
+          svg.appendChild(createSvgElement('rect', {
+            x: reg.x, y: reg.y, width: reg.w, height: reg.h,
+            rx: reg.rx || 14,
+            fill: haloColor(reg.role),
+            stroke: roleColor(reg.role),
+            'stroke-width': 1.5,
+            'stroke-dasharray': reg.dashed ? '5,4' : 'none',
+            opacity: reg.opacity || 0.72
+          }));
+          if (reg.caption) {
+            const cap = createSvgElement('text', {
+              x: reg.x + reg.w / 2,
+              y: reg.captionPos === 'bottom' ? reg.y + reg.h + 15 : reg.y - 6,
+              'text-anchor': 'middle',
+              'font-family': 'var(--font-label)',
+              'font-size': '11.5',
+              'font-weight': '600',
+              fill: roleColor(reg.role)
+            });
+            cap.textContent = reg.caption;
+            svg.appendChild(cap);
+          }
+        });
+      }
+
+      // Rings if present
+      if (spec.rings) {
+        spec.rings.forEach((ring) => {
+          const pts = [];
+          const n = ring.sides || 6;
+          const startDeg = ring.startDeg !== undefined ? ring.startDeg : -90;
+          for (let i = 0; i < n; i++) {
+            const ang = (startDeg + (360 / n) * i) * Math.PI / 180;
+            pts.push(`${(ring.cx + ring.r * Math.cos(ang)).toFixed(1)},${(ring.cy + ring.r * Math.sin(ang)).toFixed(1)}`);
+          }
+          svg.appendChild(createSvgElement('polygon', {
+            points: pts.join(' '),
+            fill: ring.fill ? haloColor(ring.fill) : 'none',
+            stroke: roleColor(ring.role || 'carbon'),
+            'stroke-width': 2.8,
+            'stroke-linejoin': 'round'
+          }));
+          if (ring.aromatic) {
+            svg.appendChild(createSvgElement('circle', {
+              cx: ring.cx, cy: ring.cy, r: ring.r * 0.56,
+              fill: 'none',
+              stroke: roleColor(ring.role || 'carbon'),
+              'stroke-width': 2.2,
+              'stroke-dasharray': ring.dashed ? '4,3' : 'none'
+            }));
+          }
+        });
+      }
+
+      // Bonds
+      if (spec.bonds) {
+        spec.bonds.forEach((b) => {
+          const n1 = spec.nodes[b.from];
+          const n2 = spec.nodes[b.to];
+          if (!n1 || !n2) return;
+          drawBondLine(svg, n1.x, n1.y, n2.x, n2.y, b.order || 1, roleColor(b.role || 'carbon'), b.dashed);
+        });
+      }
+
+      // Extra annotations (arrows, angles, lone pairs)
+      if (spec.extras) {
+        spec.extras.forEach((ex) => {
+          if (ex.type === 'text') {
+            const t = createSvgElement('text', {
+              x: ex.x, y: ex.y,
+              'text-anchor': ex.anchor || 'middle',
+              'font-family': ex.mono ? 'var(--font-label)' : 'var(--font-body)',
+              'font-size': ex.size || 13,
+              'font-weight': ex.weight || '700',
+              fill: roleColor(ex.role || 'carbon')
+            });
+            t.textContent = ex.text;
+            svg.appendChild(t);
+          } else if (ex.type === 'arc') {
+            svg.appendChild(createSvgElement('path', {
+              d: ex.d,
+              fill: 'none',
+              stroke: roleColor(ex.role || 'carbonyl'),
+              'stroke-width': 1.8,
+              'stroke-dasharray': ex.dashed ? '4,3' : 'none'
+            }));
+          } else if (ex.type === 'arrow') {
+            svg.appendChild(createSvgElement('line', {
+              x1: ex.x1, y1: ex.y1, x2: ex.x2, y2: ex.y2,
+              stroke: roleColor(ex.role || 'oxygen'),
+              'stroke-width': 2.2,
+              'stroke-linecap': 'round'
+            }));
+            svg.appendChild(createSvgElement('polygon', {
+              points: ex.headPoints,
+              fill: roleColor(ex.role || 'oxygen')
+            }));
+          } else if (ex.type === 'dot') {
+            svg.appendChild(createSvgElement('circle', {
+              cx: ex.x, cy: ex.y, r: ex.r || 2.5,
+              fill: roleColor(ex.role || 'oxygen')
+            }));
+          }
+        });
+      }
+
+      // Atom nodes
+      if (spec.nodes) {
+        spec.nodes.forEach((n) => {
+          if (!n.invisible) drawAtomNode(svg, n);
+        });
+      }
+
+      box.appendChild(svg);
+    }
+
+    // =========================================================================
+    // 2. SECCIÓN 1: POLARIDAD, PUENTES DE HIDRÓGENO E ISOMERÍA
+    // =========================================================================
+    const POLARITY_MODES = [
+      {
+        title: `Enlace carbonilo polarizado (C=O) y geometría trigonal plana`,
+        desc: `El oxígeno es notablemente más electronegativo que el carbono. Por ello atrae la densidad electrónica del doble enlace (formado por un enlace σ y un enlace π), dejando carga parcial positiva (δ+) sobre el carbono y carga parcial negativa (δ−) sobre el oxígeno. El carbono presenta hibridación sp² con ángulos de enlace cercanos a 120°.`,
+        keynote: `El carbono carbonílico (δ+) actúa como centro electrófilo: allí atacan los nucleófilos durante las reacciones de adición características de aldehídos y cetonas.`,
+        caption: `Representación plana sp² (120°) con vector dipolar dirigido hacia el átomo de oxígeno.`,
+        spec: {
+          viewBox: '0 0 480 230',
+          aria: `Diagrama del grupo carbonilo C=O con ángulos de 120 grados y cargas parciales delta+ y delta-`,
+          regions: [
+            { x: 170, y: 20, w: 140, h: 132, role: 'carbonyl', caption: `Centro polarizado C=O` }
+          ],
+          nodes: [
+            { x: 240, y: 122, label: `C`, role: 'carbonyl', highlight: true },
+            { x: 240, y: 48, label: `O`, role: 'oxygen', highlight: true },
+            { x: 132, y: 184, label: `R`, role: 'ester' },
+            { x: 348, y: 184, label: `H / R'`, role: 'hydroxyl' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 2, role: 'carbonyl' },
+            { from: 0, to: 2, order: 1, role: 'carbon' },
+            { from: 0, to: 3, order: 1, role: 'carbon' }
+          ],
+          extras: [
+            { type: 'text', x: 274, y: 52, text: `δ−`, role: 'oxygen', size: 15, mono: true },
+            { type: 'text', x: 274, y: 128, text: `δ+`, role: 'carbonyl', size: 15, mono: true },
+            { type: 'text', x: 184, y: 90, text: `σ + π`, role: 'carbonyl', size: 13, mono: true },
+            { type: 'text', x: 240, y: 178, text: `120°`, role: 'hydroxyl', size: 13, mono: true },
+            { type: 'arc', d: 'M 205 142 A 40 40 0 0 0 275 142', role: 'hydroxyl' },
+            { type: 'dot', x: 222, y: 28, role: 'oxygen' },
+            { type: 'dot', x: 230, y: 24, role: 'oxygen' },
+            { type: 'dot', x: 250, y: 24, role: 'oxygen' },
+            { type: 'dot', x: 258, y: 28, role: 'oxygen' },
+            { type: 'arrow', x1: 392, y1: 124, x2: 392, y2: 52, role: 'oxygen', headPoints: '392,42 386,55 398,55' },
+            { type: 'text', x: 422, y: 92, text: `Dipolo`, role: 'oxygen', size: 12.5, mono: true }
+          ]
+        }
+      },
+      {
+        title: `Puentes de hidrógeno: por qué los ácidos hierven más alto`,
+        desc: `Los aldehídos y cetonas no poseen hidrógenos unidos al oxígeno, por lo que no forman puentes de hidrógeno entre sí y presentan puntos de ebullición menores que los alcoholes equivalentes. En cambio, los ácidos carboxílicos forman dímeros estables unidos por dos puentes de hidrógeno, elevando notablemente su punto de ebullición.`,
+        keynote: `Orden típico de punto de ebullición (a masa molar comparable): Ácido carboxílico > Alcohol > Cetona / Aldehído > Alcano. Los compuestos carbonílicos de cadena corta son solubles en agua.`,
+        caption: `Dímero de ácido etanoico estabilizado por doble puente de hidrógeno intermolecular.`,
+        spec: {
+          viewBox: '0 0 520 220',
+          aria: `Dímero de ácido etanoico unido por dos puentes de hidrógeno`,
+          regions: [
+            { x: 196, y: 34, w: 128, h: 152, role: 'hydroxyl', dashed: true, caption: `Puentes de H` }
+          ],
+          nodes: [
+            { x: 64, y: 110, label: `H₃C`, role: 'ester' },
+            { x: 146, y: 110, label: `C`, role: 'carbonyl', highlight: true },
+            { x: 192, y: 60, label: `O`, role: 'oxygen' },
+            { x: 192, y: 160, label: `O`, role: 'hydroxyl' },
+            { x: 246, y: 160, label: `H`, role: 'hydroxyl' },
+            { x: 274, y: 60, label: `H`, role: 'hydroxyl' },
+            { x: 328, y: 60, label: `O`, role: 'hydroxyl' },
+            { x: 328, y: 160, label: `O`, role: 'oxygen' },
+            { x: 374, y: 110, label: `C`, role: 'carbonyl', highlight: true },
+            { x: 456, y: 110, label: `CH₃`, role: 'ester' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'hydroxyl' },
+            { from: 3, to: 4, order: 1, role: 'hydroxyl' },
+            { from: 2, to: 5, order: 1, role: 'hydroxyl', dashed: true },
+            { from: 4, to: 7, order: 1, role: 'hydroxyl', dashed: true },
+            { from: 5, to: 6, order: 1, role: 'hydroxyl' },
+            { from: 6, to: 8, order: 1, role: 'hydroxyl' },
+            { from: 7, to: 8, order: 2, role: 'carbonyl' },
+            { from: 8, to: 9, order: 1, role: 'carbon' }
+          ],
+          extras: []
+        }
+      },
+      {
+        title: `Isomería de función entre aldehídos y cetonas (C₃H₆O)`,
+        desc: `Aunque tanto aldehídos como cetonas comparten el grupo funcional carbonilo (C=O), la IUPAC los considera funciones químicas distintas porque su posición determina la reactividad: en el aldehído ocupa un carbono primario (terminal), mientras que en la cetona ocupa un carbono secundario (intermedio).`,
+        keynote: `El propanal (CH₃–CH₂–CHO) y la propanona (CH₃–CO–CH₃) tienen la misma fórmula molecular C₃H₆O, por lo que son isómeros de función (no de posición).`,
+        caption: `Comparación directa de C₃H₆O: carbonilo terminal (aldehído) frente a carbonilo interno (cetona).`,
+        spec: {
+          viewBox: '0 0 540 220',
+          aria: `Comparación entre propanal y propanona como isómeros de función C3H6O`,
+          regions: [
+            { x: 16, y: 26, w: 236, h: 166, role: 'carbonyl', caption: `Propanal (Aldehído)` },
+            { x: 288, y: 26, w: 236, h: 166, role: 'ester', caption: `Propanona (Cetona)` }
+          ],
+          nodes: [
+            { x: 54, y: 132, label: `CH₃`, role: 'carbon' },
+            { x: 126, y: 132, label: `CH₂`, role: 'carbon' },
+            { x: 196, y: 132, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 196, y: 66, label: `O`, role: 'oxygen' },
+            { x: 238, y: 132, label: `H`, role: 'hydroxyl' },
+
+            { x: 326, y: 132, label: `CH₃`, role: 'carbon' },
+            { x: 406, y: 132, label: `C`, role: 'ester', highlight: true, num: 2, numPos: 'bottom' },
+            { x: 406, y: 66, label: `O`, role: 'oxygen' },
+            { x: 486, y: 132, label: `CH₃`, role: 'carbon' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 2, role: 'carbonyl' },
+            { from: 2, to: 4, order: 1, role: 'hydroxyl' },
+
+            { from: 5, to: 6, order: 1, role: 'carbon' },
+            { from: 6, to: 7, order: 2, role: 'ester' },
+            { from: 6, to: 8, order: 1, role: 'carbon' }
+          ],
+          extras: [
+            { type: 'text', x: 270, y: 118, text: `vs.`, role: 'carbon', size: 14, mono: true }
+          ]
+        }
+      }
+    ];
+
+    function selectPolarityTab(idx) {
+      const data = POLARITY_MODES[idx];
+      if (!data) return;
+
+      for (let i = 0; i < POLARITY_MODES.length; i++) {
+        const btn = document.getElementById(`tab-pol-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+
+      const titleEl = document.getElementById('polarity-title');
+      const descEl = document.getElementById('polarity-desc');
+      const keyEl = document.getElementById('polarity-keynote');
+      const capEl = document.getElementById('polarity-svg-caption');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (keyEl) keyEl.textContent = data.keynote;
+      if (capEl) capEl.textContent = data.caption;
+
+      renderMoleculeSpec('polarity-svg-stage', data.spec);
+    }
+
+    // =========================================================================
+    // 3. SECCIÓN 2: LAS 4 FAMILIAS DEL BLOQUE III.B
+    // =========================================================================
+    const FAMILIES = {
+      aldehyde: {
+        title: `Aldehídos (R–CHO)`,
+        priority: `Orden IUPAC: 6.º`,
+        suffix: `Sufijo: -al / -carbaldehído`,
+        prefix: `Prefijo: formil-`,
+        summary: `El grupo carbonilo se ubica siempre en un carbono primario (extremo de la cadena), unido a un átomo de hidrógeno. Tienen preferencia sobre cetonas, alcoholes, éteres, aminas e insaturaciones.`,
+        rules: [
+          `La cadena principal se numera empezando por el carbono del grupo –CHO (C1); por ello su localizador no se indica en el nombre principal.`,
+          `Se nombra sustituyendo la terminación -o del hidrocarburo por -al (por ejemplo: etanal, propanal).`,
+          `Si existen dos grupos aldehído en los extremos se emplea la terminación -dial (ej. butanodial).`,
+          `Cuando –CHO está unido directamente a un anillo, se nombra el ciclo seguido de -carbaldehído (ej. ciclohexanocarbaldehído).`
+        ],
+        generalCaption: `Estructura general R–CHO: carbonilo terminal en C1.`,
+        generalSpec: {
+          viewBox: '0 0 360 190',
+          aria: `Fórmula general de un aldehído R-CHO`,
+          regions: [
+            { x: 138, y: 26, w: 186, h: 138, role: 'carbonyl', caption: `Grupo formilo (–CHO)` }
+          ],
+          nodes: [
+            { x: 76, y: 122, label: `R`, role: 'ester', highlight: true },
+            { x: 182, y: 122, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 182, y: 56, label: `O`, role: 'oxygen', highlight: true },
+            { x: 278, y: 122, label: `H`, role: 'hydroxyl' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'hydroxyl' }
+          ]
+        },
+        examples: [
+          {
+            name: `Metanal (Formaldehído)`,
+            alt: `Fórmula: H–CHO · El aldehído más simple`,
+            spec: {
+              viewBox: '0 0 260 165',
+              aria: `Estructura del metanal H-CHO`,
+              nodes: [
+                { x: 64, y: 112, label: `H`, role: 'hydrogen' },
+                { x: 130, y: 112, label: `C`, role: 'carbonyl', highlight: true },
+                { x: 130, y: 48, label: `O`, role: 'oxygen' },
+                { x: 196, y: 112, label: `H`, role: 'hydrogen' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'carbon' }
+              ]
+            }
+          },
+          {
+            name: `3-bromopropanal`,
+            alt: `Fórmula: BrCH₂–CH₂–CHO`,
+            spec: {
+              viewBox: '0 0 320 165',
+              aria: `Estructura del 3-bromopropanal`,
+              nodes: [
+                { x: 46, y: 114, label: `Br`, role: 'halogen', highlight: true },
+                { x: 118, y: 114, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+                { x: 196, y: 114, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+                { x: 274, y: 114, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'halogen' },
+                { from: 1, to: 2, order: 1, role: 'carbon' },
+                { from: 2, to: 3, order: 1, role: 'carbonyl' }
+              ]
+            }
+          },
+          {
+            name: `Ciclohexanocarbaldehído`,
+            alt: `Anillo alicíclico + grupo –CHO`,
+            spec: {
+              viewBox: '0 0 280 165',
+              aria: `Estructura del ciclohexanocarbaldehído`,
+              rings: [
+                { cx: 92, cy: 86, r: 44, sides: 6, startDeg: 0, role: 'carbon' }
+              ],
+              nodes: [
+                { x: 136, y: 86, invisible: true },
+                { x: 210, y: 86, label: `CHO`, role: 'carbonyl', highlight: true }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbonyl' }
+              ]
+            }
+          }
+        ]
+      },
+      ketone: {
+        title: `Cetonas (R–CO–R')`,
+        priority: `Orden IUPAC: 7.º`,
+        suffix: `Sufijo: -ona`,
+        prefix: `Prefijo: oxo-`,
+        summary: `El grupo carbonilo está situado en un carbono secundario, enlazado a dos radicales alquilo o arilo. Presentan isomería de función respecto a los aldehídos con igual fórmula molecular.`,
+        rules: [
+          `La cadena principal es la más larga que contiene el grupo –CO– y se numera por el extremo más cercano al carbonilo.`,
+          `Según las normas IUPAC (1993), el localizador se coloca inmediatamente antes del sufijo: pentan-2-ona (antes 2-pentanona).`,
+          `En propanona y butanona el localizador suele omitirse porque el carbonilo solo tiene una posición posible.`,
+          `En nomenclatura radicofuncional (común) se nombran los dos radicales por orden alfabético seguidos de cetona (ej. etil metil cetona).`
+        ],
+        generalCaption: `Estructura general R–CO–R': carbonilo interno unido a dos radicales.`,
+        generalSpec: {
+          viewBox: '0 0 360 190',
+          aria: `Fórmula general de una cetona R-CO-R'`,
+          regions: [
+            { x: 122, y: 26, w: 116, h: 136, role: 'carbonyl', caption: `Carbonilo interno` }
+          ],
+          nodes: [
+            { x: 70, y: 126, label: `R`, role: 'ester', highlight: true },
+            { x: 180, y: 126, label: `C`, role: 'carbonyl', highlight: true },
+            { x: 180, y: 56, label: `O`, role: 'oxygen', highlight: true },
+            { x: 290, y: 126, label: `R'`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'carbon' }
+          ]
+        },
+        examples: [
+          {
+            name: `Propanona (Acetona)`,
+            alt: `Nombre común: dimetil cetona`,
+            spec: {
+              viewBox: '0 0 280 165',
+              aria: `Estructura de la propanona`,
+              nodes: [
+                { x: 56, y: 116, label: `CH₃`, role: 'carbon' },
+                { x: 140, y: 116, label: `C`, role: 'carbonyl', highlight: true },
+                { x: 140, y: 50, label: `O`, role: 'oxygen' },
+                { x: 224, y: 116, label: `CH₃`, role: 'carbon' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'carbon' }
+              ]
+            }
+          },
+          {
+            name: `Pentan-2-ona`,
+            alt: `Metil propil cetona · Carbonilo en C2`,
+            spec: {
+              viewBox: '0 0 360 165',
+              aria: `Estructura de la pentan-2-ona`,
+              nodes: [
+                { x: 46, y: 116, label: `CH₃`, role: 'carbon', num: 1, numPos: 'top' },
+                { x: 118, y: 116, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+                { x: 118, y: 50, label: `O`, role: 'oxygen' },
+                { x: 188, y: 116, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+                { x: 256, y: 116, label: `CH₂`, role: 'carbon', num: 4, numPos: 'top' },
+                { x: 324, y: 116, label: `CH₃`, role: 'carbon', num: 5, numPos: 'top' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'carbon' },
+                { from: 3, to: 4, order: 1, role: 'carbon' },
+                { from: 4, to: 5, order: 1, role: 'carbon' }
+              ]
+            }
+          },
+          {
+            name: `1-feniletanona (Acetofenona)`,
+            alt: `Cetona aromática (fenil metil cetona)`,
+            spec: {
+              viewBox: '0 0 300 165',
+              aria: `Estructura de la acetofenona o 1-feniletanona`,
+              rings: [
+                { cx: 80, cy: 92, r: 42, sides: 6, startDeg: 0, role: 'ester', aromatic: true }
+              ],
+              nodes: [
+                { x: 122, y: 92, invisible: true },
+                { x: 186, y: 92, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+                { x: 186, y: 34, label: `O`, role: 'oxygen' },
+                { x: 256, y: 92, label: `CH₃`, role: 'carbon', num: 2, numPos: 'bottom' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'ester' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'carbon' }
+              ]
+            }
+          }
+        ]
+      },
+      acid: {
+        title: `Ácidos Carboxílicos (R–COOH) y sus Sales`,
+        priority: `Orden IUPAC: 1.º (Máxima prioridad)`,
+        suffix: `Sufijo: ácido …-oico / -carboxílico`,
+        prefix: `Prefijo: carboxi-`,
+        summary: `Combinan un grupo carbonilo (C=O) y un grupo hidroxilo (–OH) sobre un mismo carbono terminal, formando el grupo carboxilo (–COOH). Ocupan el primer lugar en la jerarquía IUPAC.`,
+        rules: [
+          `Se antepone la palabra «ácido» seguida de la raíz de la cadena principal terminada en -oico (ej. ácido etanoico).`,
+          `El carbono del carboxilo recibe siempre el localizador C1, por lo que no se escribe su número.`,
+          `Si el grupo –COOH está unido a un ciclo o hay tres grupos carboxilo en una cadena abierta, se usa la terminación -carboxílico (ej. ácido ciclopentanocarboxílico).`,
+          `Las sales orgánicas (R–COOM) sustituyen el H ácido por un catión metálico o amonio; cambian la terminación -ico por -ato (ej. etanoato de sodio).`
+        ],
+        generalCaption: `Grupo carboxilo: carbonilo + hidroxilo unidos al mismo carbono C1.`,
+        generalSpec: {
+          viewBox: '0 0 380 190',
+          aria: `Fórmula general de un ácido carboxílico R-COOH`,
+          regions: [
+            { x: 128, y: 24, w: 214, h: 142, role: 'hydroxyl', caption: `Grupo carboxilo (–COOH)` }
+          ],
+          nodes: [
+            { x: 66, y: 124, label: `R`, role: 'ester', highlight: true },
+            { x: 174, y: 124, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 174, y: 54, label: `O`, role: 'oxygen', highlight: true },
+            { x: 282, y: 124, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'hydroxyl' }
+          ]
+        },
+        examples: [
+          {
+            name: `Ácido etanoico (Ácido acético)`,
+            alt: `Componente ácido del vinagre · CH₃–COOH`,
+            spec: {
+              viewBox: '0 0 280 165',
+              aria: `Estructura del ácido etanoico`,
+              nodes: [
+                { x: 58, y: 114, label: `CH₃`, role: 'carbon', num: 2, numPos: 'top' },
+                { x: 142, y: 114, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+                { x: 142, y: 48, label: `O`, role: 'oxygen' },
+                { x: 224, y: 114, label: `OH`, role: 'hydroxyl', highlight: true }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'hydroxyl' }
+              ]
+            }
+          },
+          {
+            name: `Ácido ciclopentanocarboxílico`,
+            alt: `Grupo –COOH enlazado a un anillo de 5 C`,
+            spec: {
+              viewBox: '0 0 290 165',
+              aria: `Estructura del ácido ciclopentanocarboxílico`,
+              rings: [
+                { cx: 88, cy: 88, r: 42, sides: 5, startDeg: 0, role: 'carbon' }
+              ],
+              nodes: [
+                { x: 130, y: 88, invisible: true },
+                { x: 214, y: 88, label: `COOH`, role: 'hydroxyl', highlight: true }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'hydroxyl' }
+              ]
+            }
+          },
+          {
+            name: `Etanoato de sodio (Sal orgánica)`,
+            alt: `Acetato de sodio · Sustitución del H⁺ por Na⁺`,
+            spec: {
+              viewBox: '0 0 320 165',
+              aria: `Estructura del etanoato de sodio`,
+              nodes: [
+                { x: 48, y: 114, label: `CH₃`, role: 'carbon' },
+                { x: 126, y: 114, label: `C`, role: 'carbonyl', highlight: true },
+                { x: 126, y: 48, label: `O`, role: 'oxygen' },
+                { x: 204, y: 114, label: `O⁻`, role: 'oxygen', highlight: true },
+                { x: 274, y: 114, label: `Na⁺`, role: 'halogen', highlight: true }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'oxygen' },
+                { from: 3, to: 4, order: 1, role: 'halogen', dashed: true }
+              ]
+            }
+          }
+        ]
+      },
+      ester: {
+        title: `Ésteres (R–COOR')`,
+        priority: `Orden IUPAC: 2.º`,
+        suffix: `Sufijo: …-oato de …-ilo`,
+        prefix: `Prefijo: alcoxicarbonil-`,
+        summary: `Se obtienen al sustituir el hidrógeno ácido de un ácido carboxílico por un radical alquilo o arilo (R'). Son responsables de los aromas frutales y florales y se forman mediante esterificación.`,
+        rules: [
+          `Se nombran en dos partes: primero la porción ácida (R–COO–) cambiando -oico por -oato.`,
+          `Después se agrega la preposición «de» y el nombre del radical R' unido al oxígeno, terminado en -ilo (ej. etanoato de metilo).`,
+          `La numeración C1 comienza en el carbono del grupo éster (C=O) hacia la cadena ácida R.`,
+          `Si el éster actúa como sustituyente frente a un ácido carboxílico se utiliza el prefijo alcoxicarbonil-.`
+        ],
+        generalCaption: `Estructura general R–COOR': parte ácida en azul y radical alcohólico R' en ocre.`,
+        generalSpec: {
+          viewBox: '0 0 400 190',
+          aria: `Fórmula general de un éster R-COOR'`,
+          regions: [
+            { x: 26, y: 34, w: 196, h: 128, role: 'carbonyl', caption: `Porción -oato (ácido)` },
+            { x: 234, y: 34, w: 142, h: 128, role: 'ester', caption: `Porción -ilo (alcohol)` }
+          ],
+          nodes: [
+            { x: 70, y: 124, label: `R`, role: 'carbon' },
+            { x: 164, y: 124, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 164, y: 56, label: `O`, role: 'oxygen' },
+            { x: 262, y: 124, label: `O`, role: 'oxygen' },
+            { x: 342, y: 124, label: `R'`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'oxygen' },
+            { from: 3, to: 4, order: 1, role: 'ester' }
+          ]
+        },
+        examples: [
+          {
+            name: `Etanoato de metilo (Acetato de metilo)`,
+            alt: `CH₃–COO–CH₃ · Porción ácida de 2 C + metilo`,
+            spec: {
+              viewBox: '0 0 320 165',
+              aria: `Estructura del etanoato de metilo`,
+              nodes: [
+                { x: 46, y: 114, label: `CH₃`, role: 'carbon', num: 2, numPos: 'top' },
+                { x: 126, y: 114, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+                { x: 126, y: 48, label: `O`, role: 'oxygen' },
+                { x: 204, y: 114, label: `O`, role: 'oxygen' },
+                { x: 274, y: 114, label: `CH₃`, role: 'ester', highlight: true }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'oxygen' },
+                { from: 3, to: 4, order: 1, role: 'ester' }
+              ]
+            }
+          },
+          {
+            name: `Butanoato de metilo`,
+            alt: `CH₃–CH₂–CH₂–COO–CH₃ (aroma a piña/manzana)`,
+            spec: {
+              viewBox: '0 0 420 165',
+              aria: `Estructura del butanoato de metilo`,
+              nodes: [
+                { x: 42, y: 114, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+                { x: 108, y: 114, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+                { x: 174, y: 114, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+                { x: 242, y: 114, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+                { x: 242, y: 48, label: `O`, role: 'oxygen' },
+                { x: 312, y: 114, label: `O`, role: 'oxygen' },
+                { x: 380, y: 114, label: `CH₃`, role: 'ester', highlight: true }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 1, role: 'carbon' },
+                { from: 2, to: 3, order: 1, role: 'carbon' },
+                { from: 3, to: 4, order: 2, role: 'carbonyl' },
+                { from: 3, to: 5, order: 1, role: 'oxygen' },
+                { from: 5, to: 6, order: 1, role: 'ester' }
+              ]
+            }
+          },
+          {
+            name: `Esterificación: Etanoato de etilo`,
+            alt: `Ácido etanoico + Etanol ⇌ Etanoato de etilo + H₂O`,
+            spec: {
+              viewBox: '0 0 520 165',
+              aria: `Reacción de esterificación entre ácido etanoico y etanol para formar etanoato de etilo y agua`,
+              nodes: [
+                { x: 56, y: 96, label: `CH₃COOH`, role: 'carbonyl', small: true, highlight: true },
+                { x: 170, y: 96, label: `HOCH₂CH₃`, role: 'ester', small: true, highlight: true },
+                { x: 326, y: 96, label: `CH₃COOCH₂CH₃`, role: 'hydroxyl', small: true, highlight: true },
+                { x: 472, y: 96, label: `H₂O`, role: 'oxygen', small: true }
+              ],
+              bonds: [],
+              extras: [
+                { type: 'text', x: 112, y: 100, text: `+`, role: 'carbon', size: 16, mono: true },
+                { type: 'text', x: 236, y: 100, text: `⇌`, role: 'hydroxyl', size: 18, mono: true },
+                { type: 'text', x: 236, y: 74, text: `H⁺`, role: 'oxygen', size: 12, mono: true },
+                { type: 'text', x: 424, y: 100, text: `+`, role: 'carbon', size: 16, mono: true }
+              ]
+            }
+          }
+        ]
+      }
+    };
+
+    function selectFamily(key) {
+      const fam = FAMILIES[key];
+      if (!fam) return;
+
+      ['aldehyde', 'ketone', 'acid', 'ester'].forEach((k) => {
+        const btn = document.getElementById(`fam-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+
+      const titleEl = document.getElementById('family-title');
+      const sumEl = document.getElementById('family-summary');
+      const prioEl = document.getElementById('family-priority-badge');
+      const sufEl = document.getElementById('family-suffix-badge');
+      const preEl = document.getElementById('family-prefix-badge');
+      const capEl = document.getElementById('family-general-caption');
+      const rulesEl = document.getElementById('family-rules');
+      const exGrid = document.getElementById('family-examples-grid');
+
+      if (titleEl) titleEl.textContent = fam.title;
+      if (sumEl) sumEl.textContent = fam.summary;
+      if (prioEl) prioEl.textContent = fam.priority;
+      if (sufEl) sufEl.textContent = fam.suffix;
+      if (preEl) preEl.textContent = fam.prefix;
+      if (capEl) capEl.textContent = fam.generalCaption;
+
+      renderMoleculeSpec('family-general-svg', fam.generalSpec);
+
+      if (rulesEl) {
+        rulesEl.innerHTML = '';
+        fam.rules.forEach((r) => {
+          const li = document.createElement('li');
+          li.textContent = r;
+          rulesEl.appendChild(li);
+        });
+      }
+
+      if (exGrid) {
+        exGrid.innerHTML = '';
+        fam.examples.forEach((ex, idx) => {
+          const card = document.createElement('div');
+          card.className = 'example-tile';
+          const stageId = `fam-ex-svg-${key}-${idx}`;
+          card.innerHTML = `<div class="svg-stage" id="${stageId}"></div><div><div class="example-name">${ex.name}</div><div class="example-alt">${ex.alt}</div></div>`;
+          exGrid.appendChild(card);
+          renderMoleculeSpec(stageId, ex.spec);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 4. SECCIÓN 3: JERARQUÍA IUPAC POLIFUNCIONAL Y SIMULADOR DE PARES
+    // =========================================================================
+    const PRIORITY_ROWS = [
+      { order: `1.º`, key: 'acid', cat: 'iiib oxy', fn: `Ácido carboxílico`, group: `–COOH`, suffix: `Ácido …-oico (-carboxílico)`, prefix: `carboxi-` },
+      { order: `2.º`, key: 'ester', cat: 'iiib oxy', fn: `Éster (y sales)`, group: `–COOR' (–COOM)`, suffix: `…-oato de …-ilo (…-ato de M)`, prefix: `alcoxicarbonil-` },
+      { order: `3.º`, key: 'acyl', cat: 'oxy', fn: `Haluro de acilo`, group: `–CO–X (X = halógeno)`, suffix: `Haluro de …-ilo`, prefix: `haloformil-` },
+      { order: `4.º`, key: 'amide', cat: 'nitro oxy', fn: `Amida`, group: `–CONH₂`, suffix: `…-amida (-carboxamida)`, prefix: `carbamoil-` },
+      { order: `5.º`, key: 'nitrile', cat: 'nitro', fn: `Nitrilo`, group: `–C≡N`, suffix: `…-nitrilo (-carbonitrilo)`, prefix: `ciano-` },
+      { order: `6.º`, key: 'aldehyde', cat: 'iiib oxy', fn: `Aldehído`, group: `–CHO`, suffix: `…-al (-carbaldehído)`, prefix: `formil- (u oxo-)` },
+      { order: `7.º`, key: 'ketone', cat: 'iiib oxy', fn: `Cetona`, group: `–CO–`, suffix: `…-ona`, prefix: `oxo-` },
+      { order: `8.º`, key: 'alcohol', cat: 'oxy', fn: `Alcohol (y Fenol)`, group: `–OH`, suffix: `…-ol`, prefix: `hidroxi-` },
+      { order: `9.º`, key: 'amine', cat: 'nitro', fn: `Amina`, group: `–NH₂`, suffix: `…-amina`, prefix: `amino-` },
+      { order: `10.º`, key: 'ether', cat: 'oxy', fn: `Éter`, group: `–O–R'`, suffix: `…-il…-iléter (R–oxi–R')`, prefix: `alcoxi-` },
+      { order: `11.º`, key: 'alkene', cat: 'unsat', fn: `Insaturaciones (Alqueno / Alquino)`, group: `C=C / C≡C`, suffix: `…-eno / …-ino`, prefix: `alquenil- / alquinil-` },
+      { order: `—`, key: 'halide', cat: 'sub', fn: `Haluros, Nitroderivados y Radicales`, group: `–F, –Cl, –Br, –I, –NO₂, –R`, suffix: `Nunca como sufijo principal`, prefix: `fluoro-, cloro-, bromo-, nitro-, alquil-` }
+    ];
+
+    const POLY_ORDER = ['acid', 'ester', 'nitrile', 'aldehyde', 'ketone', 'alcohol', 'amine', 'alkene'];
+    const POLY_META = {
+      acid: { name: `Ácido carboxílico`, order: `1.º`, suffix: `ácido …-oico`, prefix: `carboxi-` },
+      ester: { name: `Éster`, order: `2.º`, suffix: `…-oato de …-ilo`, prefix: `alcoxicarbonil-` },
+      nitrile: { name: `Nitrilo`, order: `5.º`, suffix: `…-nitrilo`, prefix: `ciano-` },
+      aldehyde: { name: `Aldehído`, order: `6.º`, suffix: `…-al`, prefix: `formil-` },
+      ketone: { name: `Cetona`, order: `7.º`, suffix: `…-ona`, prefix: `oxo-` },
+      alcohol: { name: `Alcohol`, order: `8.º`, suffix: `…-ol`, prefix: `hidroxi-` },
+      amine: { name: `Amina`, order: `9.º`, suffix: `…-amina`, prefix: `amino-` },
+      alkene: { name: `Alqueno`, order: `11.º`, suffix: `…-eno`, prefix: `-en- (en cadena)` }
+    };
+
+    const POLY_EXAMPLES = {
+      'acid+ester': {
+        name: `ácido 3-(metoxicarbonil)propanoico`,
+        explain: `El ácido carboxílico (1.º) supera al éster (2.º). El grupo –COOCH₃ pasa a nombrarse como sustituyente mediante el prefijo metoxicarbonil- en C3.`,
+        spec: {
+          viewBox: '0 0 420 185', aria: `Ácido 3-(metoxicarbonil)propanoico`,
+          nodes: [
+            { x: 48, y: 120, label: `CH₃OOC`, role: 'ester', small: true, highlight: true },
+            { x: 146, y: 120, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 222, y: 120, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 300, y: 120, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 300, y: 54, label: `O`, role: 'oxygen' },
+            { x: 372, y: 120, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'ester' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'acid+nitrile': {
+        name: `ácido 2-cianopropanoico`,
+        explain: `El ácido carboxílico (1.º) tiene preferencia sobre el nitrilo (5.º). El grupo –C≡N se numera en C2 y se nombra con el prefijo ciano-.`,
+        spec: {
+          viewBox: '0 0 380 195', aria: `Ácido 2-cianopropanoico`,
+          nodes: [
+            { x: 54, y: 74, label: `CH₃`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 148, y: 74, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 148, y: 152, label: `C≡N`, role: 'nitrogen', highlight: true },
+            { x: 244, y: 74, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 244, y: 24, label: `O`, role: 'oxygen' },
+            { x: 324, y: 74, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'nitrogen' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'acid+aldehyde': {
+        name: `ácido 2-formilbutanoico`,
+        explain: `El ácido carboxílico (1.º) domina sobre el aldehído (6.º). Cuando el grupo –CHO aparece como ramificación sobre la cadena principal, toma el prefijo formil-.`,
+        spec: {
+          viewBox: '0 0 430 195', aria: `Ácido 2-formilbutanoico`,
+          nodes: [
+            { x: 46, y: 76, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 122, y: 76, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 204, y: 76, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 204, y: 152, label: `CHO`, role: 'ester', highlight: true },
+            { x: 292, y: 76, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 292, y: 26, label: `O`, role: 'oxygen' },
+            { x: 372, y: 76, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'ester' },
+            { from: 2, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 2, role: 'carbonyl' },
+            { from: 4, to: 6, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'acid+ketone': {
+        name: `ácido 3-oxobutanoico`,
+        explain: `El ácido carboxílico (1.º) manda y fija C1 en el –COOH. La cetona (7.º) en C3 se nombra con el prefijo oxo-.`,
+        spec: {
+          viewBox: '0 0 410 185', aria: `Ácido 3-oxobutanoico`,
+          nodes: [
+            { x: 48, y: 118, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 126, y: 118, label: `C`, role: 'ester', highlight: true, num: 3, numPos: 'bottom' },
+            { x: 126, y: 52, label: `O`, role: 'oxygen' },
+            { x: 206, y: 118, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 286, y: 118, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 286, y: 52, label: `O`, role: 'oxygen' },
+            { x: 360, y: 118, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 2, role: 'carbonyl' },
+            { from: 4, to: 6, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'acid+alcohol': {
+        name: `ácido 2-hidroxihexanoico`,
+        explain: `El ácido carboxílico (1.º) tiene prioridad sobre el alcohol (8.º). El grupo –OH en C2 se convierte en el sustituyente hidroxi-.`,
+        spec: {
+          viewBox: '0 0 460 190', aria: `Ácido 2-hidroxihexanoico`,
+          nodes: [
+            { x: 38, y: 80, label: `CH₃`, role: 'carbon', num: 6, numPos: 'top' },
+            { x: 102, y: 80, label: `CH₂`, role: 'carbon', num: 5, numPos: 'top' },
+            { x: 166, y: 80, label: `CH₂`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 230, y: 80, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 294, y: 80, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 294, y: 152, label: `OH`, role: 'ester', highlight: true },
+            { x: 362, y: 80, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 362, y: 26, label: `O`, role: 'oxygen' },
+            { x: 424, y: 80, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 1, role: 'ester' },
+            { from: 4, to: 6, order: 1, role: 'carbon' },
+            { from: 6, to: 7, order: 2, role: 'carbonyl' },
+            { from: 6, to: 8, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'acid+amine': {
+        name: `ácido 2-aminopropanoico (Alanina)`,
+        explain: `El ácido carboxílico (1.º) prima sobre la amina (9.º). El grupo –NH₂ en C2 se nombra con el prefijo amino-.`,
+        spec: {
+          viewBox: '0 0 380 190', aria: `Ácido 2-aminopropanoico`,
+          nodes: [
+            { x: 54, y: 76, label: `CH₃`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 146, y: 76, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 146, y: 150, label: `NH₂`, role: 'nitrogen', highlight: true },
+            { x: 242, y: 76, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 242, y: 24, label: `O`, role: 'oxygen' },
+            { x: 320, y: 76, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'nitrogen' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'acid+alkene': {
+        name: `ácido but-2-enoico`,
+        explain: `El ácido carboxílico (1.º) fija C1 en el extremo –COOH. El doble enlace C=C (11.º) se integra entre la raíz y el sufijo principal como -2-enoico.`,
+        spec: {
+          viewBox: '0 0 390 175', aria: `Ácido but-2-enoico`,
+          nodes: [
+            { x: 46, y: 112, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 126, y: 112, label: `CH`, role: 'ester', highlight: true, num: 3, numPos: 'top' },
+            { x: 206, y: 112, label: `CH`, role: 'ester', highlight: true, num: 2, numPos: 'top' },
+            { x: 286, y: 112, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 286, y: 48, label: `O`, role: 'oxygen' },
+            { x: 356, y: 112, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 2, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'ester+nitrile': {
+        name: `2-cianopropanoato de metilo`,
+        explain: `El éster (2.º) supera al nitrilo (5.º). Se mantiene la terminación -oato de metilo y el grupo –C≡N en C2 se antepone como ciano-.`,
+        spec: {
+          viewBox: '0 0 400 190', aria: `2-cianopropanoato de metilo`,
+          nodes: [
+            { x: 48, y: 76, label: `CH₃`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 130, y: 76, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 130, y: 150, label: `C≡N`, role: 'nitrogen', highlight: true },
+            { x: 214, y: 76, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 214, y: 24, label: `O`, role: 'oxygen' },
+            { x: 286, y: 76, label: `O`, role: 'oxygen' },
+            { x: 356, y: 76, label: `CH₃`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'nitrogen' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'oxygen' },
+            { from: 5, to: 6, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      'ester+aldehyde': {
+        name: `2-formilbutanoato de metilo`,
+        explain: `El éster (2.º) tiene prioridad sobre el aldehído (6.º). La función principal es el éster (-oato de metilo) y la ramificación –CHO en C2 se nombra formil-.`,
+        spec: {
+          viewBox: '0 0 430 190', aria: `2-formilbutanoato de metilo`,
+          nodes: [
+            { x: 42, y: 76, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 110, y: 76, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 180, y: 76, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 180, y: 150, label: `CHO`, role: 'ester', highlight: true },
+            { x: 254, y: 76, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 254, y: 24, label: `O`, role: 'oxygen' },
+            { x: 324, y: 76, label: `O`, role: 'oxygen' },
+            { x: 390, y: 76, label: `CH₃`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'ester' },
+            { from: 2, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 2, role: 'carbonyl' },
+            { from: 4, to: 6, order: 1, role: 'oxygen' },
+            { from: 6, to: 7, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      'ester+ketone': {
+        name: `3-oxobutanoato de etilo`,
+        explain: `El éster (2.º) manda sobre la cetona (7.º). El carbonilo cetónico en C3 se nombra con el prefijo oxo- delante de butanoato de etilo.`,
+        spec: {
+          viewBox: '0 0 430 185', aria: `3-oxobutanoato de etilo`,
+          nodes: [
+            { x: 42, y: 116, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 112, y: 116, label: `C`, role: 'ester', highlight: true, num: 3, numPos: 'bottom' },
+            { x: 112, y: 50, label: `O`, role: 'oxygen' },
+            { x: 182, y: 116, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 254, y: 116, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 254, y: 50, label: `O`, role: 'oxygen' },
+            { x: 320, y: 116, label: `O`, role: 'oxygen' },
+            { x: 388, y: 116, label: `C₂H₅`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 2, role: 'carbonyl' },
+            { from: 4, to: 6, order: 1, role: 'oxygen' },
+            { from: 6, to: 7, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      'ester+alcohol': {
+        name: `3-hidroxibutanoato de metilo`,
+        explain: `El éster (2.º) tiene jerarquía superior al alcohol (8.º). El grupo –OH en C3 se nombra con el prefijo hidroxi-.`,
+        spec: {
+          viewBox: '0 0 430 190', aria: `3-hidroxibutanoato de metilo`,
+          nodes: [
+            { x: 42, y: 76, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 114, y: 76, label: `CH`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 114, y: 150, label: `OH`, role: 'ester', highlight: true },
+            { x: 186, y: 76, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 258, y: 76, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 258, y: 24, label: `O`, role: 'oxygen' },
+            { x: 326, y: 76, label: `O`, role: 'oxygen' },
+            { x: 392, y: 76, label: `CH₃`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 2, role: 'carbonyl' },
+            { from: 4, to: 6, order: 1, role: 'oxygen' },
+            { from: 6, to: 7, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      'ester+amine': {
+        name: `2-aminopropanoato de metilo`,
+        explain: `El éster (2.º) supera a la amina (9.º). El sustituyente –NH₂ en C2 adopta el prefijo amino-.`,
+        spec: {
+          viewBox: '0 0 400 190', aria: `2-aminopropanoato de metilo`,
+          nodes: [
+            { x: 48, y: 76, label: `CH₃`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 130, y: 76, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 130, y: 150, label: `NH₂`, role: 'nitrogen', highlight: true },
+            { x: 214, y: 76, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 214, y: 24, label: `O`, role: 'oxygen' },
+            { x: 286, y: 76, label: `O`, role: 'oxygen' },
+            { x: 356, y: 76, label: `CH₃`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'nitrogen' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'oxygen' },
+            { from: 5, to: 6, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      'ester+alkene': {
+        name: `but-2-enoato de metilo`,
+        explain: `El éster (2.º) fija C1 y el sufijo -oato de metilo. El doble enlace (11.º) entre C2 y C3 se indica en la raíz como -2-en-.`,
+        spec: {
+          viewBox: '0 0 410 175', aria: `But-2-enoato de metilo`,
+          nodes: [
+            { x: 44, y: 112, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 118, y: 112, label: `CH`, role: 'ester', highlight: true, num: 3, numPos: 'top' },
+            { x: 192, y: 112, label: `CH`, role: 'ester', highlight: true, num: 2, numPos: 'top' },
+            { x: 264, y: 112, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+            { x: 264, y: 48, label: `O`, role: 'oxygen' },
+            { x: 326, y: 112, label: `O`, role: 'oxygen' },
+            { x: 382, y: 112, label: `CH₃`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 2, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'oxygen' },
+            { from: 5, to: 6, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      'nitrile+aldehyde': {
+        name: `2-formilbutanonitrilo`,
+        explain: `El nitrilo (5.º) supera al aldehído (6.º). El carbono de –C≡N es C1 y la ramificación –CHO en C2 se nombra con el prefijo formil-.`,
+        spec: {
+          viewBox: '0 0 380 185', aria: `2-formilbutanonitrilo`,
+          nodes: [
+            { x: 50, y: 74, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 130, y: 74, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 214, y: 74, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 214, y: 148, label: `CHO`, role: 'ester', highlight: true },
+            { x: 312, y: 74, label: `C≡N`, role: 'nitrogen', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'ester' },
+            { from: 2, to: 4, order: 1, role: 'nitrogen' }
+          ]
+        }
+      },
+      'nitrile+ketone': {
+        name: `3-oxobutanonitrilo`,
+        explain: `El nitrilo (5.º) tiene preferencia sobre la cetona (7.º). Se numera desde el grupo –C≡N (C1) y el carbonilo en C3 pasa a ser oxo-.`,
+        spec: {
+          viewBox: '0 0 360 175', aria: `3-oxobutanonitrilo`,
+          nodes: [
+            { x: 48, y: 114, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 132, y: 114, label: `C`, role: 'ester', highlight: true, num: 3, numPos: 'bottom' },
+            { x: 132, y: 48, label: `O`, role: 'oxygen' },
+            { x: 216, y: 114, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 304, y: 114, label: `C≡N`, role: 'nitrogen', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'nitrogen' }
+          ]
+        }
+      },
+      'nitrile+alcohol': {
+        name: `3-hidroxibutanonitrilo`,
+        explain: `El nitrilo (5.º) supera al alcohol (8.º). El grupo –OH en C3 se nombra con el prefijo hidroxi-.`,
+        spec: {
+          viewBox: '0 0 360 185', aria: `3-hidroxibutanonitrilo`,
+          nodes: [
+            { x: 48, y: 74, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 132, y: 74, label: `CH`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 132, y: 148, label: `OH`, role: 'ester', highlight: true },
+            { x: 216, y: 74, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 304, y: 74, label: `C≡N`, role: 'nitrogen', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'nitrogen' }
+          ]
+        }
+      },
+      'nitrile+amine': {
+        name: `2-aminopropanonitrilo`,
+        explain: `El nitrilo (5.º) manda sobre la amina (9.º). El sustituyente –NH₂ en C2 lleva el prefijo amino-.`,
+        spec: {
+          viewBox: '0 0 320 185', aria: `2-aminopropanonitrilo`,
+          nodes: [
+            { x: 56, y: 74, label: `CH₃`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 152, y: 74, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 152, y: 148, label: `NH₂`, role: 'ester', highlight: true },
+            { x: 256, y: 74, label: `C≡N`, role: 'nitrogen', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'nitrogen' }
+          ]
+        }
+      },
+      'nitrile+alkene': {
+        name: `but-2-enonitrilo`,
+        explain: `El nitrilo (5.º) fija C1 en –C≡N y el doble enlace en C2–C3 se integra como -2-en- antes de -nitrilo.`,
+        spec: {
+          viewBox: '0 0 360 165', aria: `But-2-enonitrilo`,
+          nodes: [
+            { x: 48, y: 96, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 132, y: 96, label: `CH`, role: 'ester', highlight: true, num: 3, numPos: 'top' },
+            { x: 216, y: 96, label: `CH`, role: 'ester', highlight: true, num: 2, numPos: 'top' },
+            { x: 304, y: 96, label: `C≡N`, role: 'nitrogen', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 2, to: 3, order: 1, role: 'nitrogen' }
+          ]
+        }
+      },
+      'aldehyde+ketone': {
+        name: `3-oxobutanal`,
+        explain: `Regla clave del Bloque III.B: el aldehído (6.º) tiene preferencia sobre la cetona (7.º). Se numera desde –CHO (C1) y la cetona en C3 se nombra con el prefijo oxo-.`,
+        spec: {
+          viewBox: '0 0 360 175', aria: `3-oxobutanal`,
+          nodes: [
+            { x: 48, y: 114, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 132, y: 114, label: `C`, role: 'ester', highlight: true, num: 3, numPos: 'bottom' },
+            { x: 132, y: 48, label: `O`, role: 'oxygen' },
+            { x: 216, y: 114, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 302, y: 114, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbonyl' }
+          ]
+        }
+      },
+      'aldehyde+alcohol': {
+        name: `3-hidroxibutanal`,
+        explain: `El aldehído (6.º) supera al alcohol (8.º). El –CHO define C1 y la terminación -al; el –OH en C3 pasa a prefijo hidroxi-.`,
+        spec: {
+          viewBox: '0 0 360 185', aria: `3-hidroxibutanal`,
+          nodes: [
+            { x: 48, y: 74, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 132, y: 74, label: `CH`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 132, y: 148, label: `OH`, role: 'ester', highlight: true },
+            { x: 216, y: 74, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 302, y: 74, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbonyl' }
+          ]
+        }
+      },
+      'aldehyde+amine': {
+        name: `3-aminopropanal`,
+        explain: `El aldehído (6.º) manda sobre la amina (9.º). El grupo –NH₂ en C3 se nombra con el prefijo amino-.`,
+        spec: {
+          viewBox: '0 0 310 175', aria: `3-aminopropanal`,
+          nodes: [
+            { x: 48, y: 102, label: `NH₂`, role: 'nitrogen', highlight: true },
+            { x: 128, y: 102, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 204, y: 102, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 278, y: 102, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'nitrogen' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'carbonyl' }
+          ]
+        }
+      },
+      'aldehyde+alkene': {
+        name: `but-2-enal`,
+        explain: `El aldehído (6.º) fija C1 en –CHO y el sufijo -al; el doble enlace C=C (11.º) entre C2 y C3 se incorpora como -2-en-.`,
+        spec: {
+          viewBox: '0 0 360 165', aria: `But-2-enal`,
+          nodes: [
+            { x: 48, y: 96, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 132, y: 96, label: `CH`, role: 'ester', highlight: true, num: 3, numPos: 'top' },
+            { x: 216, y: 96, label: `CH`, role: 'ester', highlight: true, num: 2, numPos: 'top' },
+            { x: 302, y: 96, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 2, to: 3, order: 1, role: 'carbonyl' }
+          ]
+        }
+      },
+      'ketone+alcohol': {
+        name: `3-hidroxipentan-2-ona`,
+        explain: `La cetona (7.º) tiene mayor prioridad que el alcohol (8.º). Se numera por la izquierda para dar C2 al grupo –CO–; el grupo –OH en C3 se nombra hidroxi-.`,
+        spec: {
+          viewBox: '0 0 420 190', aria: `3-hidroxipentan-2-ona`,
+          nodes: [
+            { x: 44, y: 100, label: `CH₃`, role: 'carbon', num: 1, numPos: 'top' },
+            { x: 122, y: 100, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+            { x: 122, y: 38, label: `O`, role: 'oxygen' },
+            { x: 204, y: 100, label: `CH`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 204, y: 162, label: `OH`, role: 'ester', highlight: true },
+            { x: 288, y: 100, label: `CH₂`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 372, y: 100, label: `CH₃`, role: 'carbon', num: 5, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'ester' },
+            { from: 3, to: 5, order: 1, role: 'carbon' },
+            { from: 5, to: 6, order: 1, role: 'carbon' }
+          ]
+        }
+      },
+      'ketone+amine': {
+        name: `4-aminobutan-2-ona`,
+        explain: `La cetona (7.º) supera a la amina (9.º). El carbonilo recibe el localizador 2 y el grupo –NH₂ en C4 actúa como prefijo amino-.`,
+        spec: {
+          viewBox: '0 0 380 175', aria: `4-aminobutan-2-ona`,
+          nodes: [
+            { x: 46, y: 114, label: `CH₃`, role: 'carbon', num: 1, numPos: 'top' },
+            { x: 126, y: 114, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+            { x: 126, y: 48, label: `O`, role: 'oxygen' },
+            { x: 206, y: 114, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 282, y: 114, label: `CH₂`, role: 'carbon', num: 4, numPos: 'top' },
+            { x: 344, y: 114, label: `NH₂`, role: 'nitrogen', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 1, role: 'nitrogen' }
+          ]
+        }
+      },
+      'ketone+alkene': {
+        name: `pent-4-en-2-ona`,
+        explain: `La cetona (7.º) tiene prioridad frente al alqueno (11.º), por lo que se numera desde el extremo que da C2 al carbonilo y el doble enlace queda en C4–C5.`,
+        spec: {
+          viewBox: '0 0 400 175', aria: `Pent-4-en-2-ona`,
+          nodes: [
+            { x: 44, y: 114, label: `CH₃`, role: 'carbon', num: 1, numPos: 'top' },
+            { x: 120, y: 114, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+            { x: 120, y: 48, label: `O`, role: 'oxygen' },
+            { x: 196, y: 114, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+            { x: 274, y: 114, label: `CH`, role: 'ester', highlight: true, num: 4, numPos: 'top' },
+            { x: 356, y: 114, label: `CH₂`, role: 'ester', highlight: true, num: 5, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 2, role: 'ester' }
+          ]
+        }
+      },
+      'alcohol+amine': {
+        name: `2-aminoetan-1-ol`,
+        explain: `El alcohol (8.º) supera a la amina (9.º). El carbono unido al –OH es C1 (sufijo -ol) y el grupo –NH₂ en C2 se nombra amino-.`,
+        spec: {
+          viewBox: '0 0 320 165', aria: `2-aminoetan-1-ol`,
+          nodes: [
+            { x: 52, y: 92, label: `H₂N`, role: 'nitrogen', highlight: true },
+            { x: 130, y: 92, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 210, y: 92, label: `CH₂`, role: 'carbon', num: 1, numPos: 'top' },
+            { x: 278, y: 92, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'nitrogen' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'alcohol+alkene': {
+        name: `prop-2-en-1-ol`,
+        explain: `El alcohol (8.º) supera al alqueno (11.º), por lo que C1 corresponde al carbono con –OH y el doble enlace queda entre C2 y C3.`,
+        spec: {
+          viewBox: '0 0 320 165', aria: `Prop-2-en-1-ol`,
+          nodes: [
+            { x: 48, y: 92, label: `CH₂`, role: 'ester', highlight: true, num: 3, numPos: 'top' },
+            { x: 132, y: 92, label: `CH`, role: 'ester', highlight: true, num: 2, numPos: 'top' },
+            { x: 214, y: 92, label: `CH₂`, role: 'carbon', num: 1, numPos: 'top' },
+            { x: 280, y: 92, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 2, role: 'ester' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      'amine+alkene': {
+        name: `prop-2-en-1-amina`,
+        explain: `La amina (9.º) supera al alqueno (11.º). El grupo –NH₂ fija C1 y el doble enlace C=C se ubica entre C2 y C3.`,
+        spec: {
+          viewBox: '0 0 320 165', aria: `Prop-2-en-1-amina`,
+          nodes: [
+            { x: 48, y: 92, label: `CH₂`, role: 'ester', highlight: true, num: 3, numPos: 'top' },
+            { x: 132, y: 92, label: `CH`, role: 'ester', highlight: true, num: 2, numPos: 'top' },
+            { x: 214, y: 92, label: `CH₂`, role: 'carbon', num: 1, numPos: 'top' },
+            { x: 282, y: 92, label: `NH₂`, role: 'nitrogen', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 2, role: 'ester' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 1, role: 'nitrogen' }
+          ]
+        }
+      }
+    };
+
+    let currentTableFilter = 'all';
+
+    function renderPriorityTable(filterKey, selA, selB) {
+      const tbody = document.getElementById('priority-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      PRIORITY_ROWS.forEach((row) => {
+        if (filterKey !== 'all' && row.cat.indexOf(filterKey) === -1) return;
+        const tr = document.createElement('tr');
+        if (row.key === selA) {
+          tr.className = 'is-selected-a';
+        } else if (row.key === selB) {
+          tr.className = 'is-selected-b';
+        } else if (row.cat.indexOf('iiib') !== -1) {
+          tr.className = 'is-block-iiib';
+        }
+        tr.innerHTML = `<td class="mono"><strong>${row.order}</strong></td><td><strong>${row.fn}</strong></td><td class="mono">${row.group}</td><td>${row.suffix}</td><td class="mono">${row.prefix}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterPriorityTable(filterKey) {
+      currentTableFilter = filterKey;
+      ['all', 'iiib', 'oxy', 'nitro'].forEach((k) => {
+        const btn = document.getElementById(`tbl-filter-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === filterKey);
+      });
+      const selA = document.getElementById('poly-func-a');
+      const selB = document.getElementById('poly-func-b');
+      renderPriorityTable(filterKey, selA ? selA.value : '', selB ? selB.value : '');
+    }
+
+    function updatePolyLab() {
+      const selA = document.getElementById('poly-func-a');
+      const selB = document.getElementById('poly-func-b');
+      if (!selA || !selB) return;
+
+      const a = selA.value;
+      const b = selB.value;
+      const badgesEl = document.getElementById('poly-result-badges');
+      const nameEl = document.getElementById('poly-example-name');
+      const expEl = document.getElementById('poly-explanation');
+
+      renderPriorityTable(currentTableFilter, a, b);
+
+      if (a === b) {
+        if (badgesEl) {
+          badgesEl.innerHTML = `<span class="tag tag-leaf">Misma función: ${POLY_META[a].name}</span>`;
+        }
+        if (nameEl) nameEl.textContent = `Compuesto homofuncional múltiple (di- / tri-)`;
+        if (expEl) {
+          expEl.textContent = `Cuando el mismo grupo funcional aparece dos o más veces en la molécula, se utilizan los multiplicadores di-, tri-, tetra- junto con el sufijo «${POLY_META[a].suffix}». Selecciona dos grupos distintos para comparar jerarquías.`;
+        }
+        renderMoleculeSpec('poly-svg-stage', {
+          viewBox: '0 0 340 165',
+          aria: `Ejemplo de grupo repetido, ácido 1,2,3-propanotricarboxílico`,
+          nodes: [
+            { x: 64, y: 74, label: `HOOC–CH₂`, role: 'hydroxyl', small: true },
+            { x: 170, y: 74, label: `CH`, role: 'carbon', num: 2, numPos: 'top' },
+            { x: 170, y: 144, label: `COOH`, role: 'hydroxyl', highlight: true },
+            { x: 276, y: 74, label: `CH₂–COOH`, role: 'hydroxyl', small: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'hydroxyl' },
+            { from: 1, to: 3, order: 1, role: 'carbon' }
+          ]
+        });
+        return;
+      }
+
+      const idxA = POLY_ORDER.indexOf(a);
+      const idxB = POLY_ORDER.indexOf(b);
+      const winnerKey = idxA < idxB ? a : b;
+      const loserKey = idxA < idxB ? b : a;
+      const pairKey = `${winnerKey}+${loserKey}`;
+      const ex = POLY_EXAMPLES[pairKey];
+
+      if (badgesEl) {
+        badgesEl.innerHTML = `<span class="tag tag-leaf">Principal (${POLY_META[winnerKey].order}): ${POLY_META[winnerKey].name} → ${POLY_META[winnerKey].suffix}</span><span class="tag">Sustituyente (${POLY_META[loserKey].order}): ${POLY_META[loserKey].name} → ${POLY_META[loserKey].prefix}</span>`;
+      }
+      if (ex) {
+        if (nameEl) nameEl.textContent = `Ejemplo modelo: ${ex.name}`;
+        if (expEl) expEl.textContent = ex.explain;
+        renderMoleculeSpec('poly-svg-stage', ex.spec);
+      }
+    }
+
+    // =========================================================================
+    // 5. SECCIÓN 4: EJERCICIOS BIDIRECCIONALES PASO A PASO
+    // =========================================================================
+    const BI_EXERCISES = {
+      A: [
+        {
+          id: 'a1',
+          family: `Aldehído halogenado`,
+          prompt: `Formular: 3-bromopropanal`,
+          finalBanner: `Fórmula final: Br–CH₂–CH₂–CHO`,
+          steps: [
+            { title: `Paso 1 · Cadena base y grupo principal`, text: `La raíz «prop-» indica 3 carbonos y el sufijo «-al» señala un aldehído en el carbono C1 (extremo derecho).` },
+            { title: `Paso 2 · Ubicación de sustituyentes`, text: `En el localizador 3 (extremo izquierdo) enlazamos un átomo de bromo (–Br).` },
+            { title: `Paso 3 · Saturación con hidrógenos (Tetravalencia)`, text: `Completamos los 4 enlaces por carbono: C3 recibe 2 H (–CH₂–), C2 recibe 2 H (–CH₂–) y C1 ya tiene –CHO.` }
+          ],
+          getSpec: (step) => {
+            if (step === 1) {
+              return {
+                viewBox: '0 0 360 165', aria: `Paso 1 de 3-bromopropanal`,
+                nodes: [
+                  { x: 118, y: 100, label: `C`, role: 'carbon', num: 3, numPos: 'top' },
+                  { x: 204, y: 100, label: `C`, role: 'carbon', num: 2, numPos: 'top' },
+                  { x: 290, y: 100, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+                ],
+                bonds: [
+                  { from: 0, to: 1, order: 1, role: 'carbon' },
+                  { from: 1, to: 2, order: 1, role: 'carbonyl' }
+                ]
+              };
+            }
+            if (step === 2) {
+              return {
+                viewBox: '0 0 360 165', aria: `Paso 2 de 3-bromopropanal`,
+                nodes: [
+                  { x: 46, y: 100, label: `Br`, role: 'halogen', highlight: true },
+                  { x: 118, y: 100, label: `C`, role: 'carbon', num: 3, numPos: 'top' },
+                  { x: 204, y: 100, label: `C`, role: 'carbon', num: 2, numPos: 'top' },
+                  { x: 290, y: 100, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+                ],
+                bonds: [
+                  { from: 0, to: 1, order: 1, role: 'halogen' },
+                  { from: 1, to: 2, order: 1, role: 'carbon' },
+                  { from: 2, to: 3, order: 1, role: 'carbonyl' }
+                ]
+              };
+            }
+            return {
+              viewBox: '0 0 360 165', aria: `Fórmula final de 3-bromopropanal`,
+              nodes: [
+                { x: 46, y: 100, label: `Br`, role: 'halogen', highlight: true },
+                { x: 118, y: 100, label: `CH₂`, role: 'carbon', num: 3, numPos: 'top' },
+                { x: 204, y: 100, label: `CH₂`, role: 'carbon', num: 2, numPos: 'top' },
+                { x: 290, y: 100, label: `CHO`, role: 'carbonyl', highlight: true, num: 1, numPos: 'top' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'halogen' },
+                { from: 1, to: 2, order: 1, role: 'carbon' },
+                { from: 2, to: 3, order: 1, role: 'carbonyl' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: Cadena de 3 carbonos con grupo aldehído en C1.`,
+            `Paso 2: Incorporación del sustituyente bromo en C3.`,
+            `Paso 3: Fórmula semidesarrollada saturada con tetravalencia verificada.`
+          ]
+        },
+        {
+          id: 'a2',
+          family: `Cetona halogenada`,
+          prompt: `Formular: 3-clorobutan-2-ona`,
+          finalBanner: `Fórmula final: CH₃–CO–CHCl–CH₃`,
+          steps: [
+            { title: `Paso 1 · Cadena base y carbonilo`, text: `«Butan-2-ona» indica una cadena de 4 carbonos con grupo carbonilo (=O) en C2.` },
+            { title: `Paso 2 · Posición del halógeno`, text: `En el carbono C3 colocamos un átomo de cloro (–Cl).` },
+            { title: `Paso 3 · Saturación con hidrógenos`, text: `C1 y C4 forman 1 enlace → CH₃; C2 ya tiene 4 enlaces (=O y dos C); C3 forma 3 enlaces → CH.` }
+          ],
+          getSpec: (step) => {
+            if (step === 1) {
+              return {
+                viewBox: '0 0 360 190', aria: `Paso 1 de 3-clorobutan-2-ona`,
+                nodes: [
+                  { x: 52, y: 100, label: `C`, role: 'carbon', num: 1, numPos: 'top' },
+                  { x: 136, y: 100, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+                  { x: 136, y: 36, label: `O`, role: 'oxygen' },
+                  { x: 222, y: 100, label: `C`, role: 'carbon', num: 3, numPos: 'top' },
+                  { x: 306, y: 100, label: `C`, role: 'carbon', num: 4, numPos: 'top' }
+                ],
+                bonds: [
+                  { from: 0, to: 1, order: 1, role: 'carbon' },
+                  { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                  { from: 1, to: 3, order: 1, role: 'carbon' },
+                  { from: 3, to: 4, order: 1, role: 'carbon' }
+                ]
+              };
+            }
+            if (step === 2) {
+              return {
+                viewBox: '0 0 360 190', aria: `Paso 2 de 3-clorobutan-2-ona`,
+                nodes: [
+                  { x: 52, y: 100, label: `C`, role: 'carbon', num: 1, numPos: 'top' },
+                  { x: 136, y: 100, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+                  { x: 136, y: 36, label: `O`, role: 'oxygen' },
+                  { x: 222, y: 100, label: `C`, role: 'carbon', num: 3, numPos: 'top' },
+                  { x: 222, y: 162, label: `Cl`, role: 'halogen', highlight: true },
+                  { x: 306, y: 100, label: `C`, role: 'carbon', num: 4, numPos: 'top' }
+                ],
+                bonds: [
+                  { from: 0, to: 1, order: 1, role: 'carbon' },
+                  { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                  { from: 1, to: 3, order: 1, role: 'carbon' },
+                  { from: 3, to: 4, order: 1, role: 'halogen' },
+                  { from: 3, to: 5, order: 1, role: 'carbon' }
+                ]
+              };
+            }
+            return {
+              viewBox: '0 0 360 190', aria: `Fórmula final de 3-clorobutan-2-ona`,
+              nodes: [
+                { x: 52, y: 100, label: `CH₃`, role: 'carbon', num: 1, numPos: 'top' },
+                { x: 136, y: 100, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+                { x: 136, y: 36, label: `O`, role: 'oxygen' },
+                { x: 222, y: 100, label: `CH`, role: 'carbon', num: 3, numPos: 'top' },
+                { x: 222, y: 162, label: `Cl`, role: 'halogen', highlight: true },
+                { x: 306, y: 100, label: `CH₃`, role: 'carbon', num: 4, numPos: 'top' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'carbon' },
+                { from: 3, to: 4, order: 1, role: 'halogen' },
+                { from: 3, to: 5, order: 1, role: 'carbon' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: Cadena de 4 carbonos con carbonilo en posición 2.`,
+            `Paso 2: Sustituyente cloro en el carbono C3.`,
+            `Paso 3: Hidrógenos añadidos en C1, C3 y C4.`
+          ]
+        },
+        {
+          id: 'a3',
+          family: `Ácido polifuncional (Ácido + Alcohol)`,
+          prompt: `Formular: ácido 2-hidroxihexanoico`,
+          finalBanner: `Fórmula final: CH₃–CH₂–CH₂–CH₂–CH(OH)–COOH`,
+          steps: [
+            { title: `Paso 1 · Cadena principal y carboxilo`, text: `«Ácido hexanoico» define una cadena de 6 carbonos encabezada por –COOH en C1.` },
+            { title: `Paso 2 · Grupo secundario hidroxi-`, text: `El prefijo «2-hidroxi» corresponde a un grupo –OH subordinado unido al carbono C2.` },
+            { title: `Paso 3 · Saturación completa`, text: `Saturamos C6 (CH₃), C5–C3 (CH₂) y C2 (CH unido a –OH) manteniendo los 4 enlaces por átomo.` }
+          ],
+          getSpec: (step) => {
+            const baseLabels = step === 3 ? [`CH₃`, `CH₂`, `CH₂`, `CH₂`, `CH`] : [`C`, `C`, `C`, `C`, `C`];
+            const nodes = [
+              { x: 38, y: 84, label: baseLabels[0], role: 'carbon', num: 6, numPos: 'top' },
+              { x: 102, y: 84, label: baseLabels[1], role: 'carbon', num: 5, numPos: 'top' },
+              { x: 166, y: 84, label: baseLabels[2], role: 'carbon', num: 4, numPos: 'top' },
+              { x: 230, y: 84, label: baseLabels[3], role: 'carbon', num: 3, numPos: 'top' },
+              { x: 294, y: 84, label: baseLabels[4], role: 'carbon', num: 2, numPos: 'top' },
+              { x: 364, y: 84, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+              { x: 364, y: 28, label: `O`, role: 'oxygen' },
+              { x: 424, y: 84, label: `OH`, role: 'hydroxyl', highlight: true }
+            ];
+            const bonds = [
+              { from: 0, to: 1, order: 1, role: 'carbon' },
+              { from: 1, to: 2, order: 1, role: 'carbon' },
+              { from: 2, to: 3, order: 1, role: 'carbon' },
+              { from: 3, to: 4, order: 1, role: 'carbon' },
+              { from: 4, to: 5, order: 1, role: 'carbon' },
+              { from: 5, to: 6, order: 2, role: 'carbonyl' },
+              { from: 5, to: 7, order: 1, role: 'hydroxyl' }
+            ];
+            if (step >= 2) {
+              nodes.push({ x: 294, y: 156, label: `OH`, role: 'ester', highlight: true });
+              bonds.push({ from: 4, to: 8, order: 1, role: 'ester' });
+            }
+            return { viewBox: '0 0 460 192', aria: `Construcción paso a paso de ácido 2-hidroxihexanoico`, nodes: nodes, bonds: bonds };
+          },
+          captions: [
+            `Paso 1: Cadena de 6 carbonos con carboxilo principal en C1.`,
+            `Paso 2: Grupo –OH secundario ubicado en C2.`,
+            `Paso 3: Estructura saturada del ácido 2-hidroxihexanoico.`
+          ]
+        },
+        {
+          id: 'a4',
+          family: `Éster diclorado (PAU/EBAU)`,
+          prompt: `Formular: 2,3-dicloropropanoato de etilo`,
+          finalBanner: `Fórmula final: ClCH₂–CHCl–COO–CH₂–CH₃`,
+          steps: [
+            { title: `Paso 1 · Parte ácida y parte alcohólica`, text: `«Propanoato» fija una cadena ácida de 3 carbonos (C1 es el –COO–); «de etilo» enlaza un radical –CH₂CH₃ al oxígeno sencillo.` },
+            { title: `Paso 2 · Sustituyentes dicloro`, text: `«2,3-dicloro» indica un átomo de cloro en C2 y otro átomo de cloro en C3 de la porción ácida.` },
+            { title: `Paso 3 · Saturación con hidrógenos`, text: `C3 tiene dos enlaces (C2 y Cl) → CH₂; C2 tiene tres enlaces → CH; el radical etilo queda –CH₂–CH₃.` }
+          ],
+          getSpec: (step) => {
+            const c3 = step === 3 ? `CH₂` : `C`;
+            const c2 = step === 3 ? `CH` : `C`;
+            const et = step === 3 ? `CH₂CH₃` : `C–C`;
+            const nodes = [
+              { x: 52, y: 84, label: c3, role: 'carbon', num: 3, numPos: 'top' },
+              { x: 138, y: 84, label: c2, role: 'carbon', num: 2, numPos: 'top' },
+              { x: 224, y: 84, label: `C`, role: 'carbonyl', highlight: true, num: 1, numPos: 'bottom' },
+              { x: 224, y: 28, label: `O`, role: 'oxygen' },
+              { x: 300, y: 84, label: `O`, role: 'oxygen' },
+              { x: 386, y: 84, label: et, role: 'ester', highlight: true, small: true }
+            ];
+            const bonds = [
+              { from: 0, to: 1, order: 1, role: 'carbon' },
+              { from: 1, to: 2, order: 1, role: 'carbon' },
+              { from: 2, to: 3, order: 2, role: 'carbonyl' },
+              { from: 2, to: 4, order: 1, role: 'oxygen' },
+              { from: 4, to: 5, order: 1, role: 'ester' }
+            ];
+            if (step >= 2) {
+              nodes.push({ x: 52, y: 156, label: `Cl`, role: 'halogen', highlight: true });
+              nodes.push({ x: 138, y: 156, label: `Cl`, role: 'halogen', highlight: true });
+              bonds.push({ from: 0, to: 6, order: 1, role: 'halogen' });
+              bonds.push({ from: 1, to: 7, order: 1, role: 'halogen' });
+            }
+            return { viewBox: '0 0 445 192', aria: `Construcción paso a paso de 2,3-dicloropropanoato de etilo`, nodes: nodes, bonds: bonds };
+          },
+          captions: [
+            `Paso 1: Esqueleto propanoato (3 C) unido al radical etilo.`,
+            `Paso 2: Cloros en los localizadores 2 y 3.`,
+            `Paso 3: Fórmula semidesarrollada completa.`
+          ]
+        },
+        {
+          id: 'a5',
+          family: `Ácido polifuncional (Ácido + Nitrilo)`,
+          prompt: `Formular: ácido 2-cianopropanoico`,
+          finalBanner: `Fórmula final: CH₃–CH(CN)–COOH`,
+          steps: [
+            { title: `Paso 1 · Cadena propanoica`, text: `El ácido carboxílico (1.º) supera al nitrilo (5.º). La cadena base «propanoico» tiene 3 carbonos numerados desde –COOH (C1).` },
+            { title: `Paso 2 · Prefijo ciano- en C2`, text: `En el carbono C2 enlazamos el grupo nitrilo (–C≡N) como sustituyente.` },
+            { title: `Paso 3 · Saturación con hidrógenos`, text: `C3 recibe 3 H (CH₃) y C2 recibe 1 H (CH) para completar sus cuatro enlaces covalentes.` }
+          ],
+          getSpec: (step) => {
+            const c3 = step === 3 ? `CH₃` : `C`;
+            const c2 = step === 3 ? `CH` : `C`;
+            const nodes = [
+              { x: 56, y: 80, label: c3, role: 'carbon', num: 3, numPos: 'top' },
+              { x: 150, y: 80, label: c2, role: 'carbon', num: 2, numPos: 'top' },
+              { x: 244, y: 80, label: `C`, role: 'hydroxyl', highlight: true, num: 1, numPos: 'bottom' },
+              { x: 244, y: 26, label: `O`, role: 'oxygen' },
+              { x: 324, y: 80, label: `OH`, role: 'hydroxyl', highlight: true }
+            ];
+            const bonds = [
+              { from: 0, to: 1, order: 1, role: 'carbon' },
+              { from: 1, to: 2, order: 1, role: 'carbon' },
+              { from: 2, to: 3, order: 2, role: 'carbonyl' },
+              { from: 2, to: 4, order: 1, role: 'hydroxyl' }
+            ];
+            if (step >= 2) {
+              nodes.push({ x: 150, y: 154, label: `C≡N`, role: 'nitrogen', highlight: true });
+              bonds.push({ from: 1, to: 5, order: 1, role: 'nitrogen' });
+            }
+            return { viewBox: '0 0 380 190', aria: `Construcción paso a paso de ácido 2-cianopropanoico`, nodes: nodes, bonds: bonds };
+          },
+          captions: [
+            `Paso 1: Cadena principal de 3 carbonos con grupo carboxilo.`,
+            `Paso 2: Grupo nitrilo (–C≡N) ubicado en C2.`,
+            `Paso 3: Fórmula completa del ácido 2-cianopropanoico.`
+          ]
+        },
+        {
+          id: 'a6',
+          family: `Aldehído unido a ciclo`,
+          prompt: `Formular: ciclohexanocarbaldehído`,
+          finalBanner: `Fórmula final: C₆H₁₁–CHO`,
+          steps: [
+            { title: `Paso 1 · Anillo base ciclohexano`, text: `La raíz «ciclohexano» indica un anillo saturado de 6 carbonos representado como un hexágono regular.` },
+            { title: `Paso 2 · Sufijo -carbaldehído`, text: `Cuando el grupo –CHO se enlaza directamente a un anillo, se usa el sufijo «-carbaldehído».` },
+            { title: `Paso 3 · Verificación de enlaces del carbono del anillo`, text: `El vértice de unión del anillo (C1) forma 2 enlaces en el ciclo, 1 con –CHO y 1 con H implícito.` }
+          ],
+          getSpec: (step) => {
+            const rings = [{ cx: 112, cy: 96, r: 48, sides: 6, startDeg: 0, role: 'carbon' }];
+            const nodes = [{ x: 160, y: 96, invisible: true }];
+            const bonds = [];
+            if (step >= 2) {
+              nodes.push({ x: 256, y: 96, label: step === 3 ? `C(=O)H` : `CHO`, role: 'carbonyl', highlight: true });
+              bonds.push({ from: 0, to: 1, order: 1, role: 'carbonyl' });
+            }
+            const extras = step === 3 ? [{ type: 'text', x: 162, y: 74, text: `C1 (H)`, role: 'hydroxyl', size: 12, mono: true }] : [];
+            return { viewBox: '0 0 340 190', aria: `Construcción paso a paso de ciclohexanocarbaldehído`, rings: rings, nodes: nodes, bonds: bonds, extras: extras };
+          },
+          captions: [
+            `Paso 1: Anillo hexagonal de ciclohexano.`,
+            `Paso 2: Unión del grupo carbaldehído (–CHO).`,
+            `Paso 3: Tetravalencia verificada en C1 del ciclo.`
+          ]
+        }
+      ],
+      B: [
+        {
+          id: 'b1',
+          family: `Éster alifático`,
+          prompt: `Nombrar: CH₃–CH₂–CH₂–COO–CH₃`,
+          finalBanner: `Nombre IUPAC: butanoato de metilo`,
+          steps: [
+            { title: `Paso 1 · Identificar la función principal`, text: `Reconocemos el grupo éster (–COO–) entre dos restos carbonados.` },
+            { title: `Paso 2 · Contar la parte ácida y numerar desde C=O`, text: `La parte izquierda incluye el carbonilo (C1) y tres carbonos más (4 C en total → butanoato).` },
+            { title: `Paso 3 · Nombrar el radical unido al oxígeno`, text: `A la derecha del oxígeno hay un grupo metilo (–CH₃) → «de metilo». Nombre: butanoato de metilo.` }
+          ],
+          getSpec: (step) => {
+            const showNums = step >= 2;
+            return {
+              viewBox: '0 0 420 175', aria: `Resolución paso a paso de butanoato de metilo`,
+              regions: step === 3 ? [
+                { x: 14, y: 24, w: 262, h: 132, role: 'carbonyl', caption: `butanoato` },
+                { x: 288, y: 24, w: 120, h: 132, role: 'ester', caption: `de metilo` }
+              ] : [],
+              nodes: [
+                { x: 42, y: 112, label: `CH₃`, role: 'carbon', num: showNums ? 4 : null, numPos: 'top' },
+                { x: 108, y: 112, label: `CH₂`, role: 'carbon', num: showNums ? 3 : null, numPos: 'top' },
+                { x: 174, y: 112, label: `CH₂`, role: 'carbon', num: showNums ? 2 : null, numPos: 'top' },
+                { x: 242, y: 112, label: `C`, role: 'carbonyl', highlight: step >= 1, num: showNums ? 1 : null, numPos: 'bottom' },
+                { x: 242, y: 48, label: `O`, role: 'oxygen', highlight: step >= 1 },
+                { x: 312, y: 112, label: `O`, role: 'oxygen', highlight: step >= 1 },
+                { x: 378, y: 112, label: `CH₃`, role: 'ester', highlight: step >= 3 }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 1, role: 'carbon' },
+                { from: 2, to: 3, order: 1, role: 'carbon' },
+                { from: 3, to: 4, order: 2, role: 'carbonyl' },
+                { from: 3, to: 5, order: 1, role: 'oxygen' },
+                { from: 5, to: 6, order: 1, role: 'ester' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: Grupo éster –COO– identificado.`,
+            `Paso 2: Cadena ácida de 4 carbonos numerada desde el carbonilo.`,
+            `Paso 3: Ensamblaje de butanoato + de metilo.`
+          ]
+        },
+        {
+          id: 'b2',
+          family: `Cetona + Alcohol`,
+          prompt: `Nombrar: CH₃–CO–CH(OH)–CH₂–CH₃`,
+          finalBanner: `Nombre IUPAC: 3-hidroxipentan-2-ona`,
+          steps: [
+            { title: `Paso 1 · Jerarquía de grupos funcionales`, text: `Hay una cetona (–CO–, orden 7.º) y un alcohol (–OH, orden 8.º). Manda la cetona (sufijo -ona).` },
+            { title: `Paso 2 · Numeración de la cadena principal`, text: `La cadena de 5 carbonos (pentano) se numera de izquierda a derecha para asignar el menor localizador al carbonilo (C2 < C4).` },
+            { title: `Paso 3 · Prefijo y ensamblaje final`, text: `El –OH queda en C3 como «3-hidroxi-». Nombre definitivo: 3-hidroxipentan-2-ona.` }
+          ],
+          getSpec: (step) => {
+            const showNums = step >= 2;
+            return {
+              viewBox: '0 0 420 190', aria: `Resolución paso a paso de 3-hidroxipentan-2-ona`,
+              nodes: [
+                { x: 44, y: 100, label: `CH₃`, role: 'carbon', num: showNums ? 1 : null, numPos: 'top' },
+                { x: 122, y: 100, label: `C`, role: 'carbonyl', highlight: step >= 1, num: showNums ? 2 : null, numPos: 'bottom' },
+                { x: 122, y: 38, label: `O`, role: 'oxygen', highlight: step >= 1 },
+                { x: 204, y: 100, label: `CH`, role: 'carbon', num: showNums ? 3 : null, numPos: 'top' },
+                { x: 204, y: 162, label: `OH`, role: 'ester', highlight: step >= 3 },
+                { x: 288, y: 100, label: `CH₂`, role: 'carbon', num: showNums ? 4 : null, numPos: 'top' },
+                { x: 372, y: 100, label: `CH₃`, role: 'carbon', num: showNums ? 5 : null, numPos: 'top' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'carbon' },
+                { from: 3, to: 4, order: 1, role: 'ester' },
+                { from: 3, to: 5, order: 1, role: 'carbon' },
+                { from: 5, to: 6, order: 1, role: 'carbon' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: Cetona (7.º) tiene prioridad sobre el alcohol (8.º).`,
+            `Paso 2: Numeración desde la izquierda (carbonilo en C2).`,
+            `Paso 3: Grupo –OH en C3 nombrado como sustituyente hidroxi-.`
+          ]
+        },
+        {
+          id: 'b3',
+          family: `Aldehído + Cetona`,
+          prompt: `Nombrar: CH₃–CO–CH₂–CHO`,
+          finalBanner: `Nombre IUPAC: 3-oxobutanal`,
+          steps: [
+            { title: `Paso 1 · Elegir el grupo principal`, text: `Compiten un aldehído (6.º) y una cetona (7.º). El aldehído gana la prioridad y aporta el sufijo «-al».` },
+            { title: `Paso 2 · Numerar desde el grupo –CHO`, text: `El carbono del aldehído es C1; la cadena tiene 4 carbonos y el carbonilo cetónico queda en C3.` },
+            { title: `Paso 3 · Prefijo del carbonilo secundario`, text: `La cetona subordinada en C3 se nombra con el prefijo «3-oxo-». Resultado: 3-oxobutanal.` }
+          ],
+          getSpec: (step) => {
+            const showNums = step >= 2;
+            return {
+              viewBox: '0 0 360 175', aria: `Resolución paso a paso de 3-oxobutanal`,
+              nodes: [
+                { x: 48, y: 114, label: `CH₃`, role: 'carbon', num: showNums ? 4 : null, numPos: 'top' },
+                { x: 132, y: 114, label: `C`, role: 'ester', highlight: step >= 3, num: showNums ? 3 : null, numPos: 'bottom' },
+                { x: 132, y: 48, label: `O`, role: 'oxygen', highlight: step >= 3 },
+                { x: 216, y: 114, label: `CH₂`, role: 'carbon', num: showNums ? 2 : null, numPos: 'top' },
+                { x: 302, y: 114, label: `CHO`, role: 'carbonyl', highlight: step >= 1, num: showNums ? 1 : null, numPos: 'top' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'ester' },
+                { from: 1, to: 3, order: 1, role: 'carbon' },
+                { from: 3, to: 4, order: 1, role: 'carbonyl' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: El aldehído (6.º) domina sobre la cetona (7.º).`,
+            `Paso 2: Numeración obligatoria desde –CHO como C1.`,
+            `Paso 3: Prefijo oxo- en C3 para completar 3-oxobutanal.`
+          ]
+        },
+        {
+          id: 'b4',
+          family: `Ácido tricarboxílico`,
+          prompt: `Nombrar: HOOC–CH₂–CH(COOH)–CH₂–COOH`,
+          finalBanner: `Nombre IUPAC: ácido 1,2,3-propanotricarboxílico`,
+          steps: [
+            { title: `Paso 1 · Detectar los tres grupos carboxilo`, text: `La molécula posee tres grupos –COOH equivalentes; ninguno puede excluirse sin romper la simetría de los tres.` },
+            { title: `Paso 2 · Aplicar regla de tres carboxilos`, text: `Se toma la cadena de 3 carbonos que soporta los tres grupos (propano) y se numera 1, 2, 3.` },
+            { title: `Paso 3 · Usar el sufijo -tricarboxílico`, text: `Los carbonos de los –COOH se cuentan fuera de la raíz usando «-tricarboxílico»: ácido 1,2,3-propanotricarboxílico.` }
+          ],
+          getSpec: (step) => {
+            const showNums = step >= 2;
+            return {
+              viewBox: '0 0 420 185', aria: `Resolución paso a paso del ácido 1,2,3-propanotricarboxílico`,
+              nodes: [
+                { x: 52, y: 76, label: `HOOC`, role: 'hydroxyl', highlight: step >= 1 },
+                { x: 134, y: 76, label: `CH₂`, role: 'carbon', num: showNums ? 1 : null, numPos: 'top' },
+                { x: 210, y: 76, label: `CH`, role: 'carbon', num: showNums ? 2 : null, numPos: 'top' },
+                { x: 210, y: 150, label: `COOH`, role: 'hydroxyl', highlight: step >= 1 },
+                { x: 286, y: 76, label: `CH₂`, role: 'carbon', num: showNums ? 3 : null, numPos: 'top' },
+                { x: 368, y: 76, label: `COOH`, role: 'hydroxyl', highlight: step >= 1 }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'hydroxyl' },
+                { from: 1, to: 2, order: 1, role: 'carbon' },
+                { from: 2, to: 3, order: 1, role: 'hydroxyl' },
+                { from: 2, to: 4, order: 1, role: 'carbon' },
+                { from: 4, to: 5, order: 1, role: 'hydroxyl' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: Tres grupos carboxilo unidos a una cadena de 3 C.`,
+            `Paso 2: Cadena soporte propano numerada 1, 2, 3.`,
+            `Paso 3: Sufijo -tricarboxílico según regla IUPAC.`
+          ]
+        },
+        {
+          id: 'b5',
+          family: `Aldehído insaturado`,
+          prompt: `Nombrar: CH₃–CH=CH–CHO`,
+          finalBanner: `Nombre IUPAC: but-2-enal`,
+          steps: [
+            { title: `Paso 1 · Aldehído frente a doble enlace`, text: `El aldehído (6.º) tiene preferencia absoluta frente al alqueno (11.º).` },
+            { title: `Paso 2 · Numeración de 4 carbonos`, text: `Numeramos desde –CHO (C1); el doble enlace C=C queda entre los carbonos 2 y 3.` },
+            { title: `Paso 3 · Localizador delante de -en-`, text: `Según IUPAC 1993, el localizador del doble enlace se coloca delante de «-en-»: but-2-enal.` }
+          ],
+          getSpec: (step) => {
+            const showNums = step >= 2;
+            return {
+              viewBox: '0 0 360 165', aria: `Resolución paso a paso de but-2-enal`,
+              nodes: [
+                { x: 48, y: 96, label: `CH₃`, role: 'carbon', num: showNums ? 4 : null, numPos: 'top' },
+                { x: 132, y: 96, label: `CH`, role: 'ester', highlight: step >= 3, num: showNums ? 3 : null, numPos: 'top' },
+                { x: 216, y: 96, label: `CH`, role: 'ester', highlight: step >= 3, num: showNums ? 2 : null, numPos: 'top' },
+                { x: 302, y: 96, label: `CHO`, role: 'carbonyl', highlight: step >= 1, num: showNums ? 1 : null, numPos: 'top' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'carbon' },
+                { from: 1, to: 2, order: 2, role: 'ester' },
+                { from: 2, to: 3, order: 1, role: 'carbonyl' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: Grupo –CHO principal junto a insaturación C=C.`,
+            `Paso 2: C1 asignado al aldehído; C=C en posición 2.`,
+            `Paso 3: Ensamblaje IUPAC but-2-enal.`
+          ]
+        },
+        {
+          id: 'b6',
+          family: `Cetona aromática`,
+          prompt: `Nombrar: C₆H₅–CO–CH₃`,
+          finalBanner: `Nombre IUPAC: 1-feniletanona (acetofenona)`,
+          steps: [
+            { title: `Paso 1 · Identificar cetona y anillo bencénico`, text: `El grupo carbonilo está unido a un metilo y a un anillo de benceno (sustituyente fenil-).` },
+            { title: `Paso 2 · Cadena principal de 2 carbonos`, text: `La cadena alifática que contiene al carbonilo tiene 2 carbonos (etanona), numerada desde C1 en el C=O.` },
+            { title: `Paso 3 · Ensamblaje IUPAC y nombre común`, text: `Con el grupo fenilo en C1 resulta 1-feniletanona (también aceptada como acetofenona o fenil metil cetona).` }
+          ],
+          getSpec: (step) => {
+            const showNums = step >= 2;
+            return {
+              viewBox: '0 0 310 165', aria: `Resolución paso a paso de 1-feniletanona`,
+              rings: [
+                { cx: 80, cy: 92, r: 42, sides: 6, startDeg: 0, role: step >= 3 ? 'ester' : 'carbon', aromatic: true, fill: step >= 3 ? 'ester' : null }
+              ],
+              nodes: [
+                { x: 122, y: 92, invisible: true },
+                { x: 186, y: 92, label: `C`, role: 'carbonyl', highlight: step >= 1, num: showNums ? 1 : null, numPos: 'bottom' },
+                { x: 186, y: 34, label: `O`, role: 'oxygen', highlight: step >= 1 },
+                { x: 256, y: 92, label: `CH₃`, role: 'carbon', num: showNums ? 2 : null, numPos: 'bottom' }
+              ],
+              bonds: [
+                { from: 0, to: 1, order: 1, role: 'ester' },
+                { from: 1, to: 2, order: 2, role: 'carbonyl' },
+                { from: 1, to: 3, order: 1, role: 'carbon' }
+              ]
+            };
+          },
+          captions: [
+            `Paso 1: Carbonilo unido a anillo bencénico y metilo.`,
+            `Paso 2: Cadena principal de 2 carbonos (etanona).`,
+            `Paso 3: Anillo bencénico como sustituyente fenilo en C1.`
+          ]
+        }
+      ]
+    };
+
+    let currentBiMode = 'A';
+    let currentBiIndex = 0;
+    let currentBiStep = 1;
+
+    function setBiMode(mode) {
+      currentBiMode = mode;
+      currentBiIndex = 0;
+      currentBiStep = 1;
+      const btnA = document.getElementById('bi-mode-a');
+      const btnB = document.getElementById('bi-mode-b');
+      if (btnA) btnA.classList.toggle('is-active', mode === 'A');
+      if (btnB) btnB.classList.toggle('is-active', mode === 'B');
+      renderBiSelector();
+      renderBiExercise();
+    }
+
+    function selectBiExercise(idx) {
+      currentBiIndex = idx;
+      currentBiStep = 1;
+      renderBiSelector();
+      renderBiExercise();
+    }
+
+    function setBiStep(step) {
+      currentBiStep = step;
+      renderBiExercise();
+    }
+
+    function advanceBiStep() {
+      if (currentBiStep < 3) {
+        currentBiStep += 1;
+      } else {
+        const list = BI_EXERCISES[currentBiMode];
+        currentBiIndex = (currentBiIndex + 1) % list.length;
+        currentBiStep = 1;
+        renderBiSelector();
+      }
+      renderBiExercise();
+    }
+
+    function renderBiSelector() {
+      const container = document.getElementById('bi-exercise-selector');
+      if (!container) return;
+      const list = BI_EXERCISES[currentBiMode];
+      container.innerHTML = '';
+      list.forEach((ex, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ex-pill ${i === currentBiIndex ? 'is-active' : ''}`;
+        btn.onclick = function() { selectBiExercise(i); };
+        btn.innerHTML = `<span class="ex-pill-num">${currentBiMode}.${i + 1} · ${ex.family}</span><span class="ex-pill-title">${ex.prompt}</span>`;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBiExercise() {
+      const list = BI_EXERCISES[currentBiMode];
+      const ex = list[currentBiIndex];
+      if (!ex) return;
+
+      const famTag = document.getElementById('bi-family-tag');
+      const promptTitle = document.getElementById('bi-prompt-title');
+      const capEl = document.getElementById('bi-svg-caption');
+      const stepsStack = document.getElementById('bi-steps-stack');
+      const banner = document.getElementById('bi-final-banner');
+      const nextBtn = document.getElementById('bi-next-btn');
+
+      if (famTag) famTag.textContent = ex.family;
+      if (promptTitle) promptTitle.textContent = ex.prompt;
+      if (capEl) capEl.textContent = ex.captions[currentBiStep - 1];
+
+      for (let s = 1; s <= 3; s++) {
+        const b = document.getElementById(`bi-step-${s}`);
+        if (b) b.classList.toggle('is-active', s === currentBiStep);
+      }
+
+      renderMoleculeSpec('bi-svg-stage', ex.getSpec(currentBiStep));
+
+      if (stepsStack) {
+        stepsStack.innerHTML = '';
+        ex.steps.forEach((st, idx) => {
+          const revealed = idx + 1 <= currentBiStep;
+          const card = document.createElement('div');
+          card.className = `step-card ${revealed ? 'is-revealed' : ''}`;
+          card.innerHTML = `<div class="step-card-head"><strong>${st.title}</strong><span class="step-badge">${revealed ? 'Activo' : 'Pendiente'}</span></div><p style="font-size: 0.9375rem;">${revealed ? st.text : `Haz clic en «Paso ${idx + 1}» o en «Siguiente paso» para desplegar este criterio.`}</p>`;
+          stepsStack.appendChild(card);
+        });
+      }
+
+      if (banner) {
+        banner.textContent = currentBiStep === 3 ? ex.finalBanner : `Paso ${currentBiStep} de 3 en progreso…`;
+      }
+      if (nextBtn) {
+        nextBtn.textContent = currentBiStep < 3 ? `Siguiente paso (${currentBiStep + 1}/3) →` : `Siguiente ejercicio →`;
+      }
+    }
+
+    // =========================================================================
+    // 6. SECCIÓN 5: TALLER DE AUTOEVALUACIÓN Y PERSISTENCIA
+    // =========================================================================
+    const QUIZ_ITEMS = [
+      {
+        topic: `Prioridad Polifuncional`,
+        question: `¿Cuál es el nombre IUPAC correcto para la estructura mostrada?`,
+        caption: `Compuesto con grupo carboxilo (–COOH) y grupo hidroxilo (–OH).`,
+        options: [
+          `ácido 3-hidroxibutanoico`,
+          `4-hidroxibutan-1-oico`,
+          `3-carboxipropan-1-ol`,
+          `ácido 2-hidroxibutanoico`
+        ],
+        correct: 0,
+        explain: `El ácido carboxílico (1.º) manda sobre el alcohol (8.º) y fija C1 en –COOH. El grupo –OH queda en C3, por lo que se nombra como ácido 3-hidroxibutanoico.`,
+        spec: {
+          viewBox: '0 0 380 185', aria: `Estructura de ácido 3-hidroxibutanoico`,
+          nodes: [
+            { x: 46, y: 76, label: `CH₃`, role: 'carbon' },
+            { x: 128, y: 76, label: `CH`, role: 'carbon' },
+            { x: 128, y: 150, label: `OH`, role: 'ester', highlight: true },
+            { x: 210, y: 76, label: `CH₂`, role: 'carbon' },
+            { x: 292, y: 76, label: `C`, role: 'hydroxyl', highlight: true },
+            { x: 292, y: 24, label: `O`, role: 'oxygen' },
+            { x: 354, y: 76, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 2, role: 'carbonyl' },
+            { from: 4, to: 6, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      {
+        topic: `Aldehído vs. Cetona`,
+        question: `En esta molécula coexisten un aldehído y una cetona. ¿Cómo se nombra según la IUPAC?`,
+        caption: `Molécula de 5 carbonos con –CHO y –CO–.`,
+        options: [
+          `4-oxopentanal`,
+          `5-formilpentan-2-ona`,
+          `2-oxopentanal`,
+          `1-formilbutan-3-ona`
+        ],
+        correct: 0,
+        explain: `El aldehído (6.º) tiene prioridad sobre la cetona (7.º). Se numera desde –CHO (C1), quedando la cetona en C4 con el prefijo oxo-: 4-oxopentanal.`,
+        spec: {
+          viewBox: '0 0 410 175', aria: `Estructura de 4-oxopentanal`,
+          nodes: [
+            { x: 44, y: 114, label: `CH₃`, role: 'carbon' },
+            { x: 118, y: 114, label: `C`, role: 'ester', highlight: true },
+            { x: 118, y: 48, label: `O`, role: 'oxygen' },
+            { x: 192, y: 114, label: `CH₂`, role: 'carbon' },
+            { x: 266, y: 114, label: `CH₂`, role: 'carbon' },
+            { x: 350, y: 114, label: `CHO`, role: 'carbonyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'ester' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 1, role: 'carbon' },
+            { from: 4, to: 5, order: 1, role: 'carbonyl' }
+          ]
+        }
+      },
+      {
+        topic: `Nomenclatura de Ésteres`,
+        question: `Identifica el nombre IUPAC del compuesto aromático-carboxílico representado:`,
+        caption: `Éster derivado del ácido propanoico.`,
+        options: [
+          `propanoato de etilo`,
+          `etanoato de propilo`,
+          `propil metil éter`,
+          `ácido etoxipropanoico`
+        ],
+        correct: 0,
+        explain: `La parte izquierda con el grupo C=O contiene 3 carbonos (propanoato) y el radical unido al oxígeno sencillo es un etilo (–CH₂CH₃): propanoato de etilo.`,
+        spec: {
+          viewBox: '0 0 390 175', aria: `Estructura de propanoato de etilo`,
+          nodes: [
+            { x: 44, y: 112, label: `CH₃`, role: 'carbon' },
+            { x: 118, y: 112, label: `CH₂`, role: 'carbon' },
+            { x: 192, y: 112, label: `C`, role: 'carbonyl', highlight: true },
+            { x: 192, y: 48, label: `O`, role: 'oxygen' },
+            { x: 264, y: 112, label: `O`, role: 'oxygen' },
+            { x: 342, y: 112, label: `CH₂CH₃`, role: 'ester', highlight: true, small: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'carbon' },
+            { from: 2, to: 3, order: 2, role: 'carbonyl' },
+            { from: 2, to: 4, order: 1, role: 'oxygen' },
+            { from: 4, to: 5, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      {
+        topic: `Nitrilo vs. Ácido`,
+        question: `Cuando un grupo nitrilo (–C≡N) y un grupo carboxilo (–COOH) están en la misma molécula, ¿cómo se nombra el –C≡N?`,
+        caption: `Ácido 2-cianopropanoico como modelo de jerarquía.`,
+        options: [
+          `Como prefijo «ciano-»`,
+          `Como sufijo «-nitrilo»`,
+          `Como prefijo «amino-»`,
+          `Como prefijo «carbamoil-»`
+        ],
+        correct: 0,
+        explain: `El ácido carboxílico (1.º) supera al nitrilo (5.º); cuando el grupo –C≡N actúa como sustituyente se nombra con el prefijo «ciano-».`,
+        spec: {
+          viewBox: '0 0 360 185', aria: `Ácido 2-cianopropanoico`,
+          nodes: [
+            { x: 52, y: 74, label: `CH₃`, role: 'carbon' },
+            { x: 142, y: 74, label: `CH`, role: 'carbon' },
+            { x: 142, y: 148, label: `C≡N`, role: 'nitrogen', highlight: true },
+            { x: 234, y: 74, label: `C`, role: 'hydroxyl', highlight: true },
+            { x: 234, y: 24, label: `O`, role: 'oxygen' },
+            { x: 308, y: 74, label: `OH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 1, role: 'nitrogen' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'carbonyl' },
+            { from: 3, to: 5, order: 1, role: 'hydroxyl' }
+          ]
+        }
+      },
+      {
+        topic: `Isomería de Función`,
+        question: `¿Cuál de los siguientes pares corresponde a isómeros de función con fórmula molecular C₂H₄O₂?`,
+        caption: `Comparación entre ácido etanoico y metanoato de metilo.`,
+        options: [
+          `Ácido etanoico (CH₃–COOH) y metanoato de metilo (H–COO–CH₃)`,
+          `Etanal (CH₃–CHO) y etanol (CH₃–CH₂OH)`,
+          `Propanal y propanona`,
+          `Ácido etanoico y etanoato de etilo`
+        ],
+        correct: 0,
+        explain: `Los ácidos carboxílicos y los ésteres de igual número de carbonos son isómeros de función: tanto CH₃–COOH como H–COO–CH₃ tienen fórmula C₂H₄O₂.`,
+        spec: {
+          viewBox: '0 0 460 165', aria: `Ácido etanoico y metanoato de metilo`,
+          regions: [
+            { x: 16, y: 20, w: 202, h: 126, role: 'hydroxyl', caption: `CH₃–COOH (C₂H₄O₂)` },
+            { x: 242, y: 20, w: 202, h: 126, role: 'ester', caption: `H–COO–CH₃ (C₂H₄O₂)` }
+          ],
+          nodes: [
+            { x: 64, y: 92, label: `CH₃`, role: 'carbon' },
+            { x: 158, y: 92, label: `COOH`, role: 'hydroxyl', highlight: true },
+            { x: 286, y: 92, label: `H–COO`, role: 'carbonyl', small: true },
+            { x: 392, y: 92, label: `CH₃`, role: 'ester', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'hydroxyl' },
+            { from: 2, to: 3, order: 1, role: 'ester' }
+          ]
+        }
+      },
+      {
+        topic: `Reacción de Esterificación (EBAU)`,
+        question: `Para obtener acetato de etilo (etanoato de etilo) mediante esterificación, ¿qué dos reactivos se combinan?`,
+        caption: `Síntesis de etanoato de etilo en medio ácido.`,
+        options: [
+          `Ácido etanoico + etanol`,
+          `Ácido metanoico + propan-1-ol`,
+          `Etanal + etanol`,
+          `Ácido propanoico + metanol`
+        ],
+        correct: 0,
+        explain: `La reacción entre ácido etanoico (CH₃–COOH) y etanol (CH₃–CH₂OH) produce etanoato de etilo (CH₃–COO–CH₂–CH₃) más agua.`,
+        spec: {
+          viewBox: '0 0 480 165', aria: `Reacción de ácido etanoico más etanol`,
+          nodes: [
+            { x: 64, y: 86, label: `CH₃COOH`, role: 'hydroxyl', highlight: true },
+            { x: 202, y: 86, label: `CH₃CH₂OH`, role: 'ester', highlight: true },
+            { x: 382, y: 86, label: `CH₃COOCH₂CH₃`, role: 'carbonyl', small: true, highlight: true }
+          ],
+          bonds: [],
+          extras: [
+            { type: 'text', x: 132, y: 90, text: `+`, role: 'carbon', size: 16, mono: true },
+            { type: 'text', x: 278, y: 90, text: `⇌`, role: 'hydroxyl', size: 18, mono: true }
+          ]
+        }
+      },
+      {
+        topic: `Cetona + Doble enlace`,
+        question: `¿Cuál es la formulación correcta del compuesto pent-3-en-2-ona?`,
+        caption: `Observa la prioridad de la cetona sobre el alqueno.`,
+        options: [
+          `CH₃–CO–CH=CH–CH₃`,
+          `CH₂=CH–CH₂–CO–CH₃`,
+          `CH₃–CH=CH–CO–CH₃`,
+          `CH₃–CH₂–CO–CH=CH₂`
+        ],
+        correct: 0,
+        explain: `La cetona fija la numeración más baja en C2 desde la izquierda: C1(CH₃)–C2(=O)–C3(CH)=C4(CH)–C5(CH₃).`,
+        spec: {
+          viewBox: '0 0 380 175', aria: `Estructura de pent-3-en-2-ona`,
+          nodes: [
+            { x: 42, y: 112, label: `CH₃`, role: 'carbon', num: 1, numPos: 'top' },
+            { x: 118, y: 112, label: `C`, role: 'carbonyl', highlight: true, num: 2, numPos: 'bottom' },
+            { x: 118, y: 48, label: `O`, role: 'oxygen' },
+            { x: 194, y: 112, label: `CH`, role: 'ester', highlight: true, num: 3, numPos: 'top' },
+            { x: 270, y: 112, label: `CH`, role: 'ester', highlight: true, num: 4, numPos: 'top' },
+            { x: 342, y: 112, label: `CH₃`, role: 'carbon', num: 5, numPos: 'top' }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'carbon' },
+            { from: 1, to: 2, order: 2, role: 'carbonyl' },
+            { from: 1, to: 3, order: 1, role: 'carbon' },
+            { from: 3, to: 4, order: 2, role: 'ester' },
+            { from: 4, to: 5, order: 1, role: 'carbon' }
+          ]
+        }
+      },
+      {
+        topic: `Sales de Ácidos Orgánicos`,
+        question: `¿Cómo se denomina la sal orgánica Ca(HCOO)₂ obtenida al sustituir el H ácido del ácido metanoico por calcio?`,
+        caption: `Sal orgánica derivada del ácido fórmico / metanoico.`,
+        options: [
+          `Metanoato de calcio (formiato de calcio)`,
+          `Etanoato de calcio (acetato de calcio)`,
+          `Metanalato de calcio`,
+          `Ácido cálcico metanoico`
+        ],
+        correct: 0,
+        explain: `Al sustituir el H ácido por un metal se cambia la terminación -ico del ácido metanoico (fórmico) por -ato: metanoato de calcio (o formiato de calcio).`,
+        spec: {
+          viewBox: '0 0 340 165', aria: `Estructura de metanoato de calcio Ca(HCOO)2`,
+          nodes: [
+            { x: 88, y: 86, label: `HCOO⁻`, role: 'hydroxyl', highlight: true },
+            { x: 170, y: 86, label: `Ca²⁺`, role: 'halogen', highlight: true },
+            { x: 252, y: 86, label: `⁻OOCH`, role: 'hydroxyl', highlight: true }
+          ],
+          bonds: [
+            { from: 0, to: 1, order: 1, role: 'halogen', dashed: true },
+            { from: 1, to: 2, order: 1, role: 'halogen', dashed: true }
+          ]
+        }
+      }
+    ];
+
+    let quizState = {
+      currentIndex: 0,
+      answers: {}, // { idx: selectedOptionIdx }
+      shuffledOptions: {} // keeps option display order consistent or direct
+    };
+
+    function getQuizScore() {
+      let score = 0;
+      Object.keys(quizState.answers).forEach((k) => {
+        const idx = Number(k);
+        if (QUIZ_ITEMS[idx] && quizState.answers[idx] === QUIZ_ITEMS[idx].correct) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    async function persistQuizState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            currentIndex: quizState.currentIndex,
+            answers: quizState.answers
+          });
+        } catch (err) {
+          // Ignorar silenciosamente fuera del contenedor
+        }
+      }
+    }
+
+    function selectQuizOption(optIdx) {
+      const idx = quizState.currentIndex;
+      if (quizState.answers[idx] !== undefined) return;
+      quizState.answers[idx] = optIdx;
+      renderQuiz();
+      persistQuizState();
+    }
+
+    function moveQuiz(delta) {
+      const next = quizState.currentIndex + delta;
+      if (next < 0 || next >= QUIZ_ITEMS.length) return;
+      quizState.currentIndex = next;
+      renderQuiz();
+      persistQuizState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar taller`;
+      quizState.currentIndex = 0;
+      quizState.answers = {};
+      renderQuiz();
+      persistQuizState();
+    }
+
+    function renderQuiz() {
+      const item = QUIZ_ITEMS[quizState.currentIndex];
+      if (!item) return;
+
+      const total = QUIZ_ITEMS.length;
+      const answeredCount = Object.keys(quizState.answers).length;
+      const score = getQuizScore();
+
+      const progLabel = document.getElementById('quiz-progress-label');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const progFill = document.getElementById('quiz-progress-fill');
+      const topicTag = document.getElementById('quiz-topic-tag');
+      const qText = document.getElementById('quiz-question-text');
+      const capEl = document.getElementById('quiz-svg-caption');
+      const optGrid = document.getElementById('quiz-options-grid');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (progLabel) progLabel.textContent = `Reactivo ${quizState.currentIndex + 1} de ${total} (${answeredCount} respondidos)`;
+      if (scoreLabel) scoreLabel.textContent = `Aciertos: ${score} / ${total}`;
+      if (progFill) progFill.style.width = `${((quizState.currentIndex + 1) / total) * 100}%`;
+      if (topicTag) topicTag.textContent = item.topic;
+      if (qText) qText.textContent = item.question;
+      if (capEl) capEl.textContent = item.caption;
+
+      renderMoleculeSpec('quiz-svg-stage', item.spec);
+
+      const userAns = quizState.answers[quizState.currentIndex];
+      const isAnswered = userAns !== undefined;
+
+      if (optGrid) {
+        optGrid.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        item.options.forEach((optText, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          if (isAnswered) {
+            btn.disabled = true;
+            if (i === item.correct) {
+              btn.classList.add('is-correct');
+            } else if (i === userAns) {
+              btn.classList.add('is-wrong');
+            }
+          }
+          btn.onclick = function() { selectQuizOption(i); };
+          btn.innerHTML = `<span class="tag tag-neutral">${letters[i]}</span><span>${optText}</span>`;
+          optGrid.appendChild(btn);
+        });
+      }
+
+      if (fbBox) {
+        if (!isAnswered) {
+          fbBox.hidden = true;
+          fbBox.className = 'quiz-feedback';
+          fbBox.innerHTML = '';
+        } else {
+          const isOk = userAns === item.correct;
+          fbBox.hidden = false;
+          fbBox.className = `quiz-feedback ${isOk ? 'is-ok' : 'is-err'}`;
+          fbBox.innerHTML = `<strong>${isOk ? 'Respuesta correcta' : 'Revisa la jerarquía IUPAC'}</strong><p style="font-size: 0.9375rem;">${item.explain}</p>`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = quizState.currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = quizState.currentIndex === total - 1;
+    }
+
+    // =========================================================================
+    // 7. INICIALIZACIÓN Y RESTAURACIÓN DE ESTADO
+    // =========================================================================
+    function setupNavHighlight() {
+      const links = Array.prototype.slice.call(document.querySelectorAll('.season-link'));
+      links.forEach((lnk) => {
+        lnk.addEventListener('click', function() {
+          links.forEach((el) => el.classList.remove('is-active'));
+          lnk.classList.add('is-active');
+        });
+      });
+    }
+
+    async function initApp() {
+      setupNavHighlight();
+      selectPolarityTab(0);
+      selectFamily('aldehyde');
+      updatePolyLab();
+      setBiMode('A');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 && saved.currentIndex < QUIZ_ITEMS.length) {
+              quizState.currentIndex = saved.currentIndex;
+            }
+            if (saved.answers && typeof saved.answers === 'object') {
+              quizState.answers = saved.answers;
+            }
+          }
+        } catch (err) {
+          // Continuar con estado inicial limpio
+        }
+      }
+
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
