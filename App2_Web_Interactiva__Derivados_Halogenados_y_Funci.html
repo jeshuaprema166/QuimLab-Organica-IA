@@ -1,0 +1,3256 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Derivados Halogenados, Alcoholes, Fenoles y Éteres — Bloque III.A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — luminous soft pastel palette with high-legibility near-black ink */
+      --background: #faf9fc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f2f0f7;
+      --surface-container-high: #e8e5f2;
+
+      /* Ink — crisp near-black for maximum legibility */
+      --on-surface: #141619;
+      --on-surface-variant: #3f444e;
+
+      /* Rules */
+      --outline: #b8b5c8;
+      --outline-variant: #e3e0ee;
+
+      /* Primary & Semantic accents */
+      --primary: #3b4f8c;
+      --on-primary: #ffffff;
+      --primary-container: #e8ecfa;
+      --on-primary-container: #22305c;
+      --secondary: #1e5b53;
+      --tertiary: #2e7d5b;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --positive: #1b6e49;
+      --warning: #9a5808;
+      --focus: #3b4f8c;
+
+      /* Pastel family themes (fills + high-contrast text/stroke accents) */
+      --pastel-halide-bg: #fdece7;
+      --pastel-halide-tint: #f9d8ce;
+      --pastel-halide-ink: #9c2f19;
+      --pastel-halide-stroke: #c44127;
+
+      --pastel-alcohol-bg: #e3f5f1;
+      --pastel-alcohol-tint: #c8ebe3;
+      --pastel-alcohol-ink: #0e5c52;
+      --pastel-alcohol-stroke: #147a6d;
+
+      --pastel-phenol-bg: #efeafd;
+      --pastel-phenol-tint: #dfd5fb;
+      --pastel-phenol-ink: #4f2196;
+      --pastel-phenol-stroke: #6b35bd;
+
+      --pastel-ether-bg: #fef3dc;
+      --pastel-ether-tint: #fce5b8;
+      --pastel-ether-ink: #8a4307;
+      --pastel-ether-stroke: #b55b0d;
+
+      --pastel-sky-bg: #e8f1fb;
+      --pastel-sky-ink: #1e4b85;
+      --pastel-positive-bg: #e2f4ea;
+      --pastel-error-bg: #fceae8;
+      --pastel-warning-bg: #fdf2dc;
+
+      /* Data series */
+      --data-1: #3b4f8c;
+      --data-2: #147a6d;
+      --data-3: #b55b0d;
+      --data-4: #6b35bd;
+      --data-context: #c5c2d1;
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Radii & effects */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+      --soft-wash: 0 2px 10px rgba(20, 22, 25, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 700; }
+
+    .display-title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-xs);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Hairline panels & cards */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-wash);
+      padding: var(--space-lg);
+    }
+
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Hero & Progress Tracker */
+    .hero-block {
+      background: linear-gradient(135deg, var(--pastel-phenol-bg) 0%, var(--surface-container-low) 48%, var(--pastel-alcohol-bg) 100%);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-family-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .family-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .family-pill.halide { background: var(--pastel-halide-bg); }
+    .family-pill.alcohol { background: var(--pastel-alcohol-bg); }
+    .family-pill.phenol { background: var(--pastel-phenol-bg); }
+    .family-pill.ether { background: var(--pastel-ether-bg); }
+
+    .progress-bar-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pastel-alcohol-stroke), var(--primary), var(--pastel-phenol-stroke));
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container);
+    }
+    .nav-chip.is-done {
+      background: var(--pastel-positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .nav-chip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      background: var(--outline);
+      flex-shrink: 0;
+    }
+    .nav-chip.is-done .nav-chip-dot {
+      background: var(--positive);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-progress {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-progress.completed {
+      background: var(--pastel-positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Section 1: 4 Family Cards with Inline SVG Diagrams */
+    .families-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .family-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--soft-wash);
+    }
+    .family-card.halide { border-top: 4px solid var(--pastel-halide-stroke); }
+    .family-card.alcohol { border-top: 4px solid var(--pastel-alcohol-stroke); }
+    .family-card.phenol { border-top: 4px solid var(--pastel-phenol-stroke); }
+    .family-card.ether { border-top: 4px solid var(--pastel-ether-stroke); }
+
+    .family-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .formula-tag {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .halide .formula-tag { background: var(--pastel-halide-bg); }
+    .alcohol .formula-tag { background: var(--pastel-alcohol-bg); }
+    .phenol .formula-tag { background: var(--pastel-phenol-bg); }
+    .ether .formula-tag { background: var(--pastel-ether-bg); }
+
+    .svg-box {
+      width: 100%;
+      min-height: 184px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+    }
+    .halide .svg-box { background: linear-gradient(180deg, var(--pastel-halide-bg) 0%, var(--surface-container-low) 100%); }
+    .alcohol .svg-box { background: linear-gradient(180deg, var(--pastel-alcohol-bg) 0%, var(--surface-container-low) 100%); }
+    .phenol .svg-box { background: linear-gradient(180deg, var(--pastel-phenol-bg) 0%, var(--surface-container-low) 100%); }
+    .ether .svg-box { background: linear-gradient(180deg, var(--pastel-ether-bg) 0%, var(--surface-container-low) 100%); }
+
+    .svg-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+    }
+
+    .prop-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .example-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .ex-chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .ex-chip-btn:hover { background: var(--surface-container); }
+    .ex-chip-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .example-detail-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Isomer comparison strip */
+    .comparison-card {
+      margin-top: var(--space-lg);
+      background: linear-gradient(90deg, var(--pastel-alcohol-bg) 0%, var(--surface-container-low) 50%, var(--pastel-ether-bg) 100%);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .comp-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 2: Numbering & Hierarchy Lab */
+    .numbering-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .rules-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .rule-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .rule-item.warn { border-left-color: var(--pastel-ether-stroke); background: var(--pastel-ether-bg); }
+
+    .mol-selector-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-btn.active {
+      background: var(--surface-container-low);
+      box-shadow: var(--soft-wash);
+    }
+
+    .numbering-canvas {
+      min-height: 220px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .numbering-canvas svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .feedback-banner.ok { background: var(--pastel-positive-bg); border-color: var(--positive); }
+    .feedback-banner.bad { background: var(--pastel-error-bg); border-color: var(--error); }
+    .feedback-banner.info { background: var(--pastel-sky-bg); border-color: var(--primary); }
+
+    /* Section 3: Formula Converter */
+    .converter-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-select, .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .carbon-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .carbon-slot-btn {
+      min-height: 44px;
+      min-width: 54px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .carbon-slot-btn:hover { background: var(--surface-container); }
+    .carbon-slot-btn.has-sub {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .formula-output-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .condensed-display {
+      background: var(--pastel-sky-bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+      font-weight: 600;
+      color: var(--on-surface);
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .fg-hl-oh { color: var(--pastel-alcohol-ink); background: var(--pastel-alcohol-tint); padding: 1px 4px; border-radius: 4px; }
+    .fg-hl-x { color: var(--pastel-halide-ink); background: var(--pastel-halide-tint); padding: 1px 4px; border-radius: 4px; }
+    .fg-hl-o { color: var(--pastel-ether-ink); background: var(--pastel-ether-tint); padding: 1px 4px; border-radius: 4px; }
+    .fg-hl-dbl { color: var(--pastel-phenol-ink); background: var(--pastel-phenol-tint); padding: 1px 4px; border-radius: 4px; }
+
+    .skeletal-stage {
+      min-height: 230px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .skeletal-stage svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+    }
+
+    .meta-readouts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Section 4: Bidirectional Constructor */
+    .builder-shell {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .builder-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--pastel-phenol-bg);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .token-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .token-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .token-chip:hover { background: var(--pastel-sky-bg); }
+
+    .row-align-end {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    /* Section 5: IUPAC Hierarchy Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.is-bloque-3a {
+      background: var(--pastel-sky-bg);
+    }
+    tr.is-bloque-3a.halide-row { background: var(--pastel-halide-bg); }
+    tr.is-bloque-3a.alcohol-row { background: var(--pastel-alcohol-bg); }
+    tr.is-bloque-3a.ether-row { background: var(--pastel-ether-bg); }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .comparator-box {
+      margin-top: var(--space-lg);
+      background: var(--pastel-phenol-bg);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .comparator-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .section-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive layout shifts */
+    @media (max-width: 860px) {
+      .numbering-lab,
+      .converter-layout,
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-block, .panel, .builder-shell, .formula-output-card {
+        padding: var(--space-md);
+      }
+      .section + .section {
+        padding-top: var(--space-xl);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / HERO -->
+    <header class="hero-block">
+      <div>
+        <span class="section-kicker">Química Orgánica · Bloque III.A</span>
+        <h1 class="headline display-title">Derivados Halogenados, <strong>Alcoholes, Fenoles y Éteres</strong></h1>
+        <p class="prose" style="margin-top: var(--space-sm);">
+          Explora los fundamentos estructurales, la polaridad de enlaces, las reglas de numeración y jerarquía IUPAC, la conversión en vivo entre fórmulas semidesarrolladas y esqueleto, y un constructor bidireccional interactivo.
+        </p>
+      </div>
+      <div class="hero-family-strip" aria-label="Familias funcionales del bloque">
+        <span class="family-pill halide"><span class="mono">R–X</span> Derivados Halogenados</span>
+        <span class="family-pill alcohol"><span class="mono">R–OH</span> Alcoholes</span>
+        <span class="family-pill phenol"><span class="mono">Ar–OH</span> Fenoles</span>
+        <span class="family-pill ether"><span class="mono">R–O–R'</span> Éteres</span>
+      </div>
+    </header>
+
+    <!-- PROGRESS TRACKER -->
+    <section class="progress-bar-panel" aria-label="Seguimiento de progreso">
+      <div class="progress-top-row">
+        <div>
+          <span class="label">Progreso del Bloque III.A</span>
+          <strong id="progress-summary-text" style="font-size: 1.05rem;">0 de 5 secciones dominadas (0%)</strong>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">
+          Reiniciar progreso
+        </button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <nav class="nav-chips" aria-label="Navegación rápida por secciones">
+        <a href="#sec-1" class="nav-chip" id="nav-chip-sec1"><span class="nav-chip-dot"></span>1. Familias y Propiedades</a>
+        <a href="#sec-2" class="nav-chip" id="nav-chip-sec2"><span class="nav-chip-dot"></span>2. Numeración y Jerarquía</a>
+        <a href="#sec-3" class="nav-chip" id="nav-chip-sec3"><span class="nav-chip-dot"></span>3. Convertidor de Fórmulas</a>
+        <a href="#sec-4" class="nav-chip" id="nav-chip-sec4"><span class="nav-chip-dot"></span>4. Constructor Bidireccional</a>
+        <a href="#sec-5" class="nav-chip" id="nav-chip-sec5"><span class="nav-chip-dot"></span>5. Tabla de Jerarquía IUPAC</a>
+      </nav>
+    </section>
+
+    <!-- SECTION 1: FAMILIAS Y PROPIEDADES (FUNDAMENTOS ESTRUCTURALES) -->
+    <section id="sec-1" class="section" aria-labelledby="title-sec-1">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">Sección 1 · Fundamentos Estructurales</span>
+          <h2 id="title-sec-1" class="headline section-title">Familias funcionales: <strong>geometría, polaridad y propiedades</strong></h2>
+          <p class="prose">Cada familia orgánica adquiere su reactividad y sus constantes físicas por la distribución electrónica de su grupo funcional característico.</p>
+        </div>
+      </div>
+
+      <div class="families-grid">
+        <!-- CARD 1: DERIVADOS HALOGENADOS -->
+        <article class="family-card halide">
+          <div class="family-card-head">
+            <div>
+              <span class="label">Halogenuros de alquilo / arilo</span>
+              <h3 class="subhead">Derivados Halogenados</h3>
+            </div>
+            <span class="formula-tag">R–X</span>
+          </div>
+          <div class="svg-box" aria-label="Diagrama vectorial de Derivados Halogenados R-X con enlace C-X resaltado">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-label="Estructura R-X mostrando el carbono sp3 unido al halógeno X con enlace polar C-X resaltado">
+              <!-- Highlight halo around C-X bond -->
+              <rect x="148" y="48" width="146" height="84" rx="18" fill="var(--pastel-halide-tint)" stroke="var(--pastel-halide-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Radical R pill -->
+              <rect x="20" y="70" width="52" height="40" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="46" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--on-surface)">R</text>
+              <!-- R - C bond -->
+              <line x1="72" y1="90" x2="122" y2="90" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- H atoms on C -->
+              <line x1="140" y1="70" x2="140" y2="34" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <text x="140" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="600" fill="var(--on-surface)">H</text>
+              <line x1="140" y1="110" x2="140" y2="146" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <text x="140" y="164" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="600" fill="var(--on-surface)">H</text>
+              <!-- Carbon atom -->
+              <circle cx="140" cy="90" r="17" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="140" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--on-surface)">C</text>
+              <!-- Highlighted C-X bond -->
+              <line x1="158" y1="90" x2="232" y2="90" stroke="var(--pastel-halide-stroke)" stroke-width="5" stroke-linecap="round"/>
+              <!-- Dipole arrow above bond -->
+              <line x1="168" y1="62" x2="224" y2="62" stroke="var(--pastel-halide-ink)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="174" y1="56" x2="174" y2="68" stroke="var(--pastel-halide-ink)" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="224,57 234,62 224,67" fill="var(--pastel-halide-ink)"/>
+              <text x="164" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--pastel-halide-ink)">δ+</text>
+              <text x="226" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--pastel-halide-ink)">δ−</text>
+              <!-- Halogen X atom -->
+              <circle cx="254" cy="90" r="20" fill="var(--surface-container-low)" stroke="var(--pastel-halide-stroke)" stroke-width="2.5"/>
+              <text x="254" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="19" font-weight="700" fill="var(--pastel-halide-ink)">X</text>
+              <!-- Lone pairs on X -->
+              <circle cx="250" cy="64" r="2" fill="var(--pastel-halide-ink)"/><circle cx="258" cy="64" r="2" fill="var(--pastel-halide-ink)"/>
+              <circle cx="250" cy="116" r="2" fill="var(--pastel-halide-ink)"/><circle cx="258" cy="116" r="2" fill="var(--pastel-halide-ink)"/>
+              <circle cx="280" cy="86" r="2" fill="var(--pastel-halide-ink)"/><circle cx="280" cy="94" r="2" fill="var(--pastel-halide-ink)"/>
+              <!-- Caption -->
+              <text x="288" y="42" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">X = F, Cl, Br, I</text>
+              <text x="221" y="176" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--pastel-halide-ink)">Enlace polar C–X (hibridación sp³)</text>
+            </svg>
+          </div>
+          <ul class="prop-list">
+            <li><strong>Sustitución:</strong> reemplazan uno o más hidrógenos por halógenos (<em>fluoro-, cloro-, bromo-, yodo-</em>).</li>
+            <li><strong>Jerarquía:</strong> tienen la <strong>misma prioridad</strong> que los radicales alquilo; los dobles y triples enlaces mandan sobre ellos.</li>
+            <li><strong>Nomenclatura simple:</strong> también aceptan forma funcional («halogenuro de…»). Nombres tradicionales: cloroformo (CHCl₃).</li>
+          </ul>
+          <div class="example-chips-row" role="group" aria-label="Ejemplos de derivados halogenados">
+            <button type="button" class="ex-chip-btn active" onclick="showFamilyExample('halide', 0, this)">2-Bromopropano</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('halide', 1, this)">4-Clorobut-1-eno</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('halide', 2, this)">Triclorometano</button>
+          </div>
+          <div class="example-detail-box" id="detail-halide"></div>
+        </article>
+
+        <!-- CARD 2: ALCOHOLES -->
+        <article class="family-card alcohol">
+          <div class="family-card-head">
+            <div>
+              <span class="label">Grupo hidroxilo alifático</span>
+              <h3 class="subhead">Alcoholes</h3>
+            </div>
+            <span class="formula-tag">R–OH</span>
+          </div>
+          <div class="svg-box" aria-label="Diagrama vectorial de Alcoholes R-OH con grupo hidroxilo -OH resaltado">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-label="Estructura R-OH mostrando enlace C-O-H angular de 104.5 grados y puentes de hidrógeno">
+              <!-- Highlight halo around -OH -->
+              <rect x="166" y="34" width="166" height="106" rx="20" fill="var(--pastel-alcohol-tint)" stroke="var(--pastel-alcohol-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Radical R -->
+              <rect x="20" y="78" width="52" height="38" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="46" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--on-surface)">R</text>
+              <!-- R - C bond -->
+              <line x1="72" y1="97" x2="112" y2="97" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <!-- CH2 node -->
+              <circle cx="132" cy="97" r="20" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="132" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="15" font-weight="700" fill="var(--on-surface)">CH₂</text>
+              <!-- C - O bond -->
+              <line x1="152" y1="97" x2="194" y2="97" stroke="var(--pastel-alcohol-stroke)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Oxygen -->
+              <circle cx="212" cy="97" r="19" fill="var(--surface-container-low)" stroke="var(--pastel-alcohol-stroke)" stroke-width="2.5"/>
+              <text x="212" y="103" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--pastel-alcohol-ink)">O</text>
+              <!-- Lone pairs on O -->
+              <circle cx="208" cy="70" r="2.2" fill="var(--pastel-alcohol-ink)"/><circle cx="216" cy="70" r="2.2" fill="var(--pastel-alcohol-ink)"/>
+              <circle cx="208" cy="124" r="2.2" fill="var(--pastel-alcohol-ink)"/><circle cx="216" cy="124" r="2.2" fill="var(--pastel-alcohol-ink)"/>
+              <!-- Bent O-H bond (~104.5 deg) -->
+              <line x1="228" y1="88" x2="262" y2="62" stroke="var(--pastel-alcohol-stroke)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="276" cy="54" r="15" fill="var(--surface-container-low)" stroke="var(--pastel-alcohol-stroke)" stroke-width="2"/>
+              <text x="276" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--pastel-alcohol-ink)">H</text>
+              <!-- Partial charges & angle -->
+              <text x="184" y="83" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--pastel-alcohol-ink)">δ−</text>
+              <text x="296" y="50" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--pastel-alcohol-ink)">δ+</text>
+              <path d="M 192 97 A 22 22 0 0 1 224 78" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+              <text x="242" y="114" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--on-surface)">~104.5°</text>
+              <!-- Hydrogen bond indicator -->
+              <line x1="292" y1="54" x2="322" y2="54" stroke="var(--pastel-alcohol-stroke)" stroke-width="2" stroke-dasharray="3 3"/>
+              <text x="325" y="58" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--pastel-alcohol-ink)">O…</text>
+              <text x="248" y="166" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--pastel-alcohol-ink)">Grupo Hidroxilo (-OH) · Puentes de H</text>
+            </svg>
+          </div>
+          <ul class="prop-list">
+            <li><strong>Puentes de hidrógeno:</strong> elevan su punto de ebullición frente a alcanos y éteres de masa similar.</li>
+            <li><strong>Solubilidad:</strong> solubles en agua hasta ~5 carbonos; al crecer la cadena predominan las interacciones hidrofóbicas.</li>
+            <li><strong>Nomenclatura:</strong> prioridad sobre enlaces múltiples y halógenos; sufijo <em>-ol</em> (o prefijo <em>hidroxi-</em> si no es principal).</li>
+          </ul>
+          <div class="example-chips-row" role="group" aria-label="Ejemplos de alcoholes">
+            <button type="button" class="ex-chip-btn active" onclick="showFamilyExample('alcohol', 0, this)">Propan-2-ol</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('alcohol', 1, this)">4-Bromopentan-2-ol</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('alcohol', 2, this)">Propano-1,2,3-triol</button>
+          </div>
+          <div class="example-detail-box" id="detail-alcohol"></div>
+        </article>
+
+        <!-- CARD 3: FENOLES -->
+        <article class="family-card phenol">
+          <div class="family-card-head">
+            <div>
+              <span class="label">Hidroxilo sobre anillo aromático</span>
+              <h3 class="subhead">Fenoles</h3>
+            </div>
+            <span class="formula-tag">Ar–OH</span>
+          </div>
+          <div class="svg-box" aria-label="Diagrama vectorial de Fenoles Ar-OH con anillo bencénico y -OH resaltado">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-label="Estructura de Fenol con anillo bencénico hexagonal y grupo -OH resaltado">
+              <!-- Benzene hexagon centered at (115, 102), r=46 -->
+              <polygon points="115,56 155,79 155,125 115,148 75,125 75,79" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Alternating double bonds inside ring -->
+              <line x1="115" y1="64" x2="148" y2="83" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="148" y1="121" x2="115" y2="140" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="82" y1="121" x2="82" y2="83" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Subtle resonance circle -->
+              <circle cx="115" cy="102" r="24" fill="none" stroke="var(--pastel-phenol-stroke)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <!-- Label inside ring -->
+              <text x="115" y="106" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--on-surface)">Ar</text>
+              <!-- Highlighted -OH region -->
+              <rect x="172" y="42" width="160" height="74" rx="18" fill="var(--pastel-phenol-tint)" stroke="var(--pastel-phenol-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- C2/C1 junction to O -->
+              <line x1="155" y1="79" x2="200" y2="79" stroke="var(--pastel-phenol-stroke)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="155" cy="79" r="5" fill="var(--pastel-phenol-stroke)"/>
+              <text x="166" y="66" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--on-surface)">C(sp²)</text>
+              <!-- Oxygen -->
+              <circle cx="220" cy="79" r="18" fill="var(--surface-container-low)" stroke="var(--pastel-phenol-stroke)" stroke-width="2.5"/>
+              <text x="220" y="85" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--pastel-phenol-ink)">O</text>
+              <!-- Lone pairs on O -->
+              <circle cx="216" cy="54" r="2" fill="var(--pastel-phenol-ink)"/><circle cx="224" cy="54" r="2" fill="var(--pastel-phenol-ink)"/>
+              <circle cx="216" cy="104" r="2" fill="var(--pastel-phenol-ink)"/><circle cx="224" cy="104" r="2" fill="var(--pastel-phenol-ink)"/>
+              <!-- O-H bond -->
+              <line x1="238" y1="79" x2="274" y2="79" stroke="var(--pastel-phenol-stroke)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="292" cy="79" r="16" fill="var(--surface-container-low)" stroke="var(--pastel-phenol-stroke)" stroke-width="2"/>
+              <text x="292" y="85" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--pastel-phenol-ink)">H</text>
+              <!-- Resonance & acidity caption -->
+              <text x="252" y="140" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--pastel-phenol-ink)">Anillo bencénico + grupo -OH</text>
+              <text x="252" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Resonancia estabiliza el ion fenóxido</text>
+            </svg>
+          </div>
+          <ul class="prop-list">
+            <li><strong>Unión directa al anillo:</strong> el grupo –OH se enlaza a un carbono aromático <em>sp²</em> (si va en cadena lateral, es un alcohol bencílico).</li>
+            <li><strong>Mayor acidez:</strong> mucho más ácidos que los alcoholes alifáticos (fenol vs ciclohexanol) gracias a la deslocalización por resonancia.</li>
+            <li><strong>Posiciones aromáticas:</strong> se numera desde el C–OH (C1) o con prefijos <em>orto- (1,2)</em>, <em>meta- (1,3)</em> y <em>para- (1,4)</em>.</li>
+          </ul>
+          <div class="example-chips-row" role="group" aria-label="Ejemplos de fenoles">
+            <button type="button" class="ex-chip-btn active" onclick="showFamilyExample('phenol', 0, this)">Fenol</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('phenol', 1, this)">3-Metilfenol</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('phenol', 2, this)">2-Bromo-3-metilfenol</button>
+          </div>
+          <div class="example-detail-box" id="detail-phenol"></div>
+        </article>
+
+        <!-- CARD 4: ÉTERES -->
+        <article class="family-card ether">
+          <div class="family-card-head">
+            <div>
+              <span class="label">Puente alcoxi entre radicales</span>
+              <h3 class="subhead">Éteres</h3>
+            </div>
+            <span class="formula-tag">R–O–R'</span>
+          </div>
+          <div class="svg-box" aria-label="Diagrama vectorial de Éteres R-O-R prima con puente de oxígeno central resaltado">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-label="Estructura R-O-R prima con puente de oxígeno central angular de 110 grados">
+              <!-- Highlight halo around central -O- bridge -->
+              <rect x="118" y="34" width="124" height="100" rx="20" fill="var(--pastel-ether-tint)" stroke="var(--pastel-ether-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Radical R (left) -->
+              <rect x="34" y="102" width="56" height="40" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="62" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--on-surface)">R</text>
+              <!-- Bond R - O -->
+              <line x1="90" y1="112" x2="158" y2="82" stroke="var(--pastel-ether-stroke)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Central Oxygen -->
+              <circle cx="180" cy="74" r="22" fill="var(--surface-container-low)" stroke="var(--pastel-ether-stroke)" stroke-width="2.5"/>
+              <text x="180" y="81" text-anchor="middle" font-family="var(--font-mono)" font-size="20" font-weight="700" fill="var(--pastel-ether-ink)">O</text>
+              <!-- Lone pairs on O -->
+              <circle cx="175" cy="44" r="2.2" fill="var(--pastel-ether-ink)"/><circle cx="185" cy="44" r="2.2" fill="var(--pastel-ether-ink)"/>
+              <circle cx="152" cy="54" r="2.2" fill="var(--pastel-ether-ink)"/><circle cx="158" cy="48" r="2.2" fill="var(--pastel-ether-ink)"/>
+              <!-- Bond O - R' -->
+              <line x1="202" y1="82" x2="270" y2="112" stroke="var(--pastel-ether-stroke)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Radical R' (right) -->
+              <rect x="270" y="102" width="56" height="40" rx="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="298" y="128" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--on-surface)">R'</text>
+              <!-- Angle arc & label -->
+              <path d="M 152 94 A 34 34 0 0 0 208 94" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.4"/>
+              <text x="180" y="122" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--on-surface)">~110°</text>
+              <text x="180" y="166" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--pastel-ether-ink)">Puente de oxígeno central (alcoxi)</text>
+            </svg>
+          </div>
+          <ul class="prop-list">
+            <li><strong>Sin puentes de H propios:</strong> al no tener enlace O–H, sus puntos de ebullición son muy inferiores a los alcoholes isómeros.</li>
+            <li><strong>Simétricos o asimétricos:</strong> los grupos R y R' pueden ser iguales o distintos, alifáticos o aromáticos (ej. anisol).</li>
+            <li><strong>Doble nomenclatura:</strong> sustitutiva IUPAC (<em>alcoxi-</em> + alcano principal, ej. metoxietano) o funcional (<em>etil metil éter</em>).</li>
+          </ul>
+          <div class="example-chips-row" role="group" aria-label="Ejemplos de éteres">
+            <button type="button" class="ex-chip-btn active" onclick="showFamilyExample('ether', 0, this)">Metoxietano</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('ether', 1, this)">Etoxietano</button>
+            <button type="button" class="ex-chip-btn" onclick="showFamilyExample('ether', 2, this)">Anisol</button>
+          </div>
+          <div class="example-detail-box" id="detail-ether"></div>
+        </article>
+      </div>
+
+      <!-- Contrast highlight: Functional Isomerism -->
+      <div class="comparison-card" aria-label="Comparación de isomería de función entre alcohol y éter">
+        <div>
+          <span class="label">Isomería de función · Misma fórmula molecular (C₂H₆O)</span>
+          <h3 class="subhead">¿Por qué el etanol hierve a 79 °C y el dimetil éter a −25 °C?</h3>
+        </div>
+        <div class="comparison-grid">
+          <div class="comp-item">
+            <strong style="color: var(--pastel-alcohol-ink);">Etanol · CH₃–CH₂–OH</strong>
+            <span><strong>P. ebullición:</strong> +79 °C (líquido a 20 °C)</span>
+            <span style="color: var(--on-surface-variant);">Posee un hidrógeno unido al oxígeno capaz de formar <strong>puentes de hidrógeno</strong> intermoleculares fuertes.</span>
+          </div>
+          <div class="comp-item">
+            <strong style="color: var(--pastel-ether-ink);">Metoximetano (Dimetil éter) · CH₃–O–CH₃</strong>
+            <span><strong>P. ebullición:</strong> −25 °C (gas a 20 °C)</span>
+            <span style="color: var(--on-surface-variant);">Sin enlace O–H: solo presenta fuerzas dipolo-dipolo débiles y fuerzas de Van der Waals entre moléculas.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="label">¿Comprendiste la estructura y polaridad de las cuatro familias?</span>
+        <button type="button" class="btn btn-progress" id="btn-prog-sec1" onclick="toggleSectionProgress('sec1')">
+          Marcar Sección 1 como completada
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: NUMERACIÓN Y JERARQUÍA -->
+    <section id="sec-2" class="section" aria-labelledby="title-sec-2">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">Sección 2 · Reglas de Prioridad</span>
+          <h2 id="title-sec-2" class="headline section-title">Numeración y jerarquía: <strong>¿por qué extremo se empieza?</strong></h2>
+          <p class="prose">Elegir la cadena principal y el sentido de numeración correcto evita casi todos los errores de formulación en evaluación.</p>
+        </div>
+      </div>
+
+      <div class="numbering-lab">
+        <div class="rules-stack">
+          <div class="rule-item">
+            <span class="label">Regla 1 · Prioridad dentro del Bloque III.A</span>
+            <strong>–OH (Alcohol / Fenol) &gt; C=C / C≡C &gt; Éter (–OR) = Halógenos (–X) = Alquilo (–R)</strong>
+            <span style="color: var(--on-surface-variant); font-size: 0.9375rem;">La cadena se numera para asignar el localizador más bajo al grupo de mayor jerarquía.</span>
+          </div>
+          <div class="rule-item">
+            <span class="label">Regla 2 · Empate Halógeno vs Radical Alquilo</span>
+            <strong>Misma prioridad en la cadena</strong>
+            <span style="color: var(--on-surface-variant); font-size: 0.9375rem;">Si no hay –OH ni insaturaciones, halógenos y alquilos compiten por el conjunto de localizadores más bajo. En empate total, decide el orden alfabético (sin prefijos <em>di-</em>, <em>tri-</em>).</span>
+          </div>
+          <div class="rule-item">
+            <span class="label">Regla 3 · Ubicación del localizador (IUPAC 1993+)</span>
+            <strong>Delante del sufijo funcional</strong>
+            <span style="color: var(--on-surface-variant); font-size: 0.9375rem;">Se recomienda escribir <span class="mono">propan-2-ol</span> o <span class="mono">pent-3-en-2-ol</span> (aunque se reconoce la forma clásica <span class="mono">2-propanol</span>).</span>
+          </div>
+          <div class="rule-item warn">
+            <span class="label">Alerta clásica de examen</span>
+            <strong>¡No cuentes el halógeno como un carbono!</strong>
+            <span style="color: var(--on-surface-variant); font-size: 0.9375rem;">En <span class="mono">CH₃CH=CHCCl₂CH₃</span> la cadena tiene 5 carbonos (<span class="mono">4,4-dicloropent-2-eno</span>), no 6 ni 7.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="label">Simulador interactivo de numeración</span>
+          <h3 class="subhead" style="margin-bottom: var(--space-sm);">Pon a prueba el sentido de numeración</h3>
+
+          <div class="mol-selector-list" id="num-mol-buttons" role="group" aria-label="Seleccionar molécula de ejemplo"></div>
+
+          <div class="toggle-group" role="group" aria-label="Elegir sentido de numeración">
+            <button type="button" class="toggle-btn active" id="btn-dir-correct" onclick="setNumberingView('correct')">Numeración IUPAC correcta</button>
+            <button type="button" class="toggle-btn" id="btn-dir-wrong" onclick="setNumberingView('wrong')">Sentido invertido (error)</button>
+          </div>
+
+          <div class="numbering-canvas" id="numbering-svg-stage" aria-live="polite"></div>
+
+          <div class="feedback-banner ok" id="numbering-feedback"></div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="label">¿Dominas los criterios de desempate y prioridad de localizadores?</span>
+        <button type="button" class="btn btn-progress" id="btn-prog-sec2" onclick="toggleSectionProgress('sec2')">
+          Marcar Sección 2 como completada
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONVERTIDOR DE FÓRMULAS -->
+    <section id="sec-3" class="section" aria-labelledby="title-sec-3">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">Sección 3 · Representación Molecular</span>
+          <h2 id="title-sec-3" class="headline section-title">Convertidor de Fórmulas: <strong>semidesarrollada y esqueleto</strong></h2>
+          <p class="prose">Selecciona un compuesto de referencia o personaliza tu propia cadena carbonada para observar al instante la fórmula semidesarrollada, el diagrama esqueleto en SVG y el nombre IUPAC.</p>
+        </div>
+      </div>
+
+      <div class="converter-layout">
+        <div class="panel">
+          <div class="control-group">
+            <label class="label" for="conv-preset-select">Cargar ejemplo clásico del Bloque III.A</label>
+            <select id="conv-preset-select" class="field-select" onchange="loadConverterPreset(this.value)">
+              <option value="custom">— Modo personalizado (edita abajo) —</option>
+              <option value="butan2ol" selected>Butan-2-ol (Alcohol secundario)</option>
+              <option value="4bromopentan2ol">4-Bromopentan-2-ol (Alcohol + Halógeno)</option>
+              <option value="2cloro2metilbutano">2-Cloro-2-metilbutano (Haluro terciario)</option>
+              <option value="4clorobut1eno">4-Clorobut-1-eno (Alqueno + Halógeno)</option>
+              <option value="glicerol">Propano-1,2,3-triol (Glicerol)</option>
+              <option value="metoxietano">Metoxietano (Etil metil éter)</option>
+              <option value="etoxietano">Etoxietano (Dietil éter)</option>
+              <option value="fenol">Fenol (Hidroxibenceno)</option>
+              <option value="3metilfenol">3-Metilfenol (m-metilfenol)</option>
+              <option value="anisol">Anisol (Metoxibenceno)</option>
+            </select>
+          </div>
+
+          <div id="conv-custom-controls">
+            <div class="control-group">
+              <label class="label" for="conv-chain-len">Longitud de cadena acíclica: <strong id="conv-len-readout">4 carbonos (but-)</strong></label>
+              <input type="range" id="conv-chain-len" min="2" max="6" value="4" oninput="updateConverterLength(this.value)" style="width: 100%; min-height: 36px;">
+            </div>
+
+            <div class="control-group">
+              <label class="label" for="conv-double-pos">Doble enlace C=C (opcional)</label>
+              <select id="conv-double-pos" class="field-select" onchange="updateConverterDouble(this.value)">
+                <option value="-1">Sin doble enlace (cadena saturada)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="label" for="conv-sub-tool">Sustituyente a colocar o quitar</label>
+              <select id="conv-sub-tool" class="field-select">
+                <option value="OH">–OH (Hidroxilo / Alcohol)</option>
+                <option value="Cl">–Cl (Cloro)</option>
+                <option value="Br">–Br (Bromo)</option>
+                <option value="F">–F (Fluoro)</option>
+                <option value="I">–I (Yodo)</option>
+                <option value="CH3">–CH₃ (Metilo — solo carbonos internos)</option>
+                <option value="CLEAR">Quitar sustituyentes del carbono</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <span class="label">Haz clic en un carbono (izq. → der.) para modificarlo</span>
+              <div class="carbon-slots" id="conv-carbon-slots"></div>
+              <span id="conv-helper-msg" style="font-size: 0.85rem; color: var(--on-surface-variant);"></span>
+            </div>
+          </div>
+
+          <div class="row-align-end" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-sm" onclick="toggleConverterNumbers()">
+              <span id="conv-num-btn-label">Ocultar numeración IUPAC en esqueleto</span>
+            </button>
+            <button type="button" class="btn btn-sm" onclick="resetConverterChain()">Limpiar cadena</button>
+          </div>
+        </div>
+
+        <div class="formula-output-card" aria-live="polite">
+          <div>
+            <span class="label">Fórmula Semidesarrollada</span>
+            <div class="condensed-display" id="conv-condensed-out"></div>
+          </div>
+
+          <div>
+            <span class="label">Fórmula Esqueleto (Enlace–Línea SVG)</span>
+            <div class="skeletal-stage" id="conv-skeletal-out"></div>
+          </div>
+
+          <div class="meta-readouts">
+            <div class="readout-tile">
+              <span class="label">Nombre Sistemático IUPAC</span>
+              <strong id="conv-iupac-out" style="font-size: 1.05rem;"></strong>
+            </div>
+            <div class="readout-tile">
+              <span class="label">Fórmula Molecular</span>
+              <strong class="mono" id="conv-molform-out" style="font-size: 1.05rem;"></strong>
+            </div>
+            <div class="readout-tile">
+              <span class="label">Familia / Nota</span>
+              <strong id="conv-family-out" style="font-size: 0.95rem;"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="label">¿Puedes leer e interconvertir ambas fórmulas sin dudar?</span>
+        <button type="button" class="btn btn-progress" id="btn-prog-sec3" onclick="toggleSectionProgress('sec3')">
+          Marcar Sección 3 como completada
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONSTRUCTOR BIDIRECCIONAL -->
+    <section id="sec-4" class="section" aria-labelledby="title-sec-4">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">Sección 4 · Práctica Interactiva</span>
+          <h2 id="title-sec-4" class="headline section-title">Constructor Bidireccional: <strong>Nombre ↔ Estructura</strong></h2>
+          <p class="prose">Alterna entre construir la molécula a partir de su nombre IUPAC y deducir el nombre correcto observando su estructura esqueleto y semidesarrollada.</p>
+        </div>
+      </div>
+
+      <div class="builder-shell">
+        <div class="builder-topbar">
+          <div class="toggle-group" role="group" aria-label="Modo del constructor bidireccional">
+            <button type="button" class="toggle-btn active" id="mode-btn-n2s" onclick="setBuilderMode('n2s')">Nombre → Estructura</button>
+            <button type="button" class="toggle-btn" id="mode-btn-s2n" onclick="setBuilderMode('s2n')">Estructura → Nombre</button>
+          </div>
+          <span class="score-pill" id="builder-score-pill">Aciertos: 0 / 12</span>
+        </div>
+
+        <!-- MODE A: NOMBRE -> ESTRUCTURA -->
+        <div id="builder-panel-n2s" class="builder-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="panel" style="background: var(--pastel-phenol-bg);">
+              <span class="label" id="n2s-counter">Reto 1 de 6 · Nombre a Estructura</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">Construye: <span class="mono" id="n2s-target-name"></span></h3>
+              <p id="n2s-target-hint" style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);"></p>
+            </div>
+
+            <div class="control-group">
+              <label class="label" for="n2s-base-type">1. Tipo de estructura base</label>
+              <select id="n2s-base-type" class="field-select" onchange="updateN2SBase(this.value)">
+                <option value="chain">Cadena acíclica (2 a 6 carbonos)</option>
+                <option value="ether">Puente éter (R–O–R')</option>
+                <option value="benzene">Anillo bencénico (Aromático / Fenol)</option>
+              </select>
+            </div>
+
+            <div id="n2s-chain-controls">
+              <div class="control-group">
+                <label class="label" for="n2s-len">2. Longitud de cadena: <strong id="n2s-len-label">4 carbonos</strong></label>
+                <input type="range" id="n2s-len" min="2" max="6" value="4" oninput="updateN2SLength(this.value)" style="width: 100%; min-height: 36px;">
+              </div>
+              <div class="control-group">
+                <label class="label" for="n2s-dbl">Doble enlace C=C (opcional)</label>
+                <select id="n2s-dbl" class="field-select" onchange="updateN2SDouble(this.value)"></select>
+              </div>
+            </div>
+
+            <div id="n2s-ether-controls" style="display: none;">
+              <div class="control-group">
+                <label class="label" for="n2s-ether-left">Radical izquierdo (R)</label>
+                <select id="n2s-ether-left" class="field-select" onchange="updateN2SEther()">
+                  <option value="1">Metil (–CH₃)</option>
+                  <option value="2">Etil (–CH₂CH₃)</option>
+                  <option value="3">Propil (–CH₂CH₂CH₃)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="label" for="n2s-ether-right">Radical derecho (R')</label>
+                <select id="n2s-ether-right" class="field-select" onchange="updateN2SEther()">
+                  <option value="1">Metil (–CH₃)</option>
+                  <option value="2" selected>Etil (–CH₂CH₃)</option>
+                  <option value="3">Propil (–CH₂CH₂CH₃)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="n2s-sub-controls">
+              <div class="control-group">
+                <label class="label" for="n2s-tool">3. Sustituyente a colocar / quitar</label>
+                <select id="n2s-tool" class="field-select">
+                  <option value="OH">–OH (Hidroxilo)</option>
+                  <option value="Cl">–Cl (Cloro)</option>
+                  <option value="Br">–Br (Bromo)</option>
+                  <option value="F">–F (Fluoro)</option>
+                  <option value="CH3">–CH₃ (Metilo)</option>
+                  <option value="CLEAR">Limpiar posición</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <span class="label">Haz clic en la posición para añadir el grupo</span>
+                <div class="carbon-slots" id="n2s-position-slots"></div>
+              </div>
+            </div>
+
+            <div class="row-align-end">
+              <button type="button" class="btn btn-primary" onclick="checkN2S()">Verificar estructura</button>
+              <button type="button" class="btn" onclick="prevN2S()">Anterior</button>
+              <button type="button" class="btn" onclick="nextN2S()">Siguiente reto</button>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="label">Tu estructura construida (Esqueleto SVG)</span>
+              <div class="skeletal-stage" id="n2s-canvas-svg"></div>
+            </div>
+            <div>
+              <span class="label">Fórmula semidesarrollada equivalente</span>
+              <div class="condensed-display" id="n2s-canvas-condensed"></div>
+            </div>
+            <div class="feedback-banner info" id="n2s-feedback" aria-live="polite">
+              Ajusta la cadena base, coloca los grupos funcionales en los carbonos correctos y presiona «Verificar estructura».
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B: ESTRUCTURA -> NOMBRE -->
+        <div id="builder-panel-s2n" class="builder-grid" style="display: none;">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="panel" style="background: var(--pastel-alcohol-bg);">
+              <span class="label" id="s2n-counter">Reto 1 de 6 · Estructura a Nombre</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">Nombra el compuesto mostrado</h3>
+              <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">Analiza el grupo funcional principal, la numeración más baja y el orden alfabético.</p>
+            </div>
+
+            <div>
+              <span class="label">Estructura Esqueleto (SVG)</span>
+              <div class="skeletal-stage" id="s2n-canvas-svg"></div>
+            </div>
+            <div>
+              <span class="label">Fórmula Semidesarrollada</span>
+              <div class="condensed-display" id="s2n-canvas-condensed"></div>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="label" for="s2n-name-input">Escribe el nombre IUPAC (o arma con fichas rápidas)</label>
+              <input type="text" id="s2n-name-input" class="field-input mono" placeholder="Ej.: 4-bromopentan-2-ol" autocomplete="off">
+            </div>
+
+            <div>
+              <span class="label" style="margin-bottom: var(--space-xs);">Fichas rápidas para armar el nombre</span>
+              <div class="token-bank" id="s2n-token-bank"></div>
+            </div>
+
+            <div class="row-align-end">
+              <button type="button" class="btn btn-primary" onclick="checkS2N()">Comprobar nombre</button>
+              <button type="button" class="btn btn-sm" onclick="clearS2NInput()">Borrar</button>
+              <button type="button" class="btn btn-sm" onclick="showS2NHint()">Pedir pista</button>
+            </div>
+
+            <div class="row-align-end">
+              <button type="button" class="btn" onclick="prevS2N()">Anterior</button>
+              <button type="button" class="btn" onclick="nextS2N()">Siguiente estructura</button>
+            </div>
+
+            <div class="feedback-banner info" id="s2n-feedback" aria-live="polite">
+              Escribe el nombre sistemático IUPAC y presiona «Comprobar nombre».
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="label">¿Completaste tus ejercicios de formulación bidireccional?</span>
+        <button type="button" class="btn btn-progress" id="btn-prog-sec4" onclick="toggleSectionProgress('sec4')">
+          Marcar Sección 4 como completada
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TABLA DE JERARQUÍA IUPAC -->
+    <section id="sec-5" class="section" aria-labelledby="title-sec-5">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">Sección 5 · Referencia Normativa</span>
+          <h2 id="title-sec-5" class="headline section-title">Tabla de <strong>Jerarquía IUPAC</strong></h2>
+          <p class="prose">Orden de preferencia de los grupos funcionales. Cuando coexisten dos funciones, la de mayor jerarquía da el sufijo principal y la secundaria pasa a prefijo sustituyente.</p>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Filtrar tabla IUPAC">
+          <button type="button" class="toggle-btn active" id="btn-iupac-all" onclick="filterIupacTable('all')">Orden completo (1.º–12.º)</button>
+          <button type="button" class="toggle-btn" id="btn-iupac-b3a" onclick="filterIupacTable('b3a')">Enfoque Bloque III.A</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Prioridad</th>
+              <th>Función</th>
+              <th>Grupo funcional</th>
+              <th>Como principal (sufijo)</th>
+              <th>Como sustituyente (prefijo)</th>
+              <th>Ámbito</th>
+            </tr>
+          </thead>
+          <tbody id="iupac-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Priority Comparator -->
+      <div class="comparator-box">
+        <div>
+          <span class="label">Comparador rápido de prioridad</span>
+          <h3 class="subhead">¿Qué grupo manda si aparecen juntos en la misma cadena?</h3>
+        </div>
+        <div class="comparator-inputs">
+          <div class="control-group" style="margin-bottom: 0;">
+            <label class="label" for="comp-group-a">Primer grupo funcional</label>
+            <select id="comp-group-a" class="field-select" onchange="updatePriorityComparator()"></select>
+          </div>
+          <div class="control-group" style="margin-bottom: 0;">
+            <label class="label" for="comp-group-b">Segundo grupo funcional</label>
+            <select id="comp-group-b" class="field-select" onchange="updatePriorityComparator()"></select>
+          </div>
+        </div>
+        <div class="feedback-banner info" id="comp-result-box" aria-live="polite"></div>
+      </div>
+
+      <div class="section-footer">
+        <span class="label">¿Consultaste la tabla de preferencia IUPAC?</span>
+        <button type="button" class="btn btn-progress" id="btn-prog-sec5" onclick="toggleSectionProgress('sec5')">
+          Marcar Sección 5 como completada
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>Química Orgánica · Bloque III.A — Derivados Halogenados, Alcoholes, Fenoles y Éteres</strong>
+      <span>Fuentes de referencia: Manuales de Formulación y Nomenclatura IUPAC (IES El Clot, FisQuiWeb, Química para Bachiller, Guía Teórico-Práctica FCF-UNSE, Ejercicios EBAU Universidad de Murcia y Elortegui).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    const DEFAULT_STATE = {
+      completedSections: {
+        sec1: false,
+        sec2: false,
+        sec3: false,
+        sec4: false,
+        sec5: false
+      },
+      solvedN2S: [],
+      solvedS2N: [],
+      converterChain: {
+        len: 4,
+        doublePos: -1,
+        subs: { 0: [], 1: ['OH'], 2: [], 3: [] }
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* ignore transient persistence error */
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.completedSections) {
+              appState.completedSections = Object.assign({}, DEFAULT_STATE.completedSections, saved.completedSections);
+            }
+            if (Array.isArray(saved.solvedN2S)) appState.solvedN2S = saved.solvedN2S;
+            if (Array.isArray(saved.solvedS2N)) appState.solvedS2N = saved.solvedS2N;
+            if (saved.converterChain && typeof saved.converterChain.len === 'number') {
+              appState.converterChain = saved.converterChain;
+            }
+          }
+        }
+      } catch (e) {
+        /* fallback to defaults */
+      }
+    }
+
+    /* =====================================================================
+       SECTION 1: FAMILY EXAMPLES
+       ===================================================================== */
+    const FAMILY_EXAMPLES = {
+      halide: [
+        {
+          name: `2-Bromopropano (Bromuro de isopropilo)`,
+          condensed: `CH₃–CH(Br)–CH₃`,
+          note: `Es necesario indicar el localizador 2 porque el bromo también podría ir en el carbono 1.`
+        },
+        {
+          name: `4-Clorobut-1-eno`,
+          condensed: `CH₂=CH–CH₂–CH₂Cl`,
+          note: `Se numera desde la izquierda porque el doble enlace C=C tiene prioridad sobre el halógeno.`
+        },
+        {
+          name: `Triclorometano (Cloroformo)`,
+          condensed: `CHCl₃`,
+          note: `Nombre común tradicional aceptado por la IUPAC junto a fluoroformo (CHF₃) y bromoformo (CHBr₃).`
+        }
+      ],
+      alcohol: [
+        {
+          name: `Propan-2-ol (Alcohol isopropílico)`,
+          condensed: `CH₃–CH(OH)–CH₃`,
+          note: `Alcohol secundario. El localizador se ubica antes del sufijo -ol según las recomendaciones IUPAC.`
+        },
+        {
+          name: `4-Bromopentan-2-ol`,
+          condensed: `CH₃–CH(OH)–CH₂–CH(Br)–CH₃`,
+          note: `El grupo –OH tiene prioridad sobre el bromo; se numera por la izquierda para dar 2 al –OH.`
+        },
+        {
+          name: `Propano-1,2,3-triol (Glicerol o Glicerina)`,
+          condensed: `CH₂(OH)–CH(OH)–CH₂(OH)`,
+          note: `Polialcohol con tres grupos hidroxilo; como el sufijo -triol inicia con consonante, se conserva la -o de propano.`
+        }
+      ],
+      phenol: [
+        {
+          name: `Fenol (Hidroxibenceno)`,
+          condensed: `C₆H₅–OH`,
+          note: `Nombre base aceptado por la IUPAC. El carbono unido al grupo –OH siempre es el carbono 1.`
+        },
+        {
+          name: `3-Metilfenol (m-metilfenol / m-cresol)`,
+          condensed: `CH₃–C₆H₄–OH (posiciones 1,3)`,
+          note: `En anillos disustituidos en posiciones 1 y 3 puede usarse el prefijo meta- (m-).`
+        },
+        {
+          name: `2-Bromo-3-metilfenol`,
+          condensed: `C₆H₃(OH)(Br)(CH₃) (posiciones 1,2,3)`,
+          note: `Se numera desde el –OH (C1) hacia los sustituyentes para obtener los localizadores más bajos (1,2,3).`
+        }
+      ],
+      ether: [
+        {
+          name: `Metoxietano (Etil metil éter)`,
+          condensed: `CH₃–O–CH₂–CH₃`,
+          note: `Éter asimétrico: el radical menor (metoxi–) nombra el sustituyente sobre la cadena principal de etano.`
+        },
+        {
+          name: `Etoxietano (Dietil éter)`,
+          condensed: `CH₃–CH₂–O–CH₂–CH₃`,
+          note: `Éter simétrico alifático; en nomenclatura funcional se antepone el prefijo di-.`
+        },
+        {
+          name: `Anisol (Metoxibenceno)`,
+          condensed: `C₆H₅–O–CH₃`,
+          note: `Éter aromático clásico: oxígeno puenteando un anillo bencénico y un grupo metilo.`
+        }
+      ]
+    };
+
+    function showFamilyExample(family, idx, btnEl) {
+      const data = FAMILY_EXAMPLES[family] && FAMILY_EXAMPLES[family][idx];
+      if (!data) return;
+      const box = document.getElementById(`detail-${family}`);
+      if (box) {
+        box.innerHTML = `<strong class="mono">${data.condensed}</strong><span><strong>${data.name}</strong></span><span style="color: var(--on-surface-variant);">${data.note}</span>`;
+      }
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll('.ex-chip-btn');
+        siblings.forEach((b) => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+    }
+
+    /* =====================================================================
+       MOLECULAR RENDERING ENGINE (SEMIDESARROLLADA + SKELETAL SVG + FORMULA)
+       ===================================================================== */
+    const ROOTS = { 2: `et`, 3: `prop`, 4: `but`, 5: `pent`, 6: `hex` };
+    const MULT = { 1: ``, 2: `di`, 3: `tri`, 4: `tetra`, 5: `penta`, 6: `hexa` };
+
+    function formatSubscripts(str) {
+      return str.replace(/0/g, `₀`).replace(/1/g, `₁`).replace(/2/g, `₂`).replace(/3/g, `₃`)
+                .replace(/4/g, `₄`).replace(/5/g, `₅`).replace(/6/g, `₆`).replace(/7/g, `₇`)
+                .replace(/8/g, `₈`).replace(/9/g, `₉`);
+    }
+
+    function computeChainChemistry(chain) {
+      const n = chain.len;
+      const dbl = chain.doublePos; // 0-based bond index between C[dbl] and C[dbl+1], or -1
+      const subs = chain.subs || {};
+
+      // Validate valence & build condensed formula
+      const parts = [];
+      let totalC = 0, totalH = 0, totalO = 0;
+      const halCount = { F: 0, Cl: 0, Br: 0, I: 0 };
+
+      for (let i = 0; i < n; i++) {
+        totalC += 1;
+        let used = 0;
+        if (i > 0) used += (dbl === i - 1 ? 2 : 1);
+        if (i < n - 1) used += (dbl === i ? 2 : 1);
+        const list = subs[i] || [];
+        used += list.length;
+
+        list.forEach((s) => {
+          if (s === `OH`) { totalO += 1; totalH += 1; }
+          else if (s === `CH3`) { totalC += 1; totalH += 3; }
+          else if (halCount[s] !== undefined) { halCount[s] += 1; }
+        });
+
+        const hCount = Math.max(0, 4 - used);
+        totalH += hCount;
+
+        let seg = `C`;
+        if (hCount === 1) seg += `H`;
+        else if (hCount > 1) seg += `H` + formatSubscripts(String(hCount));
+
+        // Attach inline substituent formatting with semantic color spans
+        const formattedSubs = list.map((s) => {
+          if (s === `OH`) return `<span class="fg-hl-oh">OH</span>`;
+          if (s === `CH3`) return `CH₃`;
+          return `<span class="fg-hl-x">${s}</span>`;
+        });
+
+        if (formattedSubs.length > 0) {
+          if (i === 0 || i === n - 1) {
+            // If only single OH/halogen on terminal carbon, attach directly or in parentheses
+            if (formattedSubs.length === 1 && list[0] !== `CH3`) {
+              seg += formattedSubs[0];
+            } else {
+              seg += formattedSubs.map((fs) => `(${fs})`).join(``);
+            }
+          } else {
+            seg += formattedSubs.map((fs) => `(${fs})`).join(``);
+          }
+        }
+
+        if (i < n - 1) {
+          const bond = (dbl === i) ? `<span class="fg-hl-dbl">=</span>` : `–`;
+          parts.push(seg + bond);
+        } else {
+          parts.push(seg);
+        }
+      }
+
+      const condensedHTML = parts.join(``);
+
+      // Molecular Formula
+      let molFormula = `C` + (totalC > 1 ? formatSubscripts(String(totalC)) : ``);
+      if (totalH > 0) molFormula += `H` + (totalH > 1 ? formatSubscripts(String(totalH)) : ``);
+      [`Br`, `Cl`, `F`, `I`].forEach((h) => {
+        if (halCount[h] > 0) molFormula += h + (halCount[h] > 1 ? formatSubscripts(String(halCount[h])) : ``);
+      });
+      if (totalO > 0) molFormula += `O` + (totalO > 1 ? formatSubscripts(String(totalO)) : ``);
+
+      // Compute IUPAC Name & Numbering
+      const numbering = computeBestNumbering(chain);
+      const iupacName = buildIupacNameFromChain(chain, numbering.dir);
+
+      return {
+        condensedHTML,
+        molFormula,
+        iupacName,
+        bestDir: numbering.dir,
+        dirReason: numbering.reason,
+        hasOH: numbering.hasOH,
+        hasDbl: dbl >= 0,
+        hasHal: (halCount.F + halCount.Cl + halCount.Br + halCount.I) > 0
+      };
+    }
+
+    function compareTuples(a, b) {
+      const len = Math.min(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        if (a[i] !== b[i]) return a[i] - b[i];
+      }
+      return a.length - b.length;
+    }
+
+    function getLocantsForDir(chain, dir) {
+      const n = chain.len;
+      const ohLocs = [];
+      const subLocs = [];
+      const alphaPairs = []; // { name, loc }
+
+      for (let i = 0; i < n; i++) {
+        const loc = (dir === 1) ? (i + 1) : (n - i);
+        const list = chain.subs[i] || [];
+        list.forEach((s) => {
+          if (s === `OH`) {
+            ohLocs.push(loc);
+          } else {
+            subLocs.push(loc);
+            const mapName = { Br: `bromo`, Cl: `cloro`, F: `fluoro`, I: `yodo`, CH3: `metil` };
+            alphaPairs.push({ name: mapName[s] || s, loc });
+          }
+        });
+      }
+      ohLocs.sort((a, b) => a - b);
+      subLocs.sort((a, b) => a - b);
+      alphaPairs.sort((a, b) => a.name.localeCompare(b.name) || a.loc - b.loc);
+
+      let dblLoc = null;
+      if (chain.doublePos >= 0) {
+        dblLoc = (dir === 1) ? (chain.doublePos + 1) : (n - (chain.doublePos + 1));
+      }
+
+      return { ohLocs, dblLoc, subLocs, alphaPairs };
+    }
+
+    function computeBestNumbering(chain) {
+      const L = getLocantsForDir(chain, 1);
+      const R = getLocantsForDir(chain, -1);
+
+      if (L.ohLocs.length > 0) {
+        const cmpOH = compareTuples(L.ohLocs, R.ohLocs);
+        if (cmpOH !== 0) {
+          const win = cmpOH < 0 ? 1 : -1;
+          const winLocs = win === 1 ? L.ohLocs : R.ohLocs;
+          const loseLocs = win === 1 ? R.ohLocs : L.ohLocs;
+          return {
+            dir: win,
+            hasOH: true,
+            reason: `El grupo –OH tiene prioridad máxima y recibe el localizador más bajo (${winLocs.join(`, `)} frente a ${loseLocs.join(`, `)}).`
+          };
+        }
+      }
+
+      if (L.dblLoc !== null) {
+        if (L.dblLoc !== R.dblLoc) {
+          const win = L.dblLoc < R.dblLoc ? 1 : -1;
+          const winD = Math.min(L.dblLoc, R.dblLoc);
+          const loseD = Math.max(L.dblLoc, R.dblLoc);
+          return {
+            dir: win,
+            hasOH: L.ohLocs.length > 0,
+            reason: `El doble enlace C=C manda sobre halógenos y alquilos, quedando en posición ${winD} (frente a ${loseD}).`
+          };
+        }
+      }
+
+      const cmpSub = compareTuples(L.subLocs, R.subLocs);
+      if (cmpSub !== 0) {
+        const win = cmpSub < 0 ? 1 : -1;
+        const winLocs = win === 1 ? L.subLocs : R.subLocs;
+        const loseLocs = win === 1 ? R.subLocs : L.subLocs;
+        return {
+          dir: win,
+          hasOH: L.ohLocs.length > 0,
+          reason: `Se elige el extremo que otorga los localizadores más bajos al conjunto de sustituyentes (${winLocs.join(`, `)} frente a ${loseLocs.join(`, `)}).`
+        };
+      }
+
+      // Alphabetical tie-breaker
+      for (let k = 0; k < L.alphaPairs.length; k++) {
+        if (L.alphaPairs[k].loc !== R.alphaPairs[k].loc) {
+          const win = L.alphaPairs[k].loc < R.alphaPairs[k].loc ? 1 : -1;
+          return {
+            dir: win,
+            hasOH: L.ohLocs.length > 0,
+            reason: `Ante igualdad numérica, se da el localizador menor al primer sustituyente en orden alfabético (${L.alphaPairs[k].name}).`
+          };
+        }
+      }
+
+      return {
+        dir: 1,
+        hasOH: L.ohLocs.length > 0,
+        reason: `Cadena simétrica: ambos extremos producen los mismos localizadores.`
+      };
+    }
+
+    function buildIupacNameFromChain(chain, dir) {
+      const n = chain.len;
+      const root = ROOTS[n] || `but`;
+      const locInfo = getLocantsForDir(chain, dir);
+
+      // Group prefixes
+      const grouped = {};
+      locInfo.alphaPairs.forEach((p) => {
+        if (!grouped[p.name]) grouped[p.name] = [];
+        grouped[p.name].push(p.loc);
+      });
+
+      const prefixOrder = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+      const prefixStr = prefixOrder.map((name) => {
+        const locs = grouped[name].sort((a, b) => a - b);
+        const mult = MULT[locs.length] || ``;
+        // Omit locant if ethane with single substituent and no OH/double bond
+        if (n === 2 && locInfo.ohLocs.length === 0 && locInfo.dblLoc === null && locs.length === 1 && prefixOrder.length === 1) {
+          return `${name}`;
+        }
+        return `${locs.join(`,`)}-${mult}${name}`;
+      }).join(`-`);
+
+      const ohCount = locInfo.ohLocs.length;
+      const hasDbl = locInfo.dblLoc !== null;
+
+      let core = ``;
+      if (!hasDbl && ohCount === 0) {
+        core = `${root}ano`;
+      } else if (hasDbl && ohCount === 0) {
+        if (n <= 3 && prefixStr === ``) core = `${root}eno`;
+        else core = `${root}-${locInfo.dblLoc}-eno`;
+      } else if (!hasDbl && ohCount === 1) {
+        if (n === 2 && prefixStr === ``) core = `etanol`;
+        else core = `${root}an-${locInfo.ohLocs[0]}-ol`;
+      } else if (!hasDbl && ohCount > 1) {
+        const multOl = MULT[ohCount] || ``;
+        core = `${root}ano-${locInfo.ohLocs.join(`,`) }-${multOl}ol`;
+      } else if (hasDbl && ohCount === 1) {
+        core = `${root}-${locInfo.dblLoc}-en-${locInfo.ohLocs[0]}-ol`;
+      } else {
+        const multOl = MULT[ohCount] || ``;
+        core = `${root}-${locInfo.dblLoc}-eno-${locInfo.ohLocs.join(`,`) }-${multOl}ol`;
+      }
+
+      if (prefixStr) {
+        const full = `${prefixStr}${core}`;
+        return full.charAt(0).toUpperCase() + full.slice(1);
+      }
+      return core.charAt(0).toUpperCase() + core.slice(1);
+    }
+
+    function renderSkeletalSVG(spec, options) {
+      const opts = Object.assign({ showNumbers: true, numberDir: 1 }, options || {});
+
+      if (spec.kind === `ether`) {
+        return renderEtherSkeletalSVG(spec, opts);
+      }
+      if (spec.kind === `aromatic`) {
+        return renderAromaticSkeletalSVG(spec, opts);
+      }
+
+      // Acyclic chain
+      const n = spec.len;
+      const dx = 58;
+      const dy = 24;
+      const totalWidth = Math.max(360, (n - 1) * dx + 150);
+      const startX = (totalWidth - (n - 1) * dx) / 2;
+      const midY = 105;
+
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        pts.push({
+          x: startX + i * dx,
+          y: midY + (i % 2 === 0 ? dy / 2 : -dy / 2)
+        });
+      }
+
+      let svgParts = [];
+      // Draw backbone bonds
+      for (let i = 0; i < n - 1; i++) {
+        const p1 = pts[i], p2 = pts[i + 1];
+        if (spec.doublePos === i) {
+          // Draw double bond
+          const vx = p2.x - p1.x, vy = p2.y - p1.y;
+          const len = Math.hypot(vx, vy);
+          const nx = -vy / len, ny = vx / len;
+          const off = 3.5;
+          svgParts.push(`<line x1="${p1.x + nx * off}" y1="${p1.y + ny * off}" x2="${p2.x + nx * off}" y2="${p2.y + ny * off}" stroke="var(--pastel-phenol-stroke)" stroke-width="2.6" stroke-linecap="round"/>`);
+          svgParts.push(`<line x1="${p1.x - nx * off}" y1="${p1.y - ny * off}" x2="${p2.x - nx * off}" y2="${p2.y - ny * off}" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>`);
+        } else {
+          svgParts.push(`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>`);
+        }
+      }
+
+      // Draw substituents
+      const subs = spec.subs || {};
+      for (let i = 0; i < n; i++) {
+        const list = subs[i] || [];
+        if (list.length === 0) continue;
+        const p = pts[i];
+        const isPeak = (i % 2 === 1); // y is above midY
+
+        list.forEach((s, idx) => {
+          let angleDeg;
+          if (i === 0 && list.length === 1) {
+            angleDeg = -152; // extends up-left cleanly
+          } else if (i === n - 1 && list.length === 1) {
+            angleDeg = isPeak ? -28 : 28; // extends cleanly right
+          } else {
+            const baseAngle = isPeak ? -90 : 90;
+            if (list.length === 1) angleDeg = baseAngle;
+            else angleDeg = baseAngle + (idx === 0 ? -26 : 26);
+          }
+
+          const rad = (angleDeg * Math.PI) / 180;
+          const bondLen = 38;
+          const tx = p.x + Math.cos(rad) * bondLen;
+          const ty = p.y + Math.sin(rad) * bondLen;
+
+          let strokeColor = `var(--on-surface)`;
+          let textColor = `var(--on-surface)`;
+          let bgFill = `var(--background)`;
+          if (s === `OH`) {
+            strokeColor = `var(--pastel-alcohol-stroke)`;
+            textColor = `var(--pastel-alcohol-ink)`;
+            bgFill = `var(--pastel-alcohol-bg)`;
+          } else if (s !== `CH3`) {
+            strokeColor = `var(--pastel-halide-stroke)`;
+            textColor = `var(--pastel-halide-ink)`;
+            bgFill = `var(--pastel-halide-bg)`;
+          }
+
+          svgParts.push(`<line x1="${p.x}" y1="${p.y}" x2="${tx}" y2="${ty}" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round"/>`);
+
+          if (s !== `CH3`) {
+            const label = s;
+            const boxW = label.length > 1 ? 30 : 22;
+            svgParts.push(`<rect x="${tx - boxW / 2}" y="${ty - 12}" width="${boxW}" height="24" rx="6" fill="${bgFill}" stroke="${strokeColor}" stroke-width="1.2"/>`);
+            svgParts.push(`<text x="${tx}" y="${ty + 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="${textColor}">${label}</text>`);
+          } else {
+            svgParts.push(`<circle cx="${tx}" cy="${ty}" r="3" fill="var(--on-surface)"/>`);
+          }
+        });
+      }
+
+      // Draw carbon numbering badges if enabled
+      if (opts.showNumbers) {
+        for (let i = 0; i < n; i++) {
+          const p = pts[i];
+          const num = opts.numberDir === 1 ? (i + 1) : (n - i);
+          const badgeY = (i % 2 === 0) ? p.y + 19 : p.y - 19;
+          const isPrimaryLoc = (subs[i] && subs[i].includes(`OH`)) || (spec.doublePos === i);
+          svgParts.push(`<circle cx="${p.x}" cy="${badgeY}" r="10.5" fill="${isPrimaryLoc ? 'var(--primary)' : 'var(--surface-container-high)'}" stroke="var(--outline)" stroke-width="1"/>`);
+          svgParts.push(`<text x="${p.x}" y="${badgeY + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="${isPrimaryLoc ? 'var(--on-primary)' : 'var(--on-surface)'}">${num}</text>`);
+        }
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalWidth} 210" role="img" aria-label="Fórmula esqueleto de la molécula">${svgParts.join('')}</svg>`;
+    }
+
+    function renderEtherSkeletalSVG(spec, opts) {
+      const leftLen = spec.leftLen || 1;
+      const rightLen = spec.rightLen || 2;
+      const nodes = [];
+      for (let i = 0; i < leftLen; i++) nodes.push(`C`);
+      nodes.push(`O`);
+      for (let i = 0; i < rightLen; i++) nodes.push(`C`);
+
+      const dx = 56;
+      const dy = 26;
+      const totalWidth = Math.max(360, (nodes.length - 1) * dx + 140);
+      const startX = (totalWidth - (nodes.length - 1) * dx) / 2;
+      const midY = 105;
+
+      const pts = nodes.map((t, i) => ({
+        type: t,
+        x: startX + i * dx,
+        y: midY + (i % 2 === 0 ? dy / 2 : -dy / 2)
+      }));
+
+      let svgParts = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const touchesO = pts[i].type === `O` || pts[i + 1].type === `O`;
+        svgParts.push(`<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[i + 1].x}" y2="${pts[i + 1].y}" stroke="${touchesO ? 'var(--pastel-ether-stroke)' : 'var(--on-surface)'}" stroke-width="${touchesO ? '3' : '2.6'}" stroke-linecap="round"/>`);
+      }
+
+      pts.forEach((p) => {
+        if (p.type === `O`) {
+          svgParts.push(`<circle cx="${p.x}" cy="${p.y}" r="15" fill="var(--pastel-ether-bg)" stroke="var(--pastel-ether-stroke)" stroke-width="2"/>`);
+          svgParts.push(`<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--pastel-ether-ink)">O</text>`);
+        }
+      });
+
+      if (opts.showNumbers) {
+        // Label major side chain carbons
+        const oIdx = leftLen;
+        const rightIsMain = rightLen >= leftLen;
+        let cNum = 1;
+        if (rightIsMain) {
+          for (let i = oIdx + 1; i < pts.length; i++) {
+            const p = pts[i];
+            const by = (i % 2 === 0) ? p.y + 18 : p.y - 18;
+            svgParts.push(`<circle cx="${p.x}" cy="${by}" r="10" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>`);
+            svgParts.push(`<text x="${p.x}" y="${by + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--on-surface)">${cNum++}</text>`);
+          }
+        } else {
+          for (let i = oIdx - 1; i >= 0; i--) {
+            const p = pts[i];
+            const by = (i % 2 === 0) ? p.y + 18 : p.y - 18;
+            svgParts.push(`<circle cx="${p.x}" cy="${by}" r="10" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>`);
+            svgParts.push(`<text x="${p.x}" y="${by + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--on-surface)">${cNum++}</text>`);
+          }
+        }
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalWidth} 200" role="img" aria-label="Fórmula esqueleto de éter">${svgParts.join('')}</svg>`;
+    }
+
+    function renderAromaticSkeletalSVG(spec, opts) {
+      const cx = 180, cy = 108, r = 46;
+      const angles = [-90, -30, 30, 90, 150, 210]; // C1 top, clockwise C2..C6
+      const verts = angles.map((deg) => {
+        const rad = (deg * Math.PI) / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad), rad };
+      });
+
+      const polyPoints = verts.map((v) => `${v.x.toFixed(1)},${v.y.toFixed(1)}`).join(` `);
+      let svgParts = [];
+      svgParts.push(`<polygon points="${polyPoints}" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.6" stroke-linejoin="round"/>`);
+      svgParts.push(`<circle cx="${cx}" cy="${cy}" r="27" fill="none" stroke="var(--pastel-phenol-stroke)" stroke-width="1.8"/>`);
+
+      const ringSubs = spec.ringSubs || {}; // { 1: 'OH', 3: 'CH3', ... } (1-based)
+      for (let pos = 1; pos <= 6; pos++) {
+        const v = verts[pos - 1];
+        const sub = ringSubs[pos];
+        if (sub) {
+          const ex = v.x + Math.cos(v.rad) * 34;
+          const ey = v.y + Math.sin(v.rad) * 34;
+
+          if (sub === `OCH3`) {
+            const ox = v.x + Math.cos(v.rad) * 28;
+            const oy = v.y + Math.sin(v.rad) * 28;
+            const mx = ox + Math.cos(v.rad + 0.6) * 30;
+            const my = oy + Math.sin(v.rad + 0.6) * 30;
+            svgParts.push(`<line x1="${v.x}" y1="${v.y}" x2="${ox}" y2="${oy}" stroke="var(--pastel-ether-stroke)" stroke-width="2.6"/>`);
+            svgParts.push(`<line x1="${ox}" y1="${oy}" x2="${mx}" y2="${my}" stroke="var(--pastel-ether-stroke)" stroke-width="2.6"/>`);
+            svgParts.push(`<circle cx="${ox}" cy="${oy}" r="13" fill="var(--pastel-ether-bg)" stroke="var(--pastel-ether-stroke)" stroke-width="1.8"/>`);
+            svgParts.push(`<text x="${ox}" y="${oy + 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--pastel-ether-ink)">O</text>`);
+          } else {
+            let strokeColor = `var(--on-surface)`;
+            let textColor = `var(--on-surface)`;
+            let bgFill = `var(--background)`;
+            if (sub === `OH`) {
+              strokeColor = `var(--pastel-phenol-stroke)`;
+              textColor = `var(--pastel-phenol-ink)`;
+              bgFill = `var(--pastel-phenol-bg)`;
+            } else if (sub !== `CH3`) {
+              strokeColor = `var(--pastel-halide-stroke)`;
+              textColor = `var(--pastel-halide-ink)`;
+              bgFill = `var(--pastel-halide-bg)`;
+            }
+            svgParts.push(`<line x1="${v.x}" y1="${v.y}" x2="${ex}" y2="${ey}" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round"/>`);
+            if (sub !== `CH3`) {
+              const boxW = sub.length > 1 ? 30 : 22;
+              svgParts.push(`<rect x="${ex - boxW / 2}" y="${ey - 12}" width="${boxW}" height="24" rx="6" fill="${bgFill}" stroke="${strokeColor}" stroke-width="1.2"/>`);
+              svgParts.push(`<text x="${ex}" y="${ey + 5}" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="${textColor}">${sub}</text>`);
+            }
+          }
+        }
+
+        if (opts.showNumbers) {
+          const nx = cx + (r - 13) * Math.cos(v.rad);
+          const ny = cy + (r - 13) * Math.sin(v.rad);
+          svgParts.push(`<text x="${nx}" y="${ny + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--on-surface-variant)">${pos}</text>`);
+        }
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="Fórmula esqueleto de compuesto aromático">${svgParts.join('')}</svg>`;
+    }
+
+    /* =====================================================================
+       SECTION 2: NUMBERING SIMULATOR
+       ===================================================================== */
+    const NUMBERING_CASES = [
+      {
+        id: `4-bromo-2-metilhexano`,
+        label: `4-Bromo-2-metilhexano`,
+        chain: { kind: `chain`, len: 6, doublePos: -1, subs: { 1: [`CH3`], 3: [`Br`] } },
+        correctDir: 1,
+        okMsg: `Correcto (izq. → der.): ambos sustituyentes tienen igual jerarquía. Numerando desde la izquierda se obtiene (2, 4), menor que (3, 5) desde la derecha. Luego se citan por orden alfabético: 4-bromo-2-metilhexano.`,
+        badMsg: `Sentido invertido (der. → izq.): daría 3-bromo-5-metilhexano (3, 5). Como halógeno y metilo tienen la misma prioridad, gana la numeración más baja (2, 4).`
+      },
+      {
+        id: `pent-3-en-2-ol`,
+        label: `Pent-3-en-2-ol`,
+        chain: { kind: `chain`, len: 5, doublePos: 2, subs: { 1: [`OH`] } },
+        correctDir: 1,
+        okMsg: `Correcto (izq. → der.): el grupo hidroxilo –OH tiene prioridad sobre el doble enlace C=C. Recibe el localizador 2 y el doble enlace queda en 3: pent-3-en-2-ol.`,
+        badMsg: `Sentido invertido (der. → izq.): dejaría al doble enlace en 2 pero enviaría el –OH al carbono 4 (pent-2-en-4-ol), violando la prioridad del –OH.`
+      },
+      {
+        id: `4,4-dicloropent-2-eno`,
+        label: `4,4-Dicloropent-2-eno`,
+        chain: { kind: `chain`, len: 5, doublePos: 1, subs: { 3: [`Cl`, `Cl`] } },
+        correctDir: 1,
+        okMsg: `Correcto (izq. → der.): el doble enlace C=C manda sobre los halógenos y queda en C2 (frente a C3 desde la derecha). Los dos átomos de cloro no suman carbonos a la cadena: 4,4-dicloropent-2-eno.`,
+        badMsg: `Sentido invertido (der. → izq.): aunque daría 2,2-dicloro, enviaría el doble enlace a C3 (2,2-dicloropent-3-eno). Las insaturaciones siempre mandan sobre los halógenos.`
+      },
+      {
+        id: `4-clorobut-1-eno`,
+        label: `4-Clorobut-1-eno`,
+        chain: { kind: `chain`, len: 4, doublePos: 0, subs: { 3: [`Cl`] } },
+        correctDir: 1,
+        okMsg: `Correcto (izq. → der.): el doble enlace recibe la posición 1 y el cloro queda en el carbono 4: 4-clorobut-1-eno.`,
+        badMsg: `Sentido invertido (der. → izq.): daría 1-clorobut-3-eno, incorrecto porque el doble enlace tiene prioridad sobre el sustituyente cloro.`
+      },
+      {
+        id: `pent-2-eno-1,5-diol`,
+        label: `Pent-2-eno-1,5-diol`,
+        chain: { kind: `chain`, len: 5, doublePos: 1, subs: { 0: [`OH`], 4: [`OH`] } },
+        correctDir: 1,
+        okMsg: `Correcto (izq. → der.): los grupos –OH quedan en (1, 5) por ambos extremos. Al haber empate en la función principal, el desempate lo decide el doble enlace: 2 frente a 3.`,
+        badMsg: `Sentido invertido (der. → izq.): los –OH siguen en (1, 5), pero el doble enlace quedaría en posición 3 (pent-3-eno-1,5-diol) en lugar de 2.`
+      }
+    ];
+
+    let activeNumCaseIdx = 0;
+    let activeNumView = `correct`;
+
+    function initNumberingLab() {
+      const container = document.getElementById(`num-mol-buttons`);
+      if (!container) return;
+      container.innerHTML = NUMBERING_CASES.map((c, idx) =>
+        `<button type="button" class="ex-chip-btn ${idx === 0 ? 'active' : ''}" onclick="selectNumberingCase(${idx}, this)">${c.label}</button>`
+      ).join(``);
+      renderNumberingLab();
+    }
+
+    function selectNumberingCase(idx, btn) {
+      activeNumCaseIdx = idx;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.ex-chip-btn`).forEach((b) => b.classList.remove(`active`));
+        btn.classList.add(`active`);
+      }
+      renderNumberingLab();
+    }
+
+    function setNumberingView(mode) {
+      activeNumView = mode;
+      const bOk = document.getElementById(`btn-dir-correct`);
+      const bBad = document.getElementById(`btn-dir-wrong`);
+      if (bOk) bOk.classList.toggle(`active`, mode === `correct`);
+      if (bBad) bBad.classList.toggle(`active`, mode === `wrong`);
+      renderNumberingLab();
+    }
+
+    function renderNumberingLab() {
+      const item = NUMBERING_CASES[activeNumCaseIdx];
+      if (!item) return;
+      const dir = (activeNumView === `correct`) ? item.correctDir : -item.correctDir;
+      const stage = document.getElementById(`numbering-svg-stage`);
+      const fb = document.getElementById(`numbering-feedback`);
+      if (stage) {
+        stage.innerHTML = renderSkeletalSVG(item.chain, { showNumbers: true, numberDir: dir });
+      }
+      if (fb) {
+        fb.className = `feedback-banner ${activeNumView === 'correct' ? 'ok' : 'bad'}`;
+        fb.textContent = (activeNumView === `correct`) ? item.okMsg : item.badMsg;
+      }
+    }
+
+    /* =====================================================================
+       SECTION 3: FORMULA CONVERTER
+       ===================================================================== */
+    const CONVERTER_PRESETS = {
+      butan2ol: {
+        kind: `chain`, len: 4, doublePos: -1, subs: { 0: [], 1: [`OH`], 2: [], 3: [] },
+        family: `Alcohol secundario`
+      },
+      '4bromopentan2ol': {
+        kind: `chain`, len: 5, doublePos: -1, subs: { 0: [], 1: [`OH`], 2: [], 3: [`Br`], 4: [] },
+        family: `Alcohol halogenado`
+      },
+      '2cloro2metilbutano': {
+        kind: `chain`, len: 4, doublePos: -1, subs: { 0: [], 1: [`Cl`, `CH3`], 2: [], 3: [] },
+        family: `Derivado halogenado terciario`
+      },
+      '4clorobut1eno': {
+        kind: `chain`, len: 4, doublePos: 0, subs: { 0: [], 1: [], 2: [], 3: [`Cl`] },
+        family: `Alqueno halogenado`
+      },
+      glicerol: {
+        kind: `chain`, len: 3, doublePos: -1, subs: { 0: [`OH`], 1: [`OH`], 2: [`OH`] },
+        family: `Polialcohol (Glicerol)`
+      },
+      metoxietano: {
+        kind: `ether`, leftLen: 1, rightLen: 2,
+        condensedHTML: `CH₃–<span class="fg-hl-o">O</span>–CH₂–CH₃`,
+        molFormula: `C₃H₈O`,
+        iupacName: `Metoxietano (Etil metil éter)`,
+        family: `Éter alifático asimétrico`
+      },
+      etoxietano: {
+        kind: `ether`, leftLen: 2, rightLen: 2,
+        condensedHTML: `CH₃–CH₂–<span class="fg-hl-o">O</span>–CH₂–CH₃`,
+        molFormula: `C₄H₁₀O`,
+        iupacName: `Etoxietano (Dietil éter)`,
+        family: `Éter alifático simétrico`
+      },
+      fenol: {
+        kind: `aromatic`, ringSubs: { 1: `OH` },
+        condensedHTML: `C₆H₅–<span class="fg-hl-oh">OH</span>`,
+        molFormula: `C₆H₆O`,
+        iupacName: `Fenol (Hidroxibenceno)`,
+        family: `Fenol simple`
+      },
+      '3metilfenol': {
+        kind: `aromatic`, ringSubs: { 1: `OH`, 3: `CH3` },
+        condensedHTML: `CH₃–C₆H₄–<span class="fg-hl-oh">OH</span> (1,3)`,
+        molFormula: `C₇H₈O`,
+        iupacName: `3-Metilfenol (m-metilfenol)`,
+        family: `Fenol sustituido`
+      },
+      anisol: {
+        kind: `aromatic`, ringSubs: { 1: `OCH3` },
+        condensedHTML: `C₆H₅–<span class="fg-hl-o">O</span>–CH₃`,
+        molFormula: `C₇H₈O`,
+        iupacName: `Metoxibenceno (Anisol)`,
+        family: `Éter aromático`
+      }
+    };
+
+    let activePresetKey = `butan2ol`;
+    let convShowNumbers = true;
+
+    function loadConverterPreset(key) {
+      activePresetKey = key;
+      const customBox = document.getElementById(`conv-custom-controls`);
+      if (key === `custom`) {
+        if (customBox) customBox.style.display = `block`;
+        renderConverterCustom();
+        return;
+      }
+      const p = CONVERTER_PRESETS[key];
+      if (!p) return;
+
+      if (p.kind === `chain`) {
+        appState.converterChain = {
+          len: p.len,
+          doublePos: p.doublePos,
+          subs: JSON.parse(JSON.stringify(p.subs))
+        };
+        if (customBox) customBox.style.display = `block`;
+        syncConverterSlidersFromState();
+        renderConverterCustom(p.family);
+        persistState();
+      } else {
+        // Ether or aromatic preset
+        if (customBox) customBox.style.display = `none`;
+        const cond = document.getElementById(`conv-condensed-out`);
+        const skel = document.getElementById(`conv-skeletal-out`);
+        const iupac = document.getElementById(`conv-iupac-out`);
+        const mform = document.getElementById(`conv-molform-out`);
+        const fam = document.getElementById(`conv-family-out`);
+
+        if (cond) cond.innerHTML = p.condensedHTML;
+        if (skel) skel.innerHTML = renderSkeletalSVG(p, { showNumbers: convShowNumbers, numberDir: 1 });
+        if (iupac) iupac.textContent = p.iupacName;
+        if (mform) mform.textContent = p.molFormula;
+        if (fam) fam.textContent = p.family;
+      }
+    }
+
+    function syncConverterSlidersFromState() {
+      const lenSlider = document.getElementById(`conv-chain-len`);
+      const lenOut = document.getElementById(`conv-len-readout`);
+      const len = appState.converterChain.len;
+      if (lenSlider) lenSlider.value = String(len);
+      if (lenOut) lenOut.textContent = `${len} carbonos (${ROOTS[len]}-)`;
+
+      const dblSel = document.getElementById(`conv-double-pos`);
+      if (dblSel) {
+        let opts = `<option value="-1">Sin doble enlace (cadena saturada)</option>`;
+        for (let i = 0; i < len - 1; i++) {
+          opts += `<option value="${i}">Entre C${i + 1} y C${i + 2}</option>`;
+        }
+        dblSel.innerHTML = opts;
+        dblSel.value = String(appState.converterChain.doublePos);
+      }
+      renderConverterCarbonSlots();
+    }
+
+    function renderConverterCarbonSlots() {
+      const slots = document.getElementById(`conv-carbon-slots`);
+      if (!slots) return;
+      const len = appState.converterChain.len;
+      let html = ``;
+      for (let i = 0; i < len; i++) {
+        const list = appState.converterChain.subs[i] || [];
+        const label = list.length > 0 ? `C${i + 1} (${list.join(',')})` : `C${i + 1}`;
+        html += `<button type="button" class="carbon-slot-btn ${list.length > 0 ? 'has-sub' : ''}" onclick="clickConverterCarbon(${i})">${label}</button>`;
+      }
+      slots.innerHTML = html;
+    }
+
+    function updateConverterLength(val) {
+      const newLen = Math.max(2, Math.min(6, parseInt(val, 10) || 4));
+      const selPreset = document.getElementById(`conv-preset-select`);
+      if (selPreset) selPreset.value = `custom`;
+      activePresetKey = `custom`;
+
+      appState.converterChain.len = newLen;
+      if (appState.converterChain.doublePos >= newLen - 1) {
+        appState.converterChain.doublePos = -1;
+      }
+      const nextSubs = {};
+      for (let i = 0; i < newLen; i++) {
+        nextSubs[i] = appState.converterChain.subs[i] || [];
+      }
+      appState.converterChain.subs = nextSubs;
+      syncConverterSlidersFromState();
+      renderConverterCustom();
+      persistState();
+    }
+
+    function updateConverterDouble(val) {
+      const selPreset = document.getElementById(`conv-preset-select`);
+      if (selPreset) selPreset.value = `custom`;
+      activePresetKey = `custom`;
+
+      appState.converterChain.doublePos = parseInt(val, 10);
+      // Ensure valence isn't exceeded on double-bonded carbons
+      const d = appState.converterChain.doublePos;
+      if (d >= 0) {
+        [d, d + 1].forEach((ci) => {
+          const cur = appState.converterChain.subs[ci] || [];
+          const maxAllowed = (ci === 0 || ci === appState.converterChain.len - 1) ? 2 : 1;
+          if (cur.length > maxAllowed) appState.converterChain.subs[ci] = cur.slice(0, maxAllowed);
+        });
+      }
+      renderConverterCarbonSlots();
+      renderConverterCustom();
+      persistState();
+    }
+
+    function clickConverterCarbon(idx) {
+      const selPreset = document.getElementById(`conv-preset-select`);
+      if (selPreset) selPreset.value = `custom`;
+      activePresetKey = `custom`;
+
+      const toolEl = document.getElementById(`conv-sub-tool`);
+      const helperEl = document.getElementById(`conv-helper-msg`);
+      const tool = toolEl ? toolEl.value : `OH`;
+      const chain = appState.converterChain;
+      if (helperEl) helperEl.textContent = ``;
+
+      if (tool === `CLEAR`) {
+        chain.subs[idx] = [];
+      } else {
+        if (tool === `CH3` && (idx === 0 || idx === chain.len - 1)) {
+          if (helperEl) helperEl.textContent = `Un metilo en C1 o C${chain.len} alargaría la cadena principal. Aumenta la longitud arriba o colócalo en un carbono interno.`;
+          return;
+        }
+        // Check available valence
+        let used = 0;
+        if (idx > 0) used += (chain.doublePos === idx - 1 ? 2 : 1);
+        if (idx < chain.len - 1) used += (chain.doublePos === idx ? 2 : 1);
+        const cur = chain.subs[idx] || [];
+        if (used + cur.length >= 4) {
+          if (helperEl) helperEl.textContent = `El carbono seleccionado ya completó sus 4 enlaces covalentes.`;
+          return;
+        }
+        cur.push(tool);
+        chain.subs[idx] = cur;
+      }
+      renderConverterCarbonSlots();
+      renderConverterCustom();
+      persistState();
+    }
+
+    function resetConverterChain() {
+      const selPreset = document.getElementById(`conv-preset-select`);
+      if (selPreset) selPreset.value = `custom`;
+      activePresetKey = `custom`;
+      const customBox = document.getElementById(`conv-custom-controls`);
+      if (customBox) customBox.style.display = `block`;
+
+      const len = appState.converterChain.len;
+      appState.converterChain.doublePos = -1;
+      appState.converterChain.subs = {};
+      for (let i = 0; i < len; i++) appState.converterChain.subs[i] = [];
+      const helperEl = document.getElementById(`conv-helper-msg`);
+      if (helperEl) helperEl.textContent = ``;
+      syncConverterSlidersFromState();
+      renderConverterCustom();
+      persistState();
+    }
+
+    function toggleConverterNumbers() {
+      convShowNumbers = !convShowNumbers;
+      const lbl = document.getElementById(`conv-num-btn-label`);
+      if (lbl) lbl.textContent = convShowNumbers ? `Ocultar numeración IUPAC en esqueleto` : `Mostrar numeración IUPAC en esqueleto`;
+      if (activePresetKey === `custom` || CONVERTER_PRESETS[activePresetKey]?.kind === `chain`) {
+        renderConverterCustom();
+      } else {
+        loadConverterPreset(activePresetKey);
+      }
+    }
+
+    function renderConverterCustom(familyOverride) {
+      const chain = Object.assign({ kind: `chain` }, appState.converterChain);
+      const res = computeChainChemistry(chain);
+
+      const cond = document.getElementById(`conv-condensed-out`);
+      const skel = document.getElementById(`conv-skeletal-out`);
+      const iupac = document.getElementById(`conv-iupac-out`);
+      const mform = document.getElementById(`conv-molform-out`);
+      const fam = document.getElementById(`conv-family-out`);
+
+      if (cond) cond.innerHTML = res.condensedHTML;
+      if (skel) skel.innerHTML = renderSkeletalSVG(chain, { showNumbers: convShowNumbers, numberDir: res.bestDir });
+      if (iupac) iupac.textContent = res.iupacName;
+      if (mform) mform.textContent = res.molFormula;
+      if (fam) {
+        if (familyOverride) fam.textContent = familyOverride;
+        else if (res.hasOH) fam.textContent = res.hasHal ? `Alcohol halogenado` : `Alcohol alifático`;
+        else if (res.hasHal) fam.textContent = res.hasDbl ? `Alqueno halogenado` : `Derivado halogenado`;
+        else if (res.hasDbl) fam.textContent = `Alqueno`;
+        else fam.textContent = `Alcano`;
+      }
+    }
+
+    /* =====================================================================
+       SECTION 4: BIDIRECTIONAL CONSTRUCTOR (N2S & S2N)
+       ===================================================================== */
+    const N2S_CHALLENGES = [
+      {
+        id: `n2s-1`,
+        targetName: `2-Bromopropano`,
+        hint: `Cadena de 3 carbonos con un átomo de bromo en el carbono 2.`,
+        type: `chain`,
+        expectedIupac: `2-bromopropano`
+      },
+      {
+        id: `n2s-2`,
+        targetName: `Butan-2-ol`,
+        hint: `Cadena saturada de 4 carbonos con un grupo –OH en posición 2.`,
+        type: `chain`,
+        expectedIupac: `butan-2-ol`
+      },
+      {
+        id: `n2s-3`,
+        targetName: `4-Clorobut-1-eno`,
+        hint: `Cadena de 4 carbonos con doble enlace en C1 y cloro en C4.`,
+        type: `chain`,
+        expectedIupac: `4-clorobut-1-eno`
+      },
+      {
+        id: `n2s-4`,
+        targetName: `4-Bromopentan-2-ol`,
+        hint: `Cadena de 5 carbonos: el –OH manda en C2 y el bromo queda en C4.`,
+        type: `chain`,
+        expectedIupac: `4-bromopentan-2-ol`
+      },
+      {
+        id: `n2s-5`,
+        targetName: `Metoxietano (etil metil éter)`,
+        hint: `Selecciona estructura «Puente éter» con un radical metil (1 C) y un radical etil (2 C).`,
+        type: `ether`,
+        expectedPairs: [[1, 2], [2, 1]]
+      },
+      {
+        id: `n2s-6`,
+        targetName: `3-Metilfenol (m-metilfenol)`,
+        hint: `Selecciona «Anillo bencénico», coloca –OH en C1 y –CH₃ en C3 (o posición meta equivalente C5).`,
+        type: `benzene`,
+        checkRing: (subs) => {
+          const keys = Object.keys(subs).filter((k) => subs[k]);
+          if (keys.length !== 2) return false;
+          const ohPos = keys.find((k) => subs[k] === `OH`);
+          const mePos = keys.find((k) => subs[k] === `CH3`);
+          if (!ohPos || !mePos) return false;
+          const diff = Math.abs(Number(ohPos) - Number(mePos));
+          return diff === 2 || diff === 4; // meta relationship on 6-ring!
+        }
+      }
+    ];
+
+    const S2N_CHALLENGES = [
+      {
+        id: `s2n-1`,
+        spec: { kind: `chain`, len: 4, doublePos: -1, subs: { 1: [`Cl`] } },
+        accepted: [`2-clorobutano`],
+        displayAnswer: `2-clorobutano`,
+        hints: [
+          `Cadena principal de 4 carbonos (but-) con un sustituyente cloro.`,
+          `Numera desde la izquierda para que el cloro reciba el localizador 2.`
+        ],
+        tokens: [`2-`, `3-`, `cloro`, `bromo`, `butano`, `pentano`]
+      },
+      {
+        id: `s2n-2`,
+        spec: { kind: `chain`, len: 5, doublePos: 2, subs: { 1: [`OH`] } },
+        accepted: [`pent-3-en-2-ol`, `3-penten-2-ol`],
+        displayAnswer: `pent-3-en-2-ol`,
+        hints: [
+          `Cadena de 5 carbonos (pent-) con un grupo –OH y un doble enlace C=C.`,
+          `El –OH tiene prioridad sobre el doble enlace: queda en C2 y el doble enlace en C3.`
+        ],
+        tokens: [`pent-`, `3-en-`, `2-en-`, `2-ol`, `4-ol`, `hidroxi`]
+      },
+      {
+        id: `s2n-3`,
+        spec: { kind: `chain`, len: 4, doublePos: -1, subs: { 1: [`Cl`, `CH3`] } },
+        accepted: [`2-cloro-2-metilbutano`],
+        displayAnswer: `2-cloro-2-metilbutano`,
+        hints: [
+          `Cadena de 4 carbonos con dos sustituyentes en el mismo carbono (cloro y metilo).`,
+          `Cítalos por orden alfabético: primero cloro, luego metil, ambos en C2.`
+        ],
+        tokens: [`2-`, `3-`, `cloro-`, `metil`, `butano`, `2,2-`]
+      },
+      {
+        id: `s2n-4`,
+        spec: { kind: `ether`, leftLen: 2, rightLen: 2 },
+        condensedOverride: `CH₃–CH₂–<span class="fg-hl-o">O</span>–CH₂–CH₃`,
+        accepted: [`etoxietano`, `dietil eter`, `dietiléter`, `eter dietilico`],
+        displayAnswer: `etoxietano (dietil éter)`,
+        hints: [
+          `Es un éter simétrico con dos grupos etilo (2 C) unidos al oxígeno central.`,
+          `En nomenclatura sustitutiva IUPAC: prefijo etoxi- sobre etano.`
+        ],
+        tokens: [`etoxi`, `metoxi`, `etano`, `dietil `, `éter`, `propano`]
+      },
+      {
+        id: `s2n-5`,
+        spec: { kind: `aromatic`, ringSubs: { 1: `OH`, 2: `Br` } },
+        condensedOverride: `C₆H₄(OH)(Br) (posiciones 1,2)`,
+        accepted: [`2-bromofenol`, `o-bromofenol`, `orto-bromofenol`],
+        displayAnswer: `2-bromofenol (o-bromofenol)`,
+        hints: [
+          `Anillo bencénico con grupo –OH (fenol) y un átomo de bromo adyacente.`,
+          `El carbono del –OH es C1, por lo que el bromo queda en posición 2 (u orto-).`
+        ],
+        tokens: [`2-`, `3-`, `o-`, `bromo`, `fenol`, `benceno`]
+      },
+      {
+        id: `s2n-6`,
+        spec: { kind: `chain`, len: 6, doublePos: -1, subs: { 1: [`CH3`], 3: [`Br`] } },
+        accepted: [`4-bromo-2-metilhexano`],
+        displayAnswer: `4-bromo-2-metilhexano`,
+        hints: [
+          `Cadena de 6 carbonos (hexano). Halógeno y metilo tienen igual prioridad.`,
+          `Desde la izquierda obtienen (2, 4), mejor que (3, 5). Orden alfabético: bromo antes que metil.`
+        ],
+        tokens: [`4-`, `2-`, `3-`, `5-`, `bromo-`, `metil`, `hexano`]
+      }
+    ];
+
+    let n2sIdx = 0;
+    let s2nIdx = 0;
+    let s2nHintLevel = 0;
+
+    let n2sWork = {
+      base: `chain`,
+      len: 3,
+      doublePos: -1,
+      subs: { 0: [], 1: [], 2: [] },
+      etherLeft: 1,
+      etherRight: 2,
+      ringSubs: {}
+    };
+
+    function setBuilderMode(mode) {
+      const pN2S = document.getElementById(`builder-panel-n2s`);
+      const pS2N = document.getElementById(`builder-panel-s2n`);
+      const bN2S = document.getElementById(`mode-btn-n2s`);
+      const bS2N = document.getElementById(`mode-btn-s2n`);
+      if (pN2S) pN2S.style.display = mode === `n2s` ? `grid` : `none`;
+      if (pS2N) pS2N.style.display = mode === `s2n` ? `grid` : `none`;
+      if (bN2S) bN2S.classList.toggle(`active`, mode === `n2s`);
+      if (bS2N) bS2N.classList.toggle(`active`, mode === `s2n`);
+    }
+
+    function updateScorePill() {
+      const total = appState.solvedN2S.length + appState.solvedS2N.length;
+      const pill = document.getElementById(`builder-score-pill`);
+      if (pill) pill.textContent = `Aciertos: ${total} / ${N2S_CHALLENGES.length + S2N_CHALLENGES.length}`;
+    }
+
+    function loadN2SChallenge() {
+      const c = N2S_CHALLENGES[n2sIdx];
+      if (!c) return;
+      const cnt = document.getElementById(`n2s-counter`);
+      const tgt = document.getElementById(`n2s-target-name`);
+      const hint = document.getElementById(`n2s-target-hint`);
+      const fb = document.getElementById(`n2s-feedback`);
+      if (cnt) cnt.textContent = `Reto ${n2sIdx + 1} de ${N2S_CHALLENGES.length} · Nombre a Estructura`;
+      if (tgt) tgt.textContent = c.targetName;
+      if (hint) hint.textContent = c.hint;
+      if (fb) {
+        const alreadySolved = appState.solvedN2S.includes(c.id);
+        fb.className = `feedback-banner ${alreadySolved ? 'ok' : 'info'}`;
+        fb.textContent = alreadySolved
+          ? `¡Ya dominaste este reto! Puedes reconstruirlo o pasar al siguiente.`
+          : `Ajusta la estructura base, coloca los sustituyentes y presiona «Verificar estructura».`;
+      }
+
+      // Reset workspace cleanly
+      n2sWork = {
+        base: `chain`,
+        len: 4,
+        doublePos: -1,
+        subs: { 0: [], 1: [], 2: [], 3: [] },
+        etherLeft: 1,
+        etherRight: 2,
+        ringSubs: {}
+      };
+      const baseSel = document.getElementById(`n2s-base-type`);
+      if (baseSel) baseSel.value = `chain`;
+      updateN2SBase(`chain`);
+    }
+
+    function updateN2SBase(base) {
+      n2sWork.base = base;
+      const cChain = document.getElementById(`n2s-chain-controls`);
+      const cEther = document.getElementById(`n2s-ether-controls`);
+      const cSubs = document.getElementById(`n2s-sub-controls`);
+      if (cChain) cChain.style.display = (base === `chain`) ? `block` : `none`;
+      if (cEther) cEther.style.display = (base === `ether`) ? `block` : `none`;
+      if (cSubs) cSubs.style.display = (base === `ether`) ? `none` : `block`;
+
+      if (base === `chain`) {
+        const lEl = document.getElementById(`n2s-len`);
+        if (lEl) lEl.value = String(n2sWork.len);
+        const lLbl = document.getElementById(`n2s-len-label`);
+        if (lLbl) lLbl.textContent = `${n2sWork.len} carbonos`;
+        populateN2SDoubleSelect();
+      }
+      renderN2SSlots();
+      renderN2SPreview();
+    }
+
+    function populateN2SDoubleSelect() {
+      const sel = document.getElementById(`n2s-dbl`);
+      if (!sel) return;
+      let html = `<option value="-1">Sin doble enlace</option>`;
+      for (let i = 0; i < n2sWork.len - 1; i++) {
+        html += `<option value="${i}">Entre C${i + 1} y C${i + 2}</option>`;
+      }
+      sel.innerHTML = html;
+      sel.value = String(n2sWork.doublePos);
+    }
+
+    function updateN2SLength(val) {
+      n2sWork.len = Math.max(2, Math.min(6, parseInt(val, 10) || 4));
+      if (n2sWork.doublePos >= n2sWork.len - 1) n2sWork.doublePos = -1;
+      const next = {};
+      for (let i = 0; i < n2sWork.len; i++) next[i] = n2sWork.subs[i] || [];
+      n2sWork.subs = next;
+      const lbl = document.getElementById(`n2s-len-label`);
+      if (lbl) lbl.textContent = `${n2sWork.len} carbonos`;
+      populateN2SDoubleSelect();
+      renderN2SSlots();
+      renderN2SPreview();
+    }
+
+    function updateN2SDouble(val) {
+      n2sWork.doublePos = parseInt(val, 10);
+      const d = n2sWork.doublePos;
+      if (d >= 0) {
+        [d, d + 1].forEach((ci) => {
+          const cur = n2sWork.subs[ci] || [];
+          const maxAllowed = (ci === 0 || ci === n2sWork.len - 1) ? 2 : 1;
+          if (cur.length > maxAllowed) n2sWork.subs[ci] = cur.slice(0, maxAllowed);
+        });
+      }
+      renderN2SSlots();
+      renderN2SPreview();
+    }
+
+    function updateN2SEther() {
+      const l = document.getElementById(`n2s-ether-left`);
+      const r = document.getElementById(`n2s-ether-right`);
+      n2sWork.etherLeft = parseInt(l ? l.value : `1`, 10);
+      n2sWork.etherRight = parseInt(r ? r.value : `2`, 10);
+      renderN2SPreview();
+    }
+
+    function renderN2SSlots() {
+      const box = document.getElementById(`n2s-position-slots`);
+      if (!box) return;
+      if (n2sWork.base === `chain`) {
+        let html = ``;
+        for (let i = 0; i < n2sWork.len; i++) {
+          const list = n2sWork.subs[i] || [];
+          const txt = list.length > 0 ? `C${i + 1} (${list.join(',')})` : `C${i + 1}`;
+          html += `<button type="button" class="carbon-slot-btn ${list.length > 0 ? 'has-sub' : ''}" onclick="clickN2SPos(${i})">${txt}</button>`;
+        }
+        box.innerHTML = html;
+      } else if (n2sWork.base === `benzene`) {
+        let html = ``;
+        for (let pos = 1; pos <= 6; pos++) {
+          const sub = n2sWork.ringSubs[pos];
+          const txt = sub ? `C${pos} (${sub})` : `C${pos}`;
+          html += `<button type="button" class="carbon-slot-btn ${sub ? 'has-sub' : ''}" onclick="clickN2SPos(${pos})">${txt}</button>`;
+        }
+        box.innerHTML = html;
+      }
+    }
+
+    function clickN2SPos(pos) {
+      const toolEl = document.getElementById(`n2s-tool`);
+      const tool = toolEl ? toolEl.value : `OH`;
+      const fb = document.getElementById(`n2s-feedback`);
+
+      if (n2sWork.base === `chain`) {
+        if (tool === `CLEAR`) {
+          n2sWork.subs[pos] = [];
+        } else {
+          if (tool === `CH3` && (pos === 0 || pos === n2sWork.len - 1)) {
+            if (fb) {
+              fb.className = `feedback-banner bad`;
+              fb.textContent = `Un metilo en el extremo alarga la cadena; usa un carbono interno o incrementa la longitud.`;
+            }
+            return;
+          }
+          let used = 0;
+          if (pos > 0) used += (n2sWork.doublePos === pos - 1 ? 2 : 1);
+          if (pos < n2sWork.len - 1) used += (n2sWork.doublePos === pos ? 2 : 1);
+          const cur = n2sWork.subs[pos] || [];
+          if (used + cur.length >= 4) {
+            if (fb) {
+              fb.className = `feedback-banner bad`;
+              fb.textContent = `Ese carbono ya alcanzó sus 4 enlaces.`;
+            }
+            return;
+          }
+          cur.push(tool);
+          n2sWork.subs[pos] = cur;
+        }
+      } else if (n2sWork.base === `benzene`) {
+        if (tool === `CLEAR`) {
+          delete n2sWork.ringSubs[pos];
+        } else {
+          n2sWork.ringSubs[pos] = tool;
+        }
+      }
+      renderN2SSlots();
+      renderN2SPreview();
+    }
+
+    function renderN2SPreview() {
+      const svgEl = document.getElementById(`n2s-canvas-svg`);
+      const condEl = document.getElementById(`n2s-canvas-condensed`);
+      if (n2sWork.base === `chain`) {
+        const chainSpec = { kind: `chain`, len: n2sWork.len, doublePos: n2sWork.doublePos, subs: n2sWork.subs };
+        const res = computeChainChemistry(chainSpec);
+        if (svgEl) svgEl.innerHTML = renderSkeletalSVG(chainSpec, { showNumbers: true, numberDir: 1 });
+        if (condEl) condEl.innerHTML = res.condensedHTML;
+      } else if (n2sWork.base === `ether`) {
+        const spec = { kind: `ether`, leftLen: n2sWork.etherLeft, rightLen: n2sWork.etherRight };
+        if (svgEl) svgEl.innerHTML = renderSkeletalSVG(spec, { showNumbers: true, numberDir: 1 });
+        const leftStr = n2sWork.etherLeft === 1 ? `CH₃` : (n2sWork.etherLeft === 2 ? `CH₃–CH₂` : `CH₃–CH₂–CH₂`);
+        const rightStr = n2sWork.etherRight === 1 ? `CH₃` : (n2sWork.etherRight === 2 ? `CH₂–CH₃` : `CH₂–CH₂–CH₃`);
+        if (condEl) condEl.innerHTML = `${leftStr}–<span class="fg-hl-o">O</span>–${rightStr}`;
+      } else {
+        const spec = { kind: `aromatic`, ringSubs: n2sWork.ringSubs };
+        if (svgEl) svgEl.innerHTML = renderSkeletalSVG(spec, { showNumbers: true });
+        const entries = Object.entries(n2sWork.ringSubs).map(([k, v]) => `C${k}:${v}`).join(`, `);
+        if (condEl) condEl.innerHTML = entries ? `Anillo bencénico (${entries})` : `C₆H₆ (Benceno sin sustituir)`;
+      }
+    }
+
+    function checkN2S() {
+      const c = N2S_CHALLENGES[n2sIdx];
+      const fb = document.getElementById(`n2s-feedback`);
+      if (!c || !fb) return;
+
+      let ok = false;
+      let detail = ``;
+
+      if (c.type !== n2sWork.base) {
+        fb.className = `feedback-banner bad`;
+        fb.textContent = `Revisa la estructura base: «${c.targetName}» corresponde a ${c.type === 'ether' ? 'un puente éter' : (c.type === 'benzene' ? 'un anillo bencénico' : 'una cadena acíclica')}.`;
+        return;
+      }
+
+      if (c.type === `chain`) {
+        const res = computeChainChemistry({ kind: `chain`, len: n2sWork.len, doublePos: n2sWork.doublePos, subs: n2sWork.subs });
+        const built = res.iupacName.toLowerCase();
+        ok = (built === c.expectedIupac);
+        detail = ok
+          ? `¡Excelente! Construiste correctamente ${res.iupacName} (${res.molFormula}).`
+          : `Tu molécula actual corresponde a «${res.iupacName}». Revisa la longitud de cadena, las posiciones o los sustituyentes.`;
+      } else if (c.type === `ether`) {
+        ok = c.expectedPairs.some(([l, r]) => l === n2sWork.etherLeft && r === n2sWork.etherRight);
+        detail = ok
+          ? `¡Correcto! Un radical metil (1 C) y uno etil (2 C) unidos por el puente –O– forman metoxietano.`
+          : `Ahora tienes radicales de ${n2sWork.etherLeft} C y ${n2sWork.etherRight} C. Metoxietano requiere 1 C (metoxi) y 2 C (etano).`;
+      } else if (c.type === `benzene`) {
+        ok = c.checkRing(n2sWork.ringSubs);
+        detail = ok
+          ? `¡Correcto! La separación relativa 1,3 en el anillo aromático forma el 3-metilfenol (m-metilfenol).`
+          : `Asegúrate de colocar exactamente un grupo –OH y un grupo –CH₃ separados en posición 1,3 (meta) sobre el anillo.`;
+      }
+
+      fb.className = `feedback-banner ${ok ? 'ok' : 'bad'}`;
+      fb.textContent = detail;
+
+      if (ok && !appState.solvedN2S.includes(c.id)) {
+        appState.solvedN2S.push(c.id);
+        updateScorePill();
+        persistState();
+      }
+    }
+
+    function nextN2S() {
+      n2sIdx = (n2sIdx + 1) % N2S_CHALLENGES.length;
+      loadN2SChallenge();
+    }
+
+    function prevN2S() {
+      n2sIdx = (n2sIdx - 1 + N2S_CHALLENGES.length) % N2S_CHALLENGES.length;
+      loadN2SChallenge();
+    }
+
+    /* Mode B: Structure -> Name */
+    function loadS2NChallenge() {
+      const c = S2N_CHALLENGES[s2nIdx];
+      if (!c) return;
+      s2nHintLevel = 0;
+
+      const cnt = document.getElementById(`s2n-counter`);
+      const svgEl = document.getElementById(`s2n-canvas-svg`);
+      const condEl = document.getElementById(`s2n-canvas-condensed`);
+      const inp = document.getElementById(`s2n-name-input`);
+      const bank = document.getElementById(`s2n-token-bank`);
+      const fb = document.getElementById(`s2n-feedback`);
+
+      if (cnt) cnt.textContent = `Reto ${s2nIdx + 1} de ${S2N_CHALLENGES.length} · Estructura a Nombre`;
+      if (svgEl) svgEl.innerHTML = renderSkeletalSVG(c.spec, { showNumbers: false });
+      if (condEl) {
+        if (c.condensedOverride) condEl.innerHTML = c.condensedOverride;
+        else condEl.innerHTML = computeChainChemistry(c.spec).condensedHTML;
+      }
+      if (inp) inp.value = ``;
+      if (bank) {
+        bank.innerHTML = c.tokens.map((t) =>
+          `<button type="button" class="token-chip" onclick="appendS2NToken('${t}')">${t}</button>`
+        ).join(``);
+      }
+      if (fb) {
+        const solved = appState.solvedS2N.includes(c.id);
+        fb.className = `feedback-banner ${solved ? 'ok' : 'info'}`;
+        fb.textContent = solved
+          ? `¡Reto ya resuelto (${c.displayAnswer})! Puedes volver a practicar o avanzar al siguiente.`
+          : `Observa la estructura y escribe el nombre IUPAC (sin espacios extras).`;
+      }
+    }
+
+    function appendS2NToken(tok) {
+      const inp = document.getElementById(`s2n-name-input`);
+      if (!inp) return;
+      inp.value = inp.value + tok;
+      inp.focus();
+    }
+
+    function clearS2NInput() {
+      const inp = document.getElementById(`s2n-name-input`);
+      if (inp) {
+        inp.value = ``;
+        inp.focus();
+      }
+    }
+
+    function showS2NHint() {
+      const c = S2N_CHALLENGES[s2nIdx];
+      const fb = document.getElementById(`s2n-feedback`);
+      if (!c || !fb) return;
+      const hintText = c.hints[Math.min(s2nHintLevel, c.hints.length - 1)];
+      s2nHintLevel = Math.min(s2nHintLevel + 1, c.hints.length - 1);
+      fb.className = `feedback-banner info`;
+      fb.textContent = `Pista: ${hintText}`;
+    }
+
+    function normalizeChemName(str) {
+      return str.trim().toLowerCase()
+        .normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    function checkS2N() {
+      const c = S2N_CHALLENGES[s2nIdx];
+      const inp = document.getElementById(`s2n-name-input`);
+      const fb = document.getElementById(`s2n-feedback`);
+      if (!c || !inp || !fb) return;
+
+      const userVal = normalizeChemName(inp.value);
+      if (!userVal) {
+        fb.className = `feedback-banner bad`;
+        fb.textContent = `Escribe primero un nombre químico antes de comprobar.`;
+        return;
+      }
+
+      const isMatch = c.accepted.some((acc) => normalizeChemName(acc) === userVal);
+      if (isMatch) {
+        fb.className = `feedback-banner ok`;
+        fb.textContent = `¡Correcto! La respuesta es ${c.displayAnswer}.`;
+        if (!appState.solvedS2N.includes(c.id)) {
+          appState.solvedS2N.push(c.id);
+          updateScorePill();
+          persistState();
+        }
+      } else {
+        fb.className = `feedback-banner bad`;
+        fb.textContent = `No coincide aún con «${c.displayAnswer}» (puedes usar el botón «Pedir pista» para revisar la numeración).`;
+      }
+    }
+
+    function nextS2N() {
+      s2nIdx = (s2nIdx + 1) % S2N_CHALLENGES.length;
+      loadS2NChallenge();
+    }
+
+    function prevS2N() {
+      s2nIdx = (s2nIdx - 1 + S2N_CHALLENGES.length) % S2N_CHALLENGES.length;
+      loadS2NChallenge();
+    }
+
+    /* =====================================================================
+       SECTION 5: IUPAC HIERARCHY TABLE & COMPARATOR
+       ===================================================================== */
+    const IUPAC_HIERARCHY = [
+      { rank: 1, name: `Ácido carboxílico`, group: `–COOH`, suffix: `Ácido …-oico`, prefix: `carboxi-`, b3a: false, rowClass: ``, example: `ácido 2-hidroxipropanoico` },
+      { rank: 2, name: `Éster`, group: `–COOR`, suffix: `…-oato de …-ilo`, prefix: `alcoxicarbonil-`, b3a: false, rowClass: ``, example: `3-cloropropanoato de etilo` },
+      { rank: 3, name: `Haluro de acilo`, group: `–COX`, suffix: `Haluro de …-ilo`, prefix: `haloformil-`, b3a: false, rowClass: ``, example: `cloruro de etanoílo` },
+      { rank: 4, name: `Amida`, group: `–CONH₂`, suffix: `…-amida`, prefix: `carbamoil-`, b3a: false, rowClass: ``, example: `2-hidroxipropanamida` },
+      { rank: 5, name: `Nitrilo`, group: `–C≡N`, suffix: `…-nitrilo`, prefix: `ciano-`, b3a: false, rowClass: ``, example: `3-bromopropanonitrilo` },
+      { rank: 6, name: `Aldehído`, group: `–CHO`, suffix: `…-al`, prefix: `formil-`, b3a: false, rowClass: ``, example: `2,3-dihidroxipropanal` },
+      { rank: 7, name: `Cetona`, group: `–CO–`, suffix: `…-ona`, prefix: `oxo-`, b3a: false, rowClass: ``, example: `4-hidroxipentan-2-ona` },
+      { rank: 8, name: `Alcohol / Fenol`, group: `–OH`, suffix: `…-ol / …-fenol`, prefix: `hidroxi-`, b3a: true, rowClass: `is-bloque-3a alcohol-row`, example: `4-bromopentan-2-ol` },
+      { rank: 9, name: `Amina`, group: `–NH₂`, suffix: `…-amina`, prefix: `amino-`, b3a: false, rowClass: ``, example: `2-aminoetanol` },
+      { rank: 10, name: `Éter`, group: `–O–R'`, suffix: `…-éter / alcoxi-…`, prefix: `alcoxi-`, b3a: true, rowClass: `is-bloque-3a ether-row`, example: `2-etoxietanol` },
+      { rank: 11, name: `Insaturaciones`, group: `C=C / C≡C`, suffix: `…-eno / …-ino`, prefix: `en- / in-`, b3a: true, rowClass: `is-bloque-3a`, example: `pent-3-en-2-ol` },
+      { rank: 12, name: `Derivados Halogenados`, group: `–F, –Cl, –Br, –I`, suffix: `(solo prefijo)`, prefix: `fluoro-, cloro-, bromo-, yodo-`, b3a: true, rowClass: `is-bloque-3a halide-row`, example: `4-clorobut-1-eno` }
+    ];
+
+    function renderIupacTable(filterMode) {
+      const tbody = document.getElementById(`iupac-table-body`);
+      if (!tbody) return;
+      const rows = (filterMode === `b3a`)
+        ? IUPAC_HIERARCHY.filter((r) => r.b3a)
+        : IUPAC_HIERARCHY;
+
+      tbody.innerHTML = rows.map((r) => `
+        <tr class="${r.rowClass}">
+          <td class="mono"><strong>${r.rank}.º</strong></td>
+          <td><strong>${r.name}</strong></td>
+          <td class="mono">${r.group}</td>
+          <td>${r.suffix}</td>
+          <td>${r.prefix}</td>
+          <td><span class="status-badge">${r.b3a ? 'Bloque III.A' : 'Superior / Relacionado'}</span></td>
+        </tr>
+      `).join(``);
+    }
+
+    function filterIupacTable(mode) {
+      const bAll = document.getElementById(`btn-iupac-all`);
+      const b3a = document.getElementById(`btn-iupac-b3a`);
+      if (bAll) bAll.classList.toggle(`active`, mode === `all`);
+      if (b3a) b3a.classList.toggle(`active`, mode === `b3a`);
+      renderIupacTable(mode);
+    }
+
+    function initPriorityComparator() {
+      const selA = document.getElementById(`comp-group-a`);
+      const selB = document.getElementById(`comp-group-b`);
+      if (!selA || !selB) return;
+
+      const opts = IUPAC_HIERARCHY.map((g) => `<option value="${g.rank}">${g.rank}.º ${g.name} (${g.group})</option>`).join(``);
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      selA.value = `8`; // Alcohol / Fenol
+      selB.value = `12`; // Derivado Halogenado
+      updatePriorityComparator();
+    }
+
+    function updatePriorityComparator() {
+      const selA = document.getElementById(`comp-group-a`);
+      const selB = document.getElementById(`comp-group-b`);
+      const box = document.getElementById(`comp-result-box`);
+      if (!selA || !selB || !box) return;
+
+      const rA = parseInt(selA.value, 10);
+      const rB = parseInt(selB.value, 10);
+      const gA = IUPAC_HIERARCHY.find((g) => g.rank === rA);
+      const gB = IUPAC_HIERARCHY.find((g) => g.rank === rB);
+      if (!gA || !gB) return;
+
+      if (rA === rB) {
+        box.className = `feedback-banner info`;
+        box.innerHTML = `Seleccionaste dos veces <strong>${gA.name}</strong>: si aparece repetido en la cadena, se usan prefijos multiplicadores (<em>di-, tri-</em>) según la regla del grupo.`;
+        return;
+      }
+
+      const winner = (rA < rB) ? gA : gB;
+      const loser = (rA < rB) ? gB : gA;
+      box.className = `feedback-banner ok`;
+      box.innerHTML = `<strong>Manda ${winner.name} (${winner.rank}.º)</strong> frente a ${loser.name} (${loser.rank}.º).<br>
+        El grupo principal aporta el sufijo <strong>${winner.suffix}</strong> y determina la numeración; ${loser.name.toLowerCase()} pasa a nombrarse como sustituyente con el prefijo <strong>${loser.prefix}</strong>.`;
+    }
+
+    /* =====================================================================
+       PROGRESS TRACKING
+       ===================================================================== */
+    function updateProgressUI() {
+      const keys = Object.keys(appState.completedSections);
+      const doneCount = keys.filter((k) => Boolean(appState.completedSections[k])).length;
+      const pct = Math.round((doneCount / keys.length) * 100);
+
+      const summary = document.getElementById(`progress-summary-text`);
+      const fill = document.getElementById(`progress-fill`);
+      const barRole = document.getElementById(`progress-bar-role`);
+      if (summary) summary.textContent = `${doneCount} de ${keys.length} secciones dominadas (${pct}%)`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (barRole) barRole.setAttribute(`aria-valuenow`, String(pct));
+
+      keys.forEach((secKey, idx) => {
+        const isDone = Boolean(appState.completedSections[secKey]);
+        const navChip = document.getElementById(`nav-chip-${secKey}`);
+        const btn = document.getElementById(`btn-prog-${secKey}`);
+        if (navChip) navChip.classList.toggle(`is-done`, isDone);
+        if (btn) {
+          btn.classList.toggle(`completed`, isDone);
+          btn.textContent = isDone
+            ? `Sección ${idx + 1} completada ✓`
+            : `Marcar Sección ${idx + 1} como completada`;
+        }
+      });
+    }
+
+    function toggleSectionProgress(secKey) {
+      appState.completedSections[secKey] = !appState.completedSections[secKey];
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar progreso`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar progreso`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      updateProgressUI();
+      updateScorePill();
+      loadN2SChallenge();
+      loadS2NChallenge();
+      const selPreset = document.getElementById(`conv-preset-select`);
+      if (selPreset) selPreset.value = `butan2ol`;
+      loadConverterPreset(`butan2ol`);
+      persistState();
+    }
+
+    /* =====================================================================
+       BOOTSTRAP
+       ===================================================================== */
+    async function initApp() {
+      await loadPersistedState();
+
+      // Initialize Section 1 family examples
+      showFamilyExample(`halide`, 0, document.querySelector(`.halide .ex-chip-btn`));
+      showFamilyExample(`alcohol`, 0, document.querySelector(`.alcohol .ex-chip-btn`));
+      showFamilyExample(`phenol`, 0, document.querySelector(`.phenol .ex-chip-btn`));
+      showFamilyExample(`ether`, 0, document.querySelector(`.ether .ex-chip-btn`));
+
+      // Initialize Section 2
+      initNumberingLab();
+
+      // Initialize Section 3
+      syncConverterSlidersFromState();
+      renderConverterCustom();
+
+      // Initialize Section 4
+      updateScorePill();
+      loadN2SChallenge();
+      loadS2NChallenge();
+
+      // Initialize Section 5
+      renderIupacTable(`all`);
+      initPriorityComparator();
+
+      // Sync Progress UI
+      updateProgressUI();
+
+      // Signal ready to host
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
