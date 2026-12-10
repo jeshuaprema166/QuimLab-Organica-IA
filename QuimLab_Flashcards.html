@@ -170,8 +170,6 @@
     .btn-amber { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid #FCD34D; }
     .btn-danger { background: var(--danger-soft); color: var(--danger-dark); border: 1px solid #FCA5A5; }
 
-    /* Escenario 3D de Flashcard */
-    .flashcard-stage {
     /* Escenario 3D de Flashcard (Auto-ajustable en altura mediante CSS Grid) */
     .flashcard-stage {
       perspective: 1200px;
@@ -326,6 +324,19 @@
       font-size: 0.75rem;
       color: var(--ink-muted);
     }
+
+    .import-toast {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      border: 1px solid #6EE7B7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: none;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -336,7 +347,7 @@
     </div>
 
     <header class="header-card">
-      <div class="badge-top">🧠 Memoria Activa • Recurrencia Espaciada</div>
+      <div class="badge-top">🧠 Memoria Activa • Banco de Recursos Complementarios</div>
       <h1>🗂️ QuimLab: Flashcards de Química Orgánica</h1>
       <p class="subtitle">Producciones e Inversiones Sathya • Prof. Jesús Pulido V.</p>
 
@@ -351,8 +362,8 @@
 
     <section class="controls-card">
       <div class="filters-grid">
-        <select id="filterCategoria" class="filter-select" aria-label="Filtrar por categoría">
-          <option value="ALL">📚 Todas las Categorías</option>
+        <select id="filterCategoria" class="filter-select" aria-label="Filtrar por módulo o categoría">
+          <option value="ALL">📚 Todos los Módulos</option>
         </select>
         <select id="filterDificultad" class="filter-select" aria-label="Filtrar por dificultad">
           <option value="ALL">🎯 Todas las Dificultades</option>
@@ -365,12 +376,13 @@
       <div class="toolbar-row">
         <button type="button" class="btn btn-primary" id="btnModeToggle">🧠 Modo: Repaso Espaciado</button>
         <button type="button" class="btn btn-soft" id="btnShuffle">🔀 Mezclar</button>
-        <label class="btn btn-mint" style="cursor:pointer;">
+        <label class="btn btn-mint" style="cursor:pointer;" title="Añadir más tarjetas y asignarlas automáticamente a su módulo">
           📂 Cargar .json
           <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" />
         </label>
-        <button type="button" class="btn btn-danger" id="btnResetSrs">🔄 Reiniciar</button>
+        <button type="button" class="btn btn-danger" id="btnResetSrs" title="Reiniciar progreso de repaso">🔄 Reiniciar</button>
       </div>
+      <div id="importToast" class="import-toast"></div>
     </section>
 
     <main class="flashcard-stage" id="cardStage">
@@ -390,7 +402,7 @@
         <!-- Reverso -->
         <div class="flashcard-face face-back" id="faceBack">
           <div class="card-meta-top">
-            <span class="pill pill-cat" id="categoria-back-label">Categoría</span>
+            <span class="pill pill-cat" id="categoria-back-label">Módulo</span>
             <button type="button" class="btn btn-soft" style="padding:4px 10px;font-size:0.74rem;" id="btnFlipBack">↩️ Ver pregunta</button>
           </div>
           <div class="card-center-text">
@@ -415,6 +427,9 @@
     </nav>
 
     <div class="status-footer" id="deckSourceInfo">Fuente del mazo: Inicializando...</div>
+    <div style="text-align:center;margin-top:8px;">
+      <button type="button" class="btn btn-soft" id="btnClearCustom" style="display:none;font-size:0.73rem;padding:5px 10px;">🗑️ Eliminar mazos .json importados localmente</button>
+    </div>
   </div>
 
   <script>
@@ -546,24 +561,28 @@
       ];
 
       const STORAGE_KEY = 'quimlab_flashcards_srs_v1';
+      const CUSTOM_CARDS_KEY = 'quimlab_custom_decks_v1';
       const memoryFallback = {};
 
-      function loadSrsState() {
+      function loadJsonStorage(key, fallbackVal) {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallbackVal;
         } catch (e) {
-          return memoryFallback[STORAGE_KEY] || {};
+          return memoryFallback[key] || fallbackVal;
         }
       }
 
-      function saveSrsState(obj) {
-        memoryFallback[STORAGE_KEY] = obj;
+      function saveJsonStorage(key, val) {
+        memoryFallback[key] = val;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+          localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {}
       }
 
       const appState = {
+        baseCards: [],
+        customCards: loadJsonStorage(CUSTOM_CARDS_KEY, []),
         allCards: [],
         filteredCards: [],
         currentIndex: 0,
@@ -571,18 +590,60 @@
         spacedMode: true,
         catFilter: 'ALL',
         diffFilter: 'ALL',
-        srs: loadSrsState() // { [cardId]: { level: 0|1|2, lastSeen: timestamp } }
+        srs: loadJsonStorage(STORAGE_KEY, {}) // { [cardId]: { level: 0|1|2, lastSeen: timestamp } }
       };
 
       function getCardLevel(id) {
         return appState.srs[id] ? Number(appState.srs[id].level || 0) : 0;
       }
 
+      /* Combina el mazo base con las tarjetas importadas sin duplicar IDs y manteniendo cada tarjeta en su módulo */
+      function rebuildMergedDeck() {
+        const map = new Map();
+        appState.baseCards.forEach((c) => {
+          if (c && c.pregunta && c.respuesta) {
+            map.set(c.id || `base-${map.size}`, {
+              ...c,
+              categoria: (c.categoria || 'General').trim()
+            });
+          }
+        });
+        appState.customCards.forEach((c, idx) => {
+          if (c && c.pregunta && c.respuesta) {
+            const safeId = c.id || `custom-${idx}-${c.pregunta.slice(0, 16)}`;
+            map.set(safeId, {
+              ...c,
+              id: safeId,
+              categoria: (c.categoria || 'Módulo Importado').trim()
+            });
+          }
+        });
+        appState.allCards = Array.from(map.values());
+
+        const clearBtn = document.getElementById('btnClearCustom');
+        if (clearBtn) {
+          clearBtn.style.display = appState.customCards.length > 0 ? 'inline-flex' : 'none';
+        }
+      }
+
       function populateCategoryFilter() {
         const select = document.getElementById('filterCategoria');
-        const cats = Array.from(new Set(appState.allCards.map((c) => c.categoria)));
-        select.innerHTML = '<option value="ALL">📚 Todas las Categorías (' + appState.allCards.length + ')</option>' +
-          cats.map((cat) => `<option value="${cat}">${cat}</option>`).join('');
+        const counts = {};
+        appState.allCards.forEach((c) => {
+          counts[c.categoria] = (counts[c.categoria] || 0) + 1;
+        });
+
+        const cats = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'es'));
+        select.innerHTML =
+          `<option value="ALL">📚 Todos los Módulos (${appState.allCards.length})</option>` +
+          cats.map((cat) => `<option value="${cat}">${cat} (${counts[cat]})</option>`).join('');
+
+        if (appState.catFilter !== 'ALL' && counts[appState.catFilter]) {
+          select.value = appState.catFilter;
+        } else {
+          appState.catFilter = 'ALL';
+          select.value = 'ALL';
+        }
       }
 
       function applyFiltersAndOrder() {
@@ -593,7 +654,6 @@
         });
 
         if (appState.spacedMode) {
-          // Orden de recurrencia espaciada: primero nivel 1 (debo repasar), luego 0 (nuevas), al final 2 (dominadas)
           const priority = { 1: 0, 0: 1, 2: 2 };
           list = [...list].sort((a, b) => {
             const pa = priority[getCardLevel(a.id)] ?? 1;
@@ -615,8 +675,10 @@
       }
 
       function updateStats() {
-        const total = appState.allCards.length;
-        const mastered = appState.allCards.filter((c) => getCardLevel(c.id) === 2).length;
+        // Las estadísticas reflejan el mazo o módulo actualmente seleccionado
+        const scope = appState.filteredCards.length ? appState.filteredCards : appState.allCards;
+        const total = scope.length;
+        const mastered = scope.filter((c) => getCardLevel(c.id) === 2).length;
         const due = total - mastered;
         const pct = total ? Math.round((mastered / total) * 100) : 0;
 
@@ -667,7 +729,7 @@
         const tarjeta = appState.filteredCards[appState.currentIndex];
         if (!tarjeta) return;
         appState.srs[tarjeta.id] = { level, lastSeen: Date.now() };
-        saveSrsState(appState.srs);
+        saveJsonStorage(STORAGE_KEY, appState.srs);
 
         appState.isFlipped = false;
         setTimeout(() => {
@@ -684,19 +746,26 @@
       async function cargarTarjetas() {
         const params = new URLSearchParams(window.location.search);
         const deckFile = params.get('mazo') || './tarjetas.json';
+        const preselectedMod = params.get('modulo');
+
         try {
           const response = await fetch(deckFile);
           if (!response.ok) throw new Error('JSON externo no encontrado');
           const data = await response.json();
           if (Array.isArray(data) && data.length > 0) {
-            appState.allCards = data;
-            document.getElementById('deckSourceInfo').textContent = `📦 Mazo cargado desde: ${deckFile} (${data.length} tarjetas)`;
+            appState.baseCards = data;
+            document.getElementById('deckSourceInfo').textContent = `📦 Banco base: ${deckFile} (${data.length} tarjetas)`;
           } else {
             throw new Error('Formato vacío');
           }
         } catch (err) {
-          appState.allCards = DEFAULT_DECK;
-          document.getElementById('deckSourceInfo').textContent = '✨ Mazo inicial integrado activo (sube tarjetas.json o usa "📂 Cargar .json")';
+          appState.baseCards = DEFAULT_DECK;
+          document.getElementById('deckSourceInfo').textContent = '✨ Banco integrado activo • Puedes ampliar cada módulo con "📂 Cargar .json"';
+        }
+
+        rebuildMergedDeck();
+        if (preselectedMod) {
+          appState.catFilter = preselectedMod;
         }
         populateCategoryFilter();
         applyFiltersAndOrder();
@@ -761,10 +830,11 @@
 
       document.getElementById('btnResetSrs').addEventListener('click', () => {
         appState.srs = {};
-        saveSrsState({});
+        saveJsonStorage(STORAGE_KEY, {});
         applyFiltersAndOrder();
       });
 
+      /* Fusión por módulo al cargar un archivo .json */
       document.getElementById('jsonFileInput').addEventListener('change', (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -772,20 +842,72 @@
         reader.onload = (ev) => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              appState.allCards = parsed;
-              appState.catFilter = 'ALL';
-              appState.diffFilter = 'ALL';
-              appState.currentIndex = 0;
-              populateCategoryFilter();
-              applyFiltersAndOrder();
-              document.getElementById('deckSourceInfo').textContent = `📂 Mazo cargado desde archivo: ${file.name} (${parsed.length} tarjetas)`;
+            const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.tarjetas) ? parsed.tarjetas : null);
+            if (!incoming || incoming.length === 0) {
+              alert('El JSON debe contener un arreglo de tarjetas con "categoria", "pregunta" y "respuesta".');
+              return;
             }
+
+            // Fusionar con las tarjetas personalizadas previas por ID o pregunta
+            const customMap = new Map();
+            appState.customCards.forEach((c) => customMap.set(c.id || c.pregunta, c));
+
+            const affectedModules = new Set();
+            let addedCount = 0;
+
+            incoming.forEach((item, i) => {
+              if (item && item.pregunta && item.respuesta) {
+                const modName = (item.categoria || item.modulo || 'Módulo Importado').trim();
+                const cardId = item.id || `imp-${Date.now()}-${i}`;
+                customMap.set(cardId, {
+                  id: cardId,
+                  categoria: modName,
+                  pregunta: item.pregunta,
+                  respuesta: item.respuesta,
+                  explicacion: item.explicacion || '',
+                  dificultad: item.dificultad || 'Intermedia'
+                });
+                affectedModules.add(modName);
+                addedCount++;
+              }
+            });
+
+            appState.customCards = Array.from(customMap.values());
+            saveJsonStorage(CUSTOM_CARDS_KEY, appState.customCards);
+            rebuildMergedDeck();
+
+            // Si el archivo pertenece a un solo módulo, lo enfocamos automáticamente en el selector
+            const modulesArr = Array.from(affectedModules);
+            if (modulesArr.length === 1) {
+              appState.catFilter = modulesArr[0];
+            }
+            appState.diffFilter = 'ALL';
+            appState.currentIndex = 0;
+
+            populateCategoryFilter();
+            applyFiltersAndOrder();
+
+            const toast = document.getElementById('importToast');
+            toast.style.display = 'block';
+            toast.textContent = `✅ Se adjudicaron ${addedCount} tarjetas de "${file.name}" en: ${modulesArr.join(', ')}.`;
+            document.getElementById('deckSourceInfo').textContent = `📦 Total activo: ${appState.allCards.length} tarjetas distribuidas por módulo`;
           } catch (err) {
             alert('El archivo seleccionado no tiene un formato JSON válido.');
+          } finally {
+            e.target.value = '';
           }
         };
         reader.readAsText(file);
+      });
+
+      document.getElementById('btnClearCustom').addEventListener('click', () => {
+        appState.customCards = [];
+        saveJsonStorage(CUSTOM_CARDS_KEY, []);
+        rebuildMergedDeck();
+        populateCategoryFilter();
+        applyFiltersAndOrder();
+        document.getElementById('importToast').style.display = 'none';
+        document.getElementById('deckSourceInfo').textContent = `✨ Banco base restaurado (${appState.allCards.length} tarjetas)`;
       });
 
       window.addEventListener('DOMContentLoaded', cargarTarjetas);
